@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7fb">
+<title>马原期末复习</title>
+<meta name="description" content="六个课堂专题，包含复习路线、考点讲解、记忆卡、分题型练习与模拟卷。">
+<style>:root {
+  color-scheme: light;
+  --page:#f7f7fb; --white:#fff; --ink:#201b36; --muted:#615d75; --line:#e6e3ef;
+  --accent:#5738c5; --accent-dark:#4627a9; --accent-soft:#efebfd;
+  --success:#146048; --success-bg:#e9f7ef; --error:#983a53; --error-bg:#fff0f3;
+  --shadow:0 12px 36px #34245c0b; --radius:20px;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  font-size:100%; line-height:1.65; color:var(--ink); background:var(--page);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:300px}
+a{color:var(--accent-dark);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input,select,textarea{font:inherit}
+button,select{cursor:pointer}
+button{color:inherit}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #7851f4;outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.3;font-weight:750}
+h1{font-size:clamp(2.1rem,4vw,3.25rem);letter-spacing:-.045em}
+h2{font-size:clamp(1.45rem,2.6vw,1.95rem);letter-spacing:-.025em}
+h3{font-size:1.13rem}
+ul,ol{padding-left:1.4em;margin:.6em 0 0}
+li+li{margin-top:.32em}
+small,.small{font-size:.875rem}
+.muted{color:var(--muted)}
+strong{font-weight:750}
+.shell{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+.skip{position:absolute;left:12px;top:-100px;z-index:10;background:white;padding:12px}
+.skip:focus{top:12px}
+.header{background:#ffffffee;border-bottom:1px solid var(--line)}
+.head-inner{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:18px}
+.brand{font-weight:780;color:var(--ink);display:inline-flex;align-items:center;gap:11px;white-space:nowrap}
+.brand-mark{width:36px;height:36px;display:grid;place-items:center;background:#ede7ff;color:#5131ba;border-radius:11px;font-weight:850}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{color:var(--muted);padding:8px 15px;border-radius:9px;white-space:nowrap;font-weight:650;font-size:.94rem}
+.nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-dark)}
+.main{min-height:60vh;padding-top:32px;padding-bottom:52px}
+.footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0 32px;color:var(--muted);font-size:.87rem}
+.eyebrow{font-size:.88rem;font-weight:700;letter-spacing:.03em;color:var(--accent-dark)}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(24px,5vw,68px);overflow:hidden;border-radius:27px;padding:clamp(30px,4.8vw,63px);background:linear-gradient(117deg,#23143d 10%,#33205d 58%,#432681 100%);color:#fff}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#e3dafa12 1px,transparent 1px),linear-gradient(90deg,#e3dafa12 1px,transparent 1px),radial-gradient(ellipse at 86% 12%,#7d56ce55,transparent 60%);background-size:28px 28px,28px 28px,auto;mask-image:linear-gradient(90deg,transparent 9%,black 92%)}
+.hero .eyebrow{color:#e1d5ff}
+.hero h1{font-size:clamp(2.55rem,5.45vw,4.5rem);line-height:1.16;letter-spacing:-.065em;margin-top:.16em}
+.hero-copy{color:#eee8fd;max-width:31em;margin-top:14px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;gap:8px;border:1px solid transparent;border-radius:10px;padding:8px 15px;font-weight:700;text-decoration:none;font-size:.94rem}
+.btn:hover{text-decoration:none}
+.primary{background:var(--accent);color:white}
+.primary:hover{background:var(--accent-dark)}
+.hero .primary{background:#f5f0ff;color:#311e60;border-color:#f5f0ff}
+.hero .primary:hover{background:#e7dbff}
+.secondary{background:white;border-color:var(--line);color:var(--accent-dark)}
+.secondary:hover{background:var(--accent-soft)}
+.hero .secondary{background:#442d6a80;border-color:#bba5e16b;color:white}
+.hero .secondary:hover{background:#5e4688}
+.score{border:1px solid #c6b1ec62;background:#1f123b70;border-radius:20px;padding:22px 24px 23px;min-width:0}
+.score-head{display:flex;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.score-head h2{font-size:1.18rem;color:white;letter-spacing:0}
+.score-head span{color:#e0d4f8;font-size:.88rem;white-space:nowrap}
+.score-list{display:grid;gap:13px}
+.score-row{display:grid;grid-template-columns:6.5em 1fr 3.2em;gap:8px;align-items:center;font-size:.92rem;color:#f6f0ff}
+.score-row strong{font-size:.9rem;text-align:right;white-space:nowrap}
+.track{height:8px;border-radius:8px;background:#bba0e146;overflow:hidden}
+.track span{height:100%;display:block;border-radius:inherit}
+.score-foot{font-size:.875rem;color:#e4d8fa;border-top:1px solid #cfbdf44a;margin-top:19px;padding-top:12px}
+.block{margin-top:32px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:15px}
+.section-head p,.page-head p{color:var(--muted);margin-top:6px}
+.page-head{margin-bottom:24px}
+.page-head .eyebrow{margin-bottom:7px}
+.card,.paper{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.paper{padding:clamp(18px,3vw,28px)}
+.overview{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
+.mini{padding:20px 23px;display:flex;gap:15px;align-items:flex-start}
+.mini h2{font-size:1.06rem;letter-spacing:0}
+.mini p{margin-top:4px;color:var(--muted);font-size:.93rem}
+.icon,.chapter-glyph{font-weight:800;display:grid;place-items:center;border-radius:11px;flex:none}
+.icon{width:41px;height:41px;background:#edf2ff;color:#3f54a6}
+.icon.gold{background:#fff1db;color:#88520e}
+.chapter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.chapter-card{display:block;position:relative;padding:17px 18px 16px;color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s}
+.chapter-card:hover{text-decoration:none;transform:translateY(-2px);border-color:#c3b4f4;box-shadow:0 14px 35px #49348014}
+.chapter-card h3{margin:10px 0 5px}
+.chapter-card p{color:var(--muted);font-size:.92rem}
+.chapter-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:.875rem}
+.chapter-glyph{width:38px;height:38px;background:#eee8ff;color:#5936b7}
+.chapter-glyph.blue{background:#e9efff;color:#3c58ae}
+.chapter-glyph.teal{background:#e1f5f0;color:#136653}
+.chapter-glyph.orange{background:#fff0df;color:#8f501c}
+.chapter-glyph.rose{background:#ffebf0;color:#9d365c}
+.chapter-state{color:var(--success);font-weight:700}
+.practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.practice-link{padding:17px 18px;color:var(--ink);display:block}
+.practice-link:hover{border-color:#c3b4f4;text-decoration:none}
+.practice-link p{color:var(--muted);font-size:.92rem;margin-top:5px}
+.workspace{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;gap:22px}
+.chapter-nav{padding:8px;display:grid;gap:4px}
+.chapter-nav a{display:flex;align-items:center;gap:9px;border-radius:9px;padding:9px 10px;color:var(--muted);font-weight:650;font-size:.88rem}
+.chapter-nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-dark)}
+.chapter-nav .chapter-glyph{width:29px;height:29px;border-radius:8px}
+.workspace-main{min-width:0}
+.topic-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.topic-toolbar label{display:flex;align-items:center;gap:10px;min-width:0}
+input[type="search"],select,textarea{border:1px solid #d9d4e5;border-radius:10px;background:#fff;color:var(--ink);padding:9px 12px;max-width:100%}
+input[type="search"]{width:min(100%,280px)}
+select{appearance:none;padding-right:32px;background-image:linear-gradient(45deg,transparent 50%,#5d5372 50%),linear-gradient(135deg,#5d5372 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+textarea{width:100%;display:block;resize:vertical;min-height:110px;margin-top:8px}
+.field-label{display:block;color:var(--muted);font-weight:650;font-size:.9rem;margin-top:14px}
+.concept{padding:0;overflow:hidden}
+.concept + .concept{margin-top:10px}
+.concept summary,.answer summary{cursor:pointer;font-weight:725}
+.concept summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px}
+.concept summary::-webkit-details-marker{display:none}
+.concept summary::after{content:"+";font-size:1.25rem;color:var(--accent-dark);line-height:1;flex-shrink:0}
+.concept[open] summary::after{content:"−"}
+.concept-body{padding:0 17px 16px}
+.note{border-left:3px solid #b99ef4;padding:7px 11px;background:#f6f2ff;border-radius:0 8px 8px 0;margin-top:12px}
+.source{font-size:.875rem;color:var(--muted);margin-top:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:19px}
+.pills a{display:inline-flex;align-items:center;min-height:40px;padding:7px 13px;border-radius:10px;background:white;border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:.94rem}
+.pills a[aria-current="page"]{background:var(--accent-soft);border-color:#c6b5f2;color:var(--accent-dark)}
+.quiz-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.quiz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.quiz-controls label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.quiz-title{margin-top:12px}
+.quiz-feedback{margin-top:15px;padding:12px 15px;border-radius:10px;background:var(--success-bg);color:var(--success)}
+.quiz-feedback.wrong{background:var(--error-bg);color:var(--error)}
+.options{display:grid;gap:9px;margin-top:17px}
+.option{width:100%;text-align:left;display:flex;gap:12px;align-items:center;padding:10px 13px;border-radius:10px;background:#fcfbff;border:1px solid #e7e2f2;min-height:46px}
+.option:enabled:hover{background:#f0eaff;border-color:#c5b2f5}
+.option:disabled{opacity:1;color:var(--ink)}
+.option.correct{background:var(--success-bg);border-color:#99d8bf;color:var(--success)}
+.option.incorrect{background:var(--error-bg);border-color:#ebb2c5;color:var(--error)}
+.letter{font-weight:750;min-width:24px;color:var(--accent-dark)}
+.step{border-radius:50%;width:36px;height:36px;border:1px solid var(--line);background:#fff;font-size:.84rem}
+.step:hover,.step[aria-current="step"]{outline:2px solid #8c6de4;outline-offset:1px}
+.step.correct{background:var(--success-bg);color:var(--success)}
+.step.incorrect{background:var(--error-bg);color:var(--error)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.answer{background:#f7f4ff;border:1px solid #e7dff9;border-radius:11px;margin-top:12px;padding:12px 15px}
+.answer[open] summary{margin-bottom:8px}
+.answer summary{color:var(--accent-dark)}
+.answer p + p{margin-top:8px}
+.practice-item + .practice-item,.exam-item + .exam-item{margin-top:13px}
+.material-layout{display:grid;grid-template-columns:minmax(230px,.74fr) minmax(0,1.26fr);gap:18px;align-items:start}
+.material-text{border-left:3px solid #c6b2f1;padding-left:12px;margin-top:13px}
+.material-text h3{font-size:1rem;margin-bottom:3px}
+.prompt+.prompt{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-size:.88rem;background:#f8f6fe}
+td{font-size:.94rem}
+.exam-item h2{font-size:1.2rem;margin-bottom:8px}
+.exam-item p+p{margin-top:8px}
+.exam-item ul+ p,.exam-item .table-wrap+p{margin-top:10px}
+.exam-columns{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.exam-columns .exam-item{margin:0}
+.inline-link{color:var(--accent-dark);font-weight:700}
+.empty{border:1px dashed #d4cae9;border-radius:12px;padding:16px;color:var(--muted)}
+@media(max-width:880px){
+  .shell{width:calc(100% - 40px)}
+  .hero{gap:23px}
+  .score{padding:17px}
+  .workspace{grid-template-columns:190px minmax(0,1fr);gap:14px}
+  .chapter-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+  .shell{width:calc(100% - 28px)}
+  .head-inner{flex-direction:column;gap:6px;align-items:flex-start;padding:11px 0 8px}
+  .nav{width:100%;gap:3px;justify-content:space-between}
+  .nav a{padding:6px 8px;font-size:.875rem}
+  .main{padding-top:16px;padding-bottom:32px}
+  .hero{grid-template-columns:1fr;padding:24px 18px;border-radius:20px}
+  .hero-copy{margin-top:10px}
+  .actions{margin-top:16px}
+  .overview,.workspace,.material-layout,.exam-columns{grid-template-columns:1fr}
+  .chapter-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chapter-nav a{font-size:.8rem;padding:7px 5px;gap:6px}
+  .chapter-nav .chapter-glyph{width:24px;height:24px}
+  .practice-grid{grid-template-columns:1fr}
+  .chapter-card{padding:12px}
+  .chapter-card h3{font-size:1rem}
+  .chapter-card p{font-size:.875rem}
+  .block{margin-top:25px}
+  .section-head{align-items:flex-start}
+  .section-head a{flex-shrink:0}
+  .material-text{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{
+  :root{background:white}
+  .header,.footer,.actions,.topic-toolbar,.pills,.steps,.chapter-nav,.skip{display:none}
+  .shell{width:100%}
+  .main{padding:0}
+  .hero{background:#eee8ff;color:#201b36;display:block;padding:16px}
+  .hero .eyebrow,.hero p,.score-head h2,.score-head span,.score-row,.score-foot{color:#201b36}
+  .score{background:#f7f3ff;margin-top:12px}
+  .card,.paper{box-shadow:none;break-inside:avoid}
+  .workspace,.material-layout,.exam-columns{display:block}
+}
+.map-paper{padding:clamp(14px,3vw,30px);padding-top:24px;background:linear-gradient(180deg,#f0ebff,#fff 63%)}
+.map-root{text-align:center}
+.map-root h2{display:inline-block;background:#35215d;color:#fff;border-radius:13px;padding:12px 22px;font-size:1.35rem}
+.map-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative;margin-top:28px}
+.map-columns::before{content:"";position:absolute;border:1px solid #c9bbef;border-bottom:0;border-radius:10px 10px 0 0;left:16.67%;right:16.67%;height:15px;top:-15px}
+.map-root::after{content:"";display:block;width:1px;margin:auto;height:15px;background:#c9bbef;position:absolute;left:50%}
+.map-paper{position:relative}
+.map-group{background:#fff;border:1px solid #ded4f8;border-radius:14px;padding:13px;min-width:0}
+.map-group h3{color:var(--accent-dark);margin-bottom:3px}
+.map-group p{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+.map-leaves{display:grid;gap:8px}
+.map-leaf{color:var(--ink);display:flex;align-items:center;gap:9px;padding:10px 8px;background:#f8f6ff;border-radius:9px}
+.map-leaf:hover{background:#eee8fd;text-decoration:none}
+.map-leaf strong,.map-leaf .source{display:block}
+.map-leaf .source{margin-top:2px}
+.map-leaf .chapter-glyph{width:32px;height:32px}
+.route-list{display:grid;gap:13px}
+.route-list article>p{margin-top:4px}
+.route-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin:14px 0;counter-reset:route}
+.route-steps li{margin:0;position:relative;padding:9px 11px 9px 37px;border-radius:10px;background:#f6f3ff;counter-increment:route;font-size:.9rem}
+.route-steps li::before{content:counter(route);position:absolute;left:9px;top:9px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#e8defc;color:var(--accent-dark);font-size:.76rem;font-weight:750}
+.route-steps a,.related a{font-weight:700}
+.route-steps p{margin-top:4px;color:var(--muted)}
+.route-foot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.concept-body h3{margin:13px 0 4px;font-size:1rem}
+.definition{font-weight:600;line-height:1.75}
+.concept-example{padding:10px 12px;background:#f4f7ff;border-radius:9px;margin-top:12px}
+.concept-example h3{margin:0 0 4px;color:#3f54a6}
+.related{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.related a{border:1px solid #e4ddf6;border-radius:20px;padding:4px 10px;background:#f7f3ff;font-size:.875rem}
+details[data-active="true"]{border-color:#b6a2f1}
+details[data-active="true"] summary{background:#f7f3ff}
+details[data-active="true"] .concept-body{padding-top:12px}
+#page-title[tabindex="-1"]:focus{outline:none}
+@media(max-width:740px){
+  .map-columns{grid-template-columns:1fr;gap:11px;margin-top:18px}
+  .map-columns::before,.map-root::after{display:none}
+}
+@media(max-width:680px){
+  .nav a{padding-inline:5px}
+  .related a{overflow-wrap:anywhere}
+}
+@media print{
+  .map-paper{background:white}
+  .map-root h2{background:#efebfd;color:var(--ink)}
+}
+.practice-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.option.selected{background:#efebfd;border-color:#8767de;box-shadow:inset 3px 0 #734bd1}
+.option-status{margin-left:auto;font-size:.875rem;font-weight:700;flex:none}
+.short-keywords{display:block;margin-top:5px;color:var(--accent-dark);font-size:.92rem;font-weight:650}
+.short-instructions{margin-bottom:14px}
+.short-group{margin-top:20px}
+.short-group + .short-group{margin-top:30px}
+.short-group .section-head{align-items:flex-start}
+.short-group .section-head h2{font-size:1.4rem}
+.short-summary .concept-body ol{margin-top:0}
+.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.comparison-grid p{margin:6px 0 12px;color:var(--muted)}
+.source-heading{margin-top:19px}
+@media(max-width:880px){.practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+  .comparison-grid,.practice-grid{grid-template-columns:1fr}
+  .option-status{font-size:.8rem}
+}
+@media(max-width:400px){.short-group .section-head{align-items:flex-start;flex-direction:column;gap:7px}}
+.study-entry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.study-entry .practice-link{background:linear-gradient(135deg,#fff,#f5f0fe)}
+.footer-links{display:flex;gap:15px}
+.plan-steps{padding:0;list-style:none;display:grid;gap:12px;margin-top:10px}
+.plan-steps li{padding:14px;display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:13px;background:#fcfaff;margin:0}
+.study-time{background:#eee8ff;border-radius:10px;color:var(--accent-dark);font-weight:700;text-align:center;padding:4px 8px;white-space:nowrap}
+.plan-steps p,.study-chain{color:var(--muted);margin-top:6px}
+.plan-actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:8px;font-size:.92rem}
+.flash-card{margin-top:10px;min-height:235px;background:linear-gradient(130deg,#fff,#faf7ff)}
+.flash-card h2{margin:8px 0;max-width:30em}
+.flash-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted)}
+.flash-answer{border-left:3px solid #b59def;background:#f4eeff;border-radius:0 10px 10px 0;padding:10px 14px}
+.flash-answer ol{margin-top:5px}
+.flash-answer .short-keywords{margin-top:0}
+.mock-header h2{margin:5px 0}
+#mock-status{margin-top:8px;color:var(--accent-dark)}
+.mock-choice{min-width:0;border:0;margin:0;padding:0}
+.mock-choice+.mock-choice{margin-top:16px}
+.mock-choice legend{font-weight:700;max-width:100%;margin-bottom:7px;padding:0}
+.mock-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mock-option{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fbfaff}
+.mock-option input{margin-top:.35em;flex:none;accent-color:var(--accent)}
+.mock-correct{border-color:#99d8bf;background:var(--success-bg)}
+.mock-prompt{margin-top:17px}
+.material-text h4{margin:0 0 4px}
+.mock-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.mock-scores label{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.mock-scores input{width:72px;border:1px solid #d9d4e5;border-radius:8px;padding:6px}
+@media(max-width:680px){
+  .study-entry,.mock-options,.mock-scores{grid-template-columns:1fr}
+  .plan-steps li{grid-template-columns:1fr}
+  .study-time{justify-self:start}
+}
+.spine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:13px 0 0;padding-left:1.5em}
+.spine li{padding:4px 0;margin:0;color:var(--muted)}
+.spine li a{font-weight:730}
+.spine li p{margin-top:3px}
+@media(max-width:680px){.spine{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳到内容</a>
+<header class="header">
+  <div class="shell head-inner">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">马</span><span>马原期末复习</span></a>
+    <nav aria-label="主导航" class="nav">
+      <a href="#home" data-tab="home">首页</a>
+      <a href="#chapters" data-tab="chapters">专题复习</a>
+      <a href="#map" data-tab="map">思维导图</a>
+      <a href="#practice" data-tab="practice">练习</a>
+      <a href="#exam" data-tab="exam">考试说明</a>
+    </nav>
+  </div>
+</header>
+<main id="content" tabindex="-1" class="shell main"></main>
+<footer class="shell footer"><span>马克思主义基本原理 · 期末复习</span><span class="footer-links"><a href="https://19192207757-max.github.io/histology-embryology-review/review/">课程总网页</a><a href="#exam/backup">学习记录</a><a href="#exam/sources">资料来源</a></span></footer>
+<script>const chapters = [
+  {
+    name: '马克思主义观', short: '马克思主义观', glyph: '源', color: 'violet', pages: 76,
+    focus: '产生条件、组成部分、鲜明特征与当代价值',
+    cards: [
+      ['科学内涵与三个组成部分', '8–16', '马克思主义是由马克思、恩格斯创立并由后继者发展的科学理论体系。马克思主义哲学、马克思主义政治经济学、科学社会主义是三个有机统一的组成部分。', '经济学要解释资本主义如何运行，科学社会主义要解释无产阶级解放的条件和道路。'],
+      ['产生的历史条件', '17–25', '社会根源是资本主义生产方式的发展及其矛盾的显露。阶级基础是无产阶级作为独立政治力量登上历史舞台。思想渊源包括德国古典哲学、英国古典政治经济学、英法空想社会主义。', '把“社会根源、阶级基础、思想渊源”分别落实到经济、工人运动和理论来源。'],
+      ['创立标志与发展', '26–36', '1848年《共产党宣言》发表，标志着马克思主义公开问世。列宁在新的历史条件下发展了马克思主义。马克思主义在中国的理论发展立足中国具体实际。', '《共产党宣言》的年份与历史意义适合配对记忆。'],
+      ['马克思主义的鲜明特征', '40–46', '科学性、人民性、实践性、发展性。概括起来，马克思主义的鲜明特征是科学性与革命性的统一。', '题问“四个特征”就逐项列出，题问“集中概括”就答科学性与革命性统一。'],
+      ['当代价值与学习方法', '53–71', '它是观察当代世界变化的认识工具、指引当代中国发展的行动指南、引领人类社会进步的科学真理。学习时掌握基本立场、观点和方法，坚持理论联系实际。', '简答题按“世界、中国、人类”组织三个价值要点。']
+    ]
+  },
+  {
+    name: '辩证唯物主义世界观', short: '唯物主义世界观', glyph: '观', color: 'blue', pages: 233,
+    focus: '物质与意识、联系与发展、唯物辩证法三大规律',
+    cards: [
+      ['哲学基本问题', '4–13', '思维和存在的关系问题包括两方面。何者为第一性，区分唯物主义和唯心主义。思维能否认识存在，涉及可知论和不可知论。', '“谁决定谁”和“能不能认识”对应两条不同的划分标准。'],
+      ['物质、运动与时空', '24–38', '物质的唯一特性是客观实在性。运动是物质的根本属性和存在方式。物质运动是绝对的，静止是相对的。时间和空间是运动着的物质的存在形式。', '区分“唯一特性”与“根本属性”。'],
+      ['意识与客观规律', '39–64', '意识是物质世界长期发展的产物，是人脑的机能和对客观存在的反映。物质决定意识，意识能够通过实践能动地反作用于客观世界。发挥主观能动性以尊重客观规律为前提。', '遇到“规划、目标、方案改变现实”的材料，补上“通过实践”这一环。'],
+      ['普遍联系与永恒发展', '91–113', '联系具有客观性、普遍性、多样性和条件性。发展是前进上升的运动，发展的实质是新事物的产生和旧事物的灭亡。', '辨别新事物应考察它是否符合发展规律、具有生命力和发展前途。'],
+      ['对立统一规律与矛盾分析', '122–144', '矛盾双方既同一又斗争。同一性表现为在一定条件下相互依存、相互贯通。斗争性表现为相互排斥。普遍性寓于特殊性之中，要具体问题具体分析。', '主要矛盾对应多个矛盾的排序，矛盾的主要方面对应同一矛盾的双方。两点论与重点论要结合。'],
+      ['量变、质变与度', '145–156', '度是保持事物质的稳定性的数量界限。量变是质变的必要准备，质变是量变的必然结果，两者相互渗透。掌握适度原则，重视积累并把握促成质变的时机。', '用“积累—达到关节点—性质变化”串起材料。'],
+      ['否定之否定与辩证否定', '157–172', '辩证否定是事物的自我否定，是发展和联系的环节，实质是扬弃。否定之否定揭示了发展中前进性与曲折性的统一。', '“扬弃”包括克服旧因素和保留、改造积极因素。'],
+      ['唯物辩证法的五对基本范畴', '176–190', '用内容与形式把握结构，用本质与现象把握表现，用原因与结果分析生成关系，用必然与偶然认识趋势和具体实现形式，用现实与可能分析转化条件。', '从现象认识本质，分析条件才能判断何种可能性可以转化为现实。'],
+      ['辩证思维方法', '191–212', '在联系和发展中把握事物。复习归纳与演绎、分析与综合、抽象与具体、逻辑与历史相统一，并结合实际理解战略、历史、辩证、系统等思维能力。', '材料问治理方法时，先找关联因素，再抓主要矛盾和变化条件。']
+    ]
+  },
+  {
+    name: '辩证唯物主义认识论', short: '唯物主义认识论', glyph: '知', color: 'teal', pages: 166,
+    focus: '实践与认识、认识的两次飞跃、真理与价值',
+    cards: [
+      ['实践的本质、特征与形式', '31–52', '实践是人类能动地改造世界的社会性的物质活动，具有客观实在性、自觉能动性和社会历史性。基本形式包括物质生产实践、社会政治实践和科学文化实践。', '实践的基本结构由实践主体、实践客体和实践中介组成。'],
+      ['实践对认识的决定作用', '53–59', '实践是认识的来源、认识发展的动力、认识的目的，也是检验认识真理性的唯一标准。间接经验最终也来自实践。', '老师简答示例，记“来源、动力、目的、唯一标准”。'],
+      ['认识的本质及两次飞跃', '60–95', '认识是在实践基础上主体对客体的能动反映。从实践到认识完成由感性认识向理性认识的飞跃，再把理性认识用于指导实践。认识反复发展、不断深化。', '感性认识有感觉、知觉、表象，理性认识有概念、判断、推理。'],
+      ['真理的客观性、绝对性和相对性', '99–111', '真理是对客观事物及其规律的正确反映。真理的内容具有客观性。绝对性和相对性是真理的两种属性，任何具体真理的正确认识都有条件和限度。', '条件、范围变化时，超出适用范围地套用原结论可能产生谬误。'],
+      ['实践是检验真理的唯一标准', '112–119', '实践能够把主观认识同客观实际联系起来。实践标准的确定性在于它是唯一标准，不确定性在于具体实践有历史局限，检验需要持续展开。', '“唯一标准”与“某一次实践能否穷尽检验”分别作答。'],
+      ['价值评价与真理、价值的统一', '120–131', '价值反映客体对主体需要的意义。价值评价的结论与主体有关，也应以对客体属性和主体需要的正确认识为基础。成功的实践要合规律、合目的。', '认识论的“价值”与商品经济中的“商品价值”分开记。'],
+      ['认识世界、改造世界与自由', '135–159', '认识世界与改造世界相互促进，认识最终服务于实践。自由建立在认识和运用客观规律的基础上。理论创新要以实践为基础，并在实践中接受检验。', '应用题可用“调查发现问题—形成方案—试行验证—修正推广”说明认识循环。']
+    ]
+  },
+  {
+    name: '唯物史观', short: '唯物史观', glyph: '史', color: 'orange', pages: 163,
+    focus: '社会基本矛盾、历史发展的动力、人民群众',
+    cards: [
+      ['社会存在与社会意识', '6–18', '社会存在包含自然地理环境、人口因素和物质生产方式。物质生产方式是社会存在和发展的基础。社会存在决定社会意识，社会意识具有相对独立性并能动反作用于社会存在。', '相对独立性记三条：不完全同步和不平衡、历史继承与相互影响、能动反作用。'],
+      ['生产力与生产关系', '19–26', '生产力体现人和自然的关系，生产关系是物质生产中形成的人与人的关系。生产力决定生产关系。生产关系适合生产力状况时促进生产力发展，反之起阻碍作用。', '生产资料所有制关系在生产关系中起决定性作用。'],
+      ['经济基础与上层建筑', '27–30', '经济基础是由社会一定发展阶段的生产力所决定的生产关系的总和。上层建筑由意识形态以及相应的政治法律制度、组织和设施构成。经济基础决定上层建筑，上层建筑反作用于经济基础。', '判断制度规范、组织、意识形态时先看是否属于上层建筑。'],
+      ['世界历史与社会形态更替', '31–59', '生产力发展、交往扩大及世界市场形成使历史日益成为世界历史。社会形态更替具有统一性和多样性、客观必然性和历史选择性、前进性和曲折性。', '历史选择受到客观条件制约，人民群众是历史选择的主体。'],
+      ['社会发展有哪些动力', '65–109', '两对社会基本矛盾是根本动力。阶级斗争是阶级社会发展的直接动力。社会革命实现社会形态的质变，改革是推动社会进步的重要动力。科学技术是推动经济社会发展的强大杠杆。', '“根本、直接、重要”三个限定词要答准。'],
+      ['人民群众是历史的创造者', '112–138', '人民群众是社会物质财富和精神财富的创造者，是社会变革的决定力量。群众路线要求一切为了群众，一切依靠群众，从群众中来，到群众中去。', '简答先答三项历史作用，再视设问决定是否列群众路线。'],
+      ['历史人物与群众的关系', '139–149', '历史人物能够影响历史进程，其作用受社会历史条件、人民群众和社会发展规律制约。评价历史人物应运用历史分析方法和阶级分析方法。', '写“作用、条件、评价方法”即可形成一段材料分析。']
+    ]
+  },
+  {
+    name: '资本主义论（上）', short: '资本主义论（上）', glyph: '价', color: 'rose', pages: 168,
+    focus: '劳动价值论、剩余价值、人工智能与经济危机',
+    cards: [
+      ['商品二因素、劳动二重性', '10–23', '商品是为交换而生产的劳动产品，具有使用价值和价值。具体劳动创造使用价值，抽象劳动形成商品价值。商品价值体现商品生产者之间的社会关系。', '按“具体劳动—使用价值，抽象劳动—价值”配对。商品使用价值是价值的物质承担者。'],
+      ['价值量与劳动生产率', '24–31', '商品价值量由生产商品的社会必要劳动时间决定。其他条件不变时，部门劳动生产率提高，单位商品价值量降低。个别劳动生产率高于社会平均水平可带来竞争优势。', '辨别题干在问单位商品价值量、商品总量，还是生产者的个别劳动时间。'],
+      ['货币职能与价值规律', '32–62', '货币是固定充当一般等价物的商品。五种职能是价值尺度、流通手段、贮藏手段、支付手段、世界货币。价值规律要求商品交换以价值量为基础实行等价交换，价格受供求影响围绕价值波动。', '标价对应价值尺度，现款现货对应流通手段，清偿债务对应支付手段。'],
+      ['劳动价值论的意义', '63–82', '揭示商品价值来源与商品生产者之间的社会关系，为剩余价值理论奠定基础。理解当代生产时，应考察新的劳动形态，区分价值创造和财富生产。', '材料回答依次写“基本内容—理论意义—当代应用”。'],
+      ['劳动力商品与剩余价值', '93–100', '劳动力使用价值的特殊性在于使用时能创造超过自身价值的新价值。生产资料原有价值由具体劳动转移，雇佣工人的活劳动创造新价值。剩余价值来自剩余劳动。', '绝对剩余价值主要靠延长工作日，相对剩余价值靠缩短必要劳动时间。'],
+      ['人工智能、价值和财富', '101–106', '人工智能作为劳动资料可以提高生产率、增加使用价值产出。按课件的劳动价值论框架，机器在生产中转移其原有价值，活劳动创造新价值。资本获得利润需联系社会总剩余价值的分配来分析。', '先写生产了多少有用产品，再写谁形成了新价值。'],
+      ['资本循环与经济危机', '107–124', '产业资本循环包含购买、生产、销售三个阶段，依次采取货币资本、生产资本和商品资本形态。经济危机的实质是生产相对过剩，其根源是生产社会化同资本主义私人占有之间的矛盾。', '“相对过剩”是相对于有支付能力的需求而言。'],
+      ['资本主义政治制度与意识形态', '125–167', '复习资本主义国家职能、民主制度及其历史作用和阶级局限。分析意识形态时，应结合其经济基础、形成条件和社会作用。', '主观题可同时处理历史进步性和制度局限。']
+    ]
+  },
+  {
+    name: '资本主义论（下）', short: '资本主义论（下）', glyph: '变', color: 'blue', pages: 118,
+    focus: '垄断、经济全球化、二战后资本主义的新变化',
+    cards: [
+      ['自由竞争、集中与垄断', '6–16', '自由竞争推动生产和资本集中，集中达到一定程度就会产生垄断。垄断条件下竞争仍然存在，竞争的目的、手段和范围发生变化。', '先找集中再找垄断，复习垄断组织内部、垄断组织之间和非垄断企业之间的竞争。'],
+      ['金融资本与垄断利润', '17–29', '金融资本是工业垄断资本和银行垄断资本融合形成的资本。金融寡头以参与制实现经济上的控制。垄断价格是垄断组织取得垄断利润的重要手段。', '垄断价格可以改变价值和剩余价值的分配，商品价值量仍受社会必要劳动时间制约。'],
+      ['国家垄断资本主义', '30–49', '国家政权同私人垄断资本相结合，形成国家垄断资本主义。主要形式包括国家所有和经营、国家与私人共有合营、参与私人垄断资本再生产、宏观调节和微观规制。', '它能在一定范围内调节矛盾，仍建立在资本主义基本制度之上。'],
+      ['垄断资本的国际扩展', '50–57', '垄断资本跨国扩展以争夺市场、资源和有利投资条件。复习借贷资本、生产资本和商品资本输出，以及跨国公司的作用。', '材料中区分贷款、设厂和输出商品三种行为。'],
+      ['经济全球化的表现与影响', '63–85', '国际分工深化，课件着重列出生产、贸易、金融全球化。技术进步和跨国公司发展推动这一过程。对发展中国家，机遇与依附、冲击、风险等压力并存。', '材料题可以按“表现—原因—双重影响—应对”组织。'],
+      ['如何分析逆全球化', '80–85', '课件从贸易保护主义、跨境活动受限等现象分析逆全球化，联系全球化过程中收益和风险分配不均等背景。生产力发展和国际交往仍推动各国经济联系。', '分析时分别写全球化的长期动力与逆全球化的具体政策表现。'],
+      ['二战后资本主义的新变化', '88–106', '二战后，资本占有形式、劳资关系及分配、社会阶层结构、经济调节机制和政治制度等发生变化。科技进步、社会斗争、制度竞争和改良推动调整，资本主义基本矛盾仍然存在。', '答原因、表现、实质三问时，分别指明哪一项是题目要求。'],
+      ['资本主义的历史地位与趋势', '107–117', '资本主义推动过生产力和社会组织的发展，也具有经济危机、两极分化等局限。基本矛盾说明其历史暂时性，制度更替是长期、复杂的历史过程。', '把历史进步性、自身局限性和发展趋势分点写清。']
+    ]
+  }
+];
+const choices = [
+  [1,'下列哪一项属于马克思主义的三个基本组成部分？',['科学社会主义','德国古典哲学','英法空想社会主义','英国古典政治经济学'],0,'科学社会主义是组成部分，其余三项是形成马克思主义的思想来源。','15–25'],
+  [1,'马克思主义产生的阶级基础是什么？',['近代自然科学的进步','无产阶级作为独立政治力量登上历史舞台','世界市场的形成','德国古典哲学的发展'],1,'无产阶级独立的政治斗争为马克思主义的产生提供了阶级基础。','17–25'],
+  [1,'通常以哪一事件作为马克思主义公开问世的标志？',['《资本论》第一卷出版','巴黎公社成立','《共产党宣言》发表','十月革命胜利'],2,'1848年《共产党宣言》发表，标志着马克思主义公开问世。','26–30'],
+  [1,'课件用哪一表述集中概括马克思主义的鲜明特征？',['人民性与审美性的统一','科学性与宗教性的统一','实证性与超验性的统一','科学性与革命性的统一'],3,'课件给出科学性、人民性、实践性和发展性，集中概括为科学性和革命性的统一。','40–46'],
+  [1,'马克思主义政治经济学的直接思想来源之一是？',['英国古典政治经济学','德国古典哲学','古希腊自然哲学','法国启蒙时期的契约学说'],0,'英国古典政治经济学提供了直接思想来源之一，德国古典哲学是马克思主义哲学的直接理论来源之一。','25'],
+  [1,'下列哪种做法体现了理论联系实际？',['将结论当作任何地方都能直接套用的公式','把理论用于分析具体问题，并依据实践检验和发展认识','用理论名称代替对事实的分析','把掌握原理等同于背诵所有原文'],1,'用基本立场、观点和方法分析实际问题，在实践中检验和发展认识。','68–71'],
+  [2,'哲学基本问题的第一方面回答什么？',['事物是否变化','社会形态如何更替','思维和存在何者为第一性','认识是否经历两次飞跃'],2,'第一方面区分唯物主义和唯心主义，第二方面涉及思维能否认识存在。','4–13'],
+  [2,'物质的唯一特性是？',['时空性','可感知性','多样性','客观实在性'],3,'客观实在性是物质的唯一特性，运动是物质的根本属性和存在方式。','24–38'],
+  [2,'意识发挥能动作用、改变现实的基本途径是？',['实践活动','逻辑推演本身','主观愿望本身','语言命名'],0,'意识通过指导人的实践活动作用于客观世界。','39–64'],
+  [2,'同一项治理方案因流域条件差异作出调整，主要体现什么方法？',['以个别经验代替规律','具体问题具体分析','取消统一目标','依靠主观愿望决定结果'],1,'按具体条件调整措施，体现矛盾的特殊性及具体问题具体分析。','134–144'],
+  [2,'“矛盾一方在一定条件下转化为另一方”体现矛盾的哪一属性？',['客观性','普遍性','同一性','斗争性'],2,'同一性包括对立面的相互依存和一定条件下的相互转化。','123–132'],
+  [2,'在一项工作面临多项问题时，优先解决起支配作用的问题，是在抓什么？',['矛盾的次要方面','同一矛盾的主要方面','非根本矛盾','主要矛盾'],3,'多个矛盾比地位，选主要矛盾。同一矛盾的双方比地位，才讨论主要方面。','137–140'],
+  [2,'“度”在唯物辩证法中指什么？',['保持事物质的稳定性的数量界限','任何数量的增加','事物发生质变后的新状态','衡量主观意愿的标准'],0,'在一定的数量界限内，事物保持其原有的质。','145–156'],
+  [2,'辩证否定的实质是？',['彻底抛弃一切','扬弃','一成不变','无条件复归'],1,'扬弃意味着克服消极因素并保留、改造积极因素，是事物发展的环节。','157–172'],
+  [3,'检验认识真理性的唯一标准是什么？',['多数人的赞同','理论的逻辑自洽','实践','权威意见'],2,'实践能够将主观认识与客观实际相联系。','53–59、112–119'],
+  [3,'从试验观察中形成对问题机制的理论解释，主要体现哪一过程？',['从理性认识回到实践','从理论退回到概念','从感性认识回到经验本身','从感性认识上升到理性认识'],3,'由对现象的感知上升到对本质和规律的把握，是第一次飞跃的核心。','75–90'],
+  [3,'学习者通过别人的实验报告获得间接经验，其认识内容的最终来源是？',['实践','文字本身','先天观念','信息传播渠道'],0,'报告是获得认识的渠道，内容归根到底来自实践。','53–59'],
+  [3,'实践标准具有不确定性，是因为？',['实践以主观感受为准','具体实践受一定历史条件限制','多数意见能取代实践','真理的标准随个人改变'],1,'实践是唯一标准，但具体实践受历史条件限制，检验可随实践发展而深化。','112–119'],
+  [3,'成功实践中真理尺度和价值尺度应怎样结合？',['以个人偏好决定真理','只要求提高效率','合规律性与合目的性统一','把认识对象交给主观想象'],2,'既尊重客观规律，也指向符合现实条件的实践目的。','120–131'],
+  [3,'对认识的第二次飞跃，表述正确的是？',['从表象形成概念','从个别经验归纳一般经验','从感觉形成知觉','把理性认识用于指导实践并接受检验'],3,'第二次飞跃是从认识回到实践。','90–95'],
+  [3,'依据马克思主义自由观，获得自由的现实条件是？',['认识客观规律并在实践中运用它','有愿望就能摆脱客观条件','回避所有外在约束','让偶然性决定一切'],0,'自由建立在认识必然和实践地改造世界的基础上。','142–151'],
+  [4,'社会存在中，对社会发展起决定作用的是？',['人口数量','物质生产方式','思想观念','地理环境'],1,'物质生产方式是社会存在和发展的基础及决定力量。','10–18'],
+  [4,'下列哪项最直接体现社会意识的相对独立性？',['社会观念与生产生活从来毫无关系','社会意识总和社会存在同步变化','既有观念有历史继承性，也可能滞后于现实变化','个人都拥有完全相同的观念'],2,'不完全同步和历史继承性都是相对独立性的表现。','14–17'],
+  [4,'社会历史发展的根本动力是？',['历史人物的意愿','阶级斗争','技术发明','社会基本矛盾'],3,'生产力与生产关系、经济基础与上层建筑的矛盾推动社会历史发展。','65–70'],
+  [4,'哪一项属于生产关系的内容？',['生产资料所有制关系','劳动工具的性能','劳动者生产技能','自然资源的质量'],0,'所有制、生产中的关系和产品分配关系都属于生产关系。','19–26'],
+  [4,'人民群众在社会变革中发挥什么作用？',['仅充当旁观者','是社会变革的决定力量','仅负责传播现成思想','其作用完全由历史人物赋予'],1,'人民群众创造物质财富和精神财富，也是社会变革的决定力量。','112–138'],
+  [4,'“从群众中来，到群众中去”直接体现什么？',['自然地理环境决定论','个人英雄主义','群众路线的领导方法和工作方法','经济基础的构成方式'],2,'群众路线把群众实践中的意见集中起来，经实践检验，服务群众。','135–138'],
+  [4,'在阶级社会中，社会发展的直接动力是？',['社会心理的流行变化','人口增长','自然条件的改变','阶级斗争'],3,'阶级斗争是阶级社会发展的直接动力，社会基本矛盾是根本动力。','75–86'],
+  [5,'形成商品价值的是哪一种劳动？',['抽象劳动','具体劳动','自然力','劳动工具的磨损'],0,'具体劳动创造使用价值，抽象劳动形成价值。','14–23'],
+  [5,'商品价值量由什么决定？',['个别生产者实际用时','社会必要劳动时间','商品挂牌价格','买方的主观评价'],1,'由社会必要劳动时间决定，个别劳动时间可能高于或低于这个标准。','24–31'],
+  [5,'某行业劳动生产率普遍提高，其他条件不变，单位商品的价值量怎样变化？',['增加','不变','降低','必然降为零'],2,'社会必要劳动时间缩短，单位商品价值量降低。','24–31'],
+  [5,'使用货币清偿到期债务体现什么职能？',['价值尺度','流通手段','贮藏手段','支付手段'],3,'债务清偿体现支付手段。标价体现价值尺度。','41–52'],
+  [5,'在工作日总长度不变时，通过提高生产率缩短必要劳动时间，增加的是？',['相对剩余价值','绝对剩余价值','生产资料原有价值','劳动力原有价值'],0,'必要劳动时间缩短，剩余劳动时间相应延长。','98–100'],
+  [5,'按课件框架，生产过程中作为劳动资料的人工智能设备，其原有价值如何进入新产品？',['由设备独立创造等量新价值','随设备耗用转移到产品中','由售价任意决定生产了多少新价值','由使用者的喜好直接创造'],1,'机器等生产资料转移原有价值，活劳动创造新的价值。','101–106'],
+  [5,'资本主义经济危机的实质是什么？',['生产绝对不足','任何周期内的价格波动','生产相对过剩','社会需求的总消失'],2,'过剩是相对于有支付能力的需求而言。','112–124'],
+  [5,'商品价格受供求影响围绕价值波动，体现什么？',['价值量由供求独立决定','所有交换都严格价格等于价值','货币没有价值尺度职能','价值规律发挥作用的表现形式'],3,'价格围绕价值波动体现价值规律在商品经济中的作用。','53–62'],
+  [6,'自由竞争资本主义向垄断资本主义过渡的直接经济过程是什么？',['生产和资本集中达到一定程度','市场完全停止交易','国家接管全部企业','社会分工消失'],0,'竞争促使生产和资本集中，集中达到一定程度产生垄断。','6–16'],
+  [6,'金融资本是怎样形成的？',['小农经济与商品货币经济结合','工业垄断资本与银行垄断资本融合','商业资本和小农土地结合','国际贸易完全替代工业'],1,'金融资本来自工业垄断资本和银行垄断资本的融合。','17–22'],
+  [6,'关于垄断与竞争，下列说法正确的是？',['垄断一出现，竞争就停止','垄断只有在无竞争的市场上才能存在','垄断和竞争并存，竞争的方式和范围会发生变化','垄断只会产生价格上的竞争'],2,'垄断不能消除竞争条件，垄断组织之间等仍存在竞争。','14–16'],
+  [6,'国家垄断资本主义的本质是？',['任何形式的公共服务','公有制取代私人垄断资本','国民经济完全没有市场调节','国家政权与私人垄断资本相结合'],3,'国家调节能缓和一定矛盾，制度仍建立在资本主义生产关系上。','30–40'],
+  [6,'经济全球化影响的恰当概括是？',['既提供贸易和技术等机遇，也伴随不平等和风险跨境传导','收益在国家之间必然平均分配','只影响金融部门','所有国家都无法获得发展机会'],0,'经济全球化有积极作用，也会带来外部冲击和发展不平衡。','63–85'],
+  [6,'资本主义的新变化对其基本矛盾产生了怎样的影响？',['彻底消除了基本矛盾','一定程度调节了矛盾，基本矛盾依然存在','使生产社会化完全消失','改变了剩余价值的来源'],1,'二战后的调整涉及管理、分配和调节等方面，基本矛盾依然存在。','88–106']
+];
+
+const shorts = [
+  [3,'简述实践在认识过程中的决定作用。',['实践是认识的来源。','实践是认识发展的动力。','实践是检验认识真理性的唯一标准。','实践是认识的最终目的。'],'53–59',true],
+  [1,'简述马克思主义的鲜明特征。',['科学性。','人民性。','实践性。','发展性。','集中体现为科学性与革命性的统一。'],'40–46'],
+  [1,'马克思主义产生的条件有哪些？',['社会根源是资本主义生产方式的发展及其矛盾显露。','阶级基础是无产阶级作为独立政治力量登上历史舞台。','理论来源包括德国古典哲学、英国古典政治经济学和英法空想社会主义。'],'17–25'],
+  [2,'简述矛盾同一性和斗争性的含义及关系。',['同一性表现为矛盾双方相互依存，并在一定条件下相互转化。','斗争性表现为对立面相互排斥、相互分离。','二者相互联结、相辅相成，推动事物变化发展。'],'122–133'],
+  [2,'简述量变和质变的辩证关系。',['量变是质变的必要准备。','质变是量变的必然结果。','量变与质变相互渗透。'],'145–156'],
+  [3,'简述认识过程的两次飞跃。',['从感性认识上升到理性认识。','从理性认识回到实践，指导并接受实践检验。','实践、认识、再实践、再认识，循环往复并不断深化。'],'75–95'],
+  [3,'简述实践作为检验真理标准的确定性与不确定性。',['确定性在于实践是检验真理的唯一标准。','不确定性在于每一具体实践都受一定历史条件限制。','两者统一于人类不断发展的社会实践。'],'112–119'],
+  [4,'简述社会存在与社会意识的辩证关系。',['社会存在决定社会意识。','社会意识具有相对独立性。','社会意识能动地反作用于社会存在。'],'10–18'],
+  [4,'简述人民群众在历史发展中的作用。',['社会物质财富的创造者。','社会精神财富的创造者。','社会变革的决定力量。'],'127–138'],
+  [5,'简述商品的二因素及劳动的二重性。',['商品的二因素是使用价值和价值。','劳动的二重性是具体劳动和抽象劳动。','具体劳动创造使用价值，抽象劳动形成价值。'],'14–23'],
+  [5,'简述生产剩余价值的两种基本方法。',['绝对剩余价值生产通过延长工作日等方式延长剩余劳动时间。','相对剩余价值生产在工作日长度不变时缩短必要劳动时间，相应延长剩余劳动时间。'],'98–100'],
+  [5,'简述价值规律的基本内容和表现形式。',['商品的价值量由生产该商品的社会必要劳动时间决定。','商品交换以价值量为基础，按照等价交换原则进行。','受供求影响，商品价格围绕价值上下波动。'],'53–62'],
+  [6,'简述国家垄断资本主义的主要形式。',['国家所有并直接经营。','国家与私人共有、合营。','国家参与私人垄断资本的再生产过程。','宏观调节。','微观规制。'],'30–40'],
+  [6,'简述经济全球化的主要表现。',['生产全球化。','贸易全球化。','金融全球化。'],'68–70']
+];
+
+const materials = [
+  {
+    title:'劳动、人工智能与生态文明', type:'老师样题', description:'老师给出的是三段材料的主题，下列短段落按主题拟写，供练笔使用。',
+    excerpts:[
+      ['劳动的重要性','社会生产离不开劳动。科研人员改进工艺，工人操作生产线，服务人员在协作中满足新的社会需要。劳动形式随技术进步不断变化。'],
+      ['生态保护与发展','某地修复山林、水系后，通过生态农业和自然教育发展新产业。当地将生态承载力写入规划，并建立长效养护机制。'],
+      ['人工智能与生产','某制造企业部署视觉质检和自动排产系统，缩短交付周期。团队仍需负责系统研发、运维、工序设计及异常处置。']
+    ],
+    prompts:[
+      ['论述劳动价值论及其当代意义。',[
+        '商品具有使用价值和价值，生产商品的劳动有具体劳动和抽象劳动之分。具体劳动创造使用价值，抽象劳动形成商品价值，商品价值量由社会必要劳动时间决定。',
+        '劳动价值论揭示了商品经济中价值的形成及商品生产者之间的社会关系，为分析剩余价值及资本主义生产关系提供理论基础。',
+        '材料中的研发、生产和服务共同体现当代劳动形式的多样化。把握新职业和技术协作时，应具体分析社会劳动的组织方式，并区分价值形成与财富生产。'
+      ],'专题五 PDF 第14–31、63–82页'],
+      ['如何认识人工智能在价值创造和财富生产中的作用？',[
+        '从财富生产看，人工智能是先进劳动资料，可提高劳动生产率、减少单位产出的时间、增加或改善使用价值。材料中的自动排产和视觉质检缩短了交付周期。',
+        '从价值形成看，按课件的劳动价值论框架，作为生产资料的设备在耗用中转移原有价值，活劳动创造新价值。研发、运维和工序设计等活动仍需要人的劳动，应结合具体生产关系分析。',
+        '企业采用新技术可能获得成本和竞争优势。随着技术普及，若社会必要劳动时间下降，单位商品价值量也会变化。产量增加和单位商品价值量降低可以同时出现。'
+      ],'专题五 PDF 第24–31、93–106页'],
+      ['如何理解“绿水青山就是金山银山”的理念？',[
+        '生态环境为生产生活提供基础条件。经济活动依赖资源和生态系统，应从普遍联系和长远发展的角度认识保护与发展的关系。',
+        '结合材料，山林、水系修复改善了生态条件。生态农业和自然教育是在保护生态、符合承载能力的前提下，把生态优势转化为发展优势的具体途径。',
+        '实践中应尊重自然规律，具体分析区域生态条件，完善规划、治理、监测和长效养护。生态价值也体现在公共福祉和长期安全上。'
+      ],'可联系专题二 PDF 第39–64、91–113、134–144页']
+    ]
+  },
+  {
+    title:'从小范围试点到公共服务改进', type:'练习题', description:'练习用材料与参考作答。',
+    excerpts:[['社区助餐试点','街道根据调查制定社区助餐方案。首轮试点发现部分老人因距离远无法到点就餐。街道和居民代表讨论后调整网点，结合上门服务，随后根据参与率与服务反馈继续修订方案。']],
+    prompts:[
+      ['结合材料，分析实践与认识的辩证关系。',[
+        '实践是认识的基础。需求调查和试点提供了形成认识的材料，服务中的问题推动认识发展，参与率与使用反馈用于检验方案，改进服务是形成认识的目的。',
+        '正确认识对实践有指导作用。根据首轮实施认识到距离问题，再用这一认识指导网点调整及上门服务安排，体现从实践到认识再回到实践。'
+      ],'专题三 PDF 第53–59、75–95页'],
+      ['用矛盾分析法说明如何推进这一方案。',[
+        '坚持具体问题具体分析，按居民出行能力、社区布局和服务半径设计供给。',
+        '抓住试点暴露的服务可及性问题，同时兼顾经费、人手和服务质量等因素，将重点论与两点论结合。'
+      ],'专题二 PDF 第134–144页']
+    ]
+  },
+  {
+    title:'自动化升级与产业链协作', type:'练习题', description:'练习用材料与参考作答。',
+    excerpts:[['智能生产改造','一家零部件企业通过自动化改造减少返工，并依赖跨国供应商获取关键设备。上游交货不稳曾影响正常生产。企业随后拓展供货渠道，并开展本地合作研发。']],
+    prompts:[
+      ['用价值规律解释企业改进工艺的动力。',[
+        '价值量由社会必要劳动时间决定。生产条件改进可降低个别劳动时间，在市场价格相近时使企业获得竞争优势。',
+        '若新技术在行业内普及，生产率普遍提高，社会必要劳动时间缩短，单位商品价值量会下降。'
+      ],'专题五 PDF 第24–31、53–62页'],
+      ['结合材料说明经济全球化的双重影响。',[
+        '全球分工和跨境合作便利企业获取设备、知识和市场，促进生产率提升。',
+        '供应链联系也会传导断供风险。拓展供应渠道和支持本地合作研发，可以在利用国际协作的同时提高生产韧性。'
+      ],'专题六 PDF 第63–85页']
+    ]
+  }
+];
+const explanations = [
+  [
+    ['三个部分分别回答如何认识世界、如何理解资本主义的运行、社会变革指向何处。把它们联系起来，能看出马克思主义既提供分析方法，也讨论具体社会关系和实践方向。','分析一家工厂：唯物史观考察生产条件与社会关系；政治经济学分析工资、利润的来源；科学社会主义讨论劳动者解放的历史条件。',[[4,2],[5,5]]],
+    ['工厂制度和市场扩张使社会化生产迅速发展，也使资本和劳动的矛盾集中显露。工人运动提出了新的实践课题，已有哲学、经济学和社会主义思想则提供了可批判吸收的理论材料。','题干出现机器生产、周期性危机和有组织的工人运动，可分别对应社会根源和阶级基础；出现三种学说时再答思想渊源。',[[5,7],[4,5]]],
+    ['《共产党宣言》体现马克思主义从理论形成走向公开的政治纲领。理论要继续解释后来的实践，因此列宁的探索和马克思主义在中国的发展都要放回各自的历史条件理解。','同一个普遍原理应用于不同国家，需要先分析当地的社会结构和现实问题。这能用矛盾的普遍性和特殊性来解释。',[[2,5],[3,7]]],
+    ['科学性说明理论以揭示客观规律为基础；人民性说明站在谁的立场；实践性说明理论在哪儿产生、检验并发挥作用；发展性说明理论如何在新实践中丰富。四点共同说明科学性与革命性的统一。','研究劳动者工作条件时，既要调查生产安排、收入及劳动时间，也要立足改善现实问题，并根据实践反馈修正措施。',[[3,2],[4,6]]],
+    ['认识工具帮助分析问题，行动指南强调原理与具体行动结合，科学真理指向对社会发展规律的把握。复习时可先写三项当代价值，再围绕题干选一个层面展开。','面对新技术问题，先查清实际应用与劳动关系，再用政治经济学概念作分析；结论要随新的事实和实践更新。',[[3,3],[5,6]]]
+  ],
+  [
+    ['第一方面讨论世界的本原及意识和物质的关系。第二方面讨论认识能力。判断题要先辨认题干在谈“谁是第一性”，还是谈“我们能否认识”。','认为外部世界独立于人的感觉，回答的是第一方面。认为人能借助观测逐步认识外部世界，回答的是第二方面。',[[2,2],[3,3]]],
+    ['客观实在性说的是物质独立于人的意识而存在，运动说的是物质怎样存在。静止通常是在特定参照或某种性质保持稳定的意义上成立。','人在行驶的列车里相对座位是静止的，相对站台却在运动。参照不同，也可以说明绝对运动与相对静止的统一。',[[2,3],[2,4]]],
+    ['物质条件和客观规律为行动规定了可能性。人可以认识这些条件、设定目标、设计行动，经过实践改变条件或事物的状态。','治理河道时，要先掌握降雨、水位及污染源。形成治理方案后，仍需靠实际施工和管理改善水质。',[[3,2],[3,7]]],
+    ['普遍联系要求考察事物所处的系统及具体条件。发展强调由低级向高级、由简单向复杂的趋势，判断新事物须看它与客观规律和现实条件的关系。','上游排水会影响下游水质，治理要考虑整个流域。一个刚推出的方案也要经过试验，才能判断它有没有持续发展的条件。',[[2,8],[4,4]]],
+    ['同一性与斗争性描述同一矛盾的双方如何联系。普遍性与特殊性说明共同规律通过具体矛盾表现。实际分析先识别各方关系，再排序并找转化条件。','社区助餐既要增加可及性，也受场地、人手和预算约束。某片区最紧迫的是距离问题，先解决网点布局，同时兼顾服务质量和成本。',[[2,6],[4,5]]],
+    ['量变积累在一定范围内保持原有性质。越过关节点时，事物的性质或结构发生变化。新质形成后，又为新的数量变化开辟空间。','同样压强下，水温逐步上升属于量变，达到沸点并发生相变能帮助理解关节点。分析现实材料时，要交代具体条件。',[[2,7],[2,5]]],
+    ['辩证否定来自事物内部矛盾的发展，克服原有结构中的消极因素，并在新结构中保留或改造积极因素。发展可能经历反复，整体趋势仍可向前。','改造旧生产线时，淘汰低效的人工记录环节，同时保留成熟的安全规程并接入自动监控。',[[2,6],[3,3]]],
+    ['五对范畴是不同观察角度。材料出现多种解释时，可先分辨表面现象和内在机制，再考察原因、条件与结果，估计现实条件所支持的可能走向。','销量暂时上升是现象。只有结合价格、需求和长期订单，才可能判断其原因，以及增长是否会持续。',[[2,4],[2,9]]],
+    ['归纳从具体材料找共同点，演绎用一般原理检验具体推论。分析把复杂问题拆开，综合再把环节放回整体。考察历史条件能帮助理解事物形成的逻辑。','分析价值规律时，可以从多家工厂的用时和价格资料归纳共性，再用社会必要劳动时间原理推演行业提效的影响。',[[5,2],[3,3]]]
+  ],
+  [
+    ['一个实践过程具有行动者、改造的对象以及把二者连接起来的工具或方式。实践有目的，也要受工具、物质条件和社会分工制约。','种植试验中，研究者是主体、实验地块和作物是客体，灌溉设备与操作方法是中介。试验改变了作物生长条件并产生客观结果。',[[2,3],[3,2]]],
+    ['四个作用分别回答认识从哪来、为何发展、服务于什么、怎样证实。来源与目的分别落在起点和归宿，动力与标准则说明实践怎样促使认识前进并检验它。','试点暴露需求是来源，待解决的问题推动团队继续调查是动力，落地效果检验方案，最终要用认识改善服务。',[[3,3],[3,5]]],
+    ['第一次飞跃把感觉、知觉和表象提炼成概念、判断和推理，试图把握本质。第二次飞跃用这套判断指导行动，并通过实际结果检验、修正它。','观察多个路口拥堵时段，推断配时与人流不匹配，属于从感性到理性；调整信号灯后比较通行率，属于从认识到实践。',[[3,2],[3,5]]],
+    ['客观性回答真理所反映的内容是否符合实际。绝对性指正确认识中包含客观真实的内容，相对性指认识有具体的条件、深度与范围，可以继续深化。','“水在标准大气压下约 100℃ 沸腾”在给定条件下有客观内容。换到高海拔地区，应重新考虑气压条件。',[[3,5],[2,5]]],
+    ['实践能产生可与原判断相比较的客观结果，因此是检验的唯一标准。某次试验覆盖的对象和条件有限，更广泛、更长时间的实践还可以深化检验。','一个社区的试点支持方案在当地有效。推广到人口结构不同的区域时，仍要在新条件下检验并调整。',[[3,2],[3,4]]],
+    ['真理尺度要求合乎客观规律，价值尺度要求符合主体的合理需要。两者在实践中统一，需要在事实判断的基础上评估目标、收益及影响。','规划医院布局时，交通流量和服务半径是事实判断；公平可及性是价值目标。选址要同时考虑测算结果和服务需求。',[[2,3],[5,1]]],
+    ['认识规律是有效改造世界的前提，改造过程又提供新的认识材料。自由体现在依照规律选择、创造条件并实现目的，理论创新也沿着这一过程推进。','要提高农业抗旱能力，可先了解水循环，再测试节水措施，最后按不同土壤、气候条件修正技术。',[[3,3],[2,3]]]
+  ],
+  [
+    ['先分析人们如何生产、生活和交往，再解释相应观念怎样形成。观念有自身传承和变化节奏，还可以通过制度选择与集体行动影响现实。','交通条件变化催生通勤观念和出行平台，出行安全意识又可促成新的规则与投资。既有习惯的变化往往慢于技术条件。',[[4,2],[4,3]]],
+    ['生产力看人用什么条件、以什么能力生产。生产关系看谁占有生产资料、生产中怎样协作、成果怎样分配。生产力发展会提出改变关系的要求，关系也会促进或阻碍发展。','引入自动化生产线属于生产力变化。随之出现的岗位协作、管理方式和分配安排属于生产关系中的具体问题。',[[4,3],[5,6]]],
+    ['生产关系的总和构成经济基础。与之对应的政治法律制度、组织和思想形式构成上层建筑。上层建筑通过制度安排巩固或调整经济基础。','某地形成新的产业组织方式后，可能更新劳动保障、合同和安全规制。用这一例子可以先写经济关系的变化，再写制度的回应。',[[4,2],[4,5]]],
+    ['交往和世界市场扩大，使地方历史受到其他地区生产变化的影响。共同的发展规律通过不同国情表现，阶段选择和实现形式可以多样。','一地的出口行业会受到异地需求、国际运价和原料供应共同影响。各地面对相同外部冲击，也可能采取不同的政策。',[[6,5],[2,5]]],
+    ['社会基本矛盾回答最深层的动力。阶级斗争、革命、改革和科技分别说明矛盾怎样在特定历史条件下表现或得到调整。作答时需按设问区分层次。','数字化拉动生产能力增长，岗位规则、产业组织和监管制度随后调整。可以同时辨认科技杠杆、基本矛盾的作用和制度调节。',[[4,2],[4,3]]],
+    ['人民群众的范围会随历史条件变化，在社会生产、精神生活与社会变革中发挥主体作用。群众路线把人民实践中的需求和经验纳入决策，再回到社会实践中检验。','制定社区服务方案时，居民和服务者提供真实需求与经验，也参与实施并反馈。这样能解释“从群众中来，到群众中去”。',[[4,7],[3,2]]],
+    ['评价人物应先查明其所处制度、社会条件和所处群体，再分析其行为对历史过程的具体影响。群众实践与时代条件提供了人物发挥作用的基础。','同一位技术改革推动者能否成功，既取决于行动能力，也取决于社会需求、已有技术、协作者和制度条件。',[[4,6],[4,5]]]
+  ],
+  [
+    ['商品可用，才可能进入交换；交换同时表现不同生产者的劳动如何在社会中被承认。具体劳动从工种和作用看，抽象劳动从一般人类劳动耗费看，是一次劳动的两种规定。','裁缝制作衣服，缝制使布料变成能穿的衣服，对应具体劳动和使用价值；把这种劳动作为一般社会劳动来计量，对应抽象劳动和价值。',[[5,2],[5,4]]],
+    ['社会必要劳动时间按当时正常生产条件、平均劳动熟练程度和强度衡量。企业提效能降低个别用时；行业普遍提效才会缩短单位商品所需的社会必要劳动时间。','行业平均做一件产品用两小时。一家企业把个别用时降到一小时，可能先取得优势；若同行普遍做到一小时，单位商品价值量随之降低。',[[5,1],[5,3],[5,6]]],
+    ['货币为价值提供共同表达形式，也承担不同交易职能。价值规律通过实际价格波动调节生产和交换、刺激技术改进，并可能带来生产者分化。','菜单标出菜价是价值尺度，点餐立即付款是流通手段，月结货款是支付手段。供不应求使成交价上升，也会引导更多生产者投入。',[[5,2],[5,5]]],
+    ['答论述时先写商品二因素、劳动二重性和价值量，继而说明这些概念如何引出剩余价值问题。当代应用要分析新技术改变了哪些劳动过程、财富产出和社会关系。','平台和算法改变了运输、生产、服务里的分工。分析时可问是谁承担了劳动、效率怎样改变，以及商品价值量受什么条件影响。',[[5,1],[5,5],[5,6]]],
+    ['劳动者出卖的是劳动力。购买劳动力的支出对应其价值，而劳动过程中产生的新价值可以超过它。用于补偿劳动力价值的工作时间是必要劳动时间，其余是剩余劳动时间。','设工作日 8 小时、必要劳动 4 小时，剩余劳动为 4 小时。工日延到 9 小时属于绝对剩余价值的思路。工日不变且必要劳动降到 3 小时，体现相对剩余价值。',[[5,2],[5,6],[5,7]]],
+    ['用“财富产出”和“新价值”两个角度读材料。作为劳动资料，AI 可以提高产量和效率，设备已有价值随耗用转移。价值分析要具体看研发、部署、运维和生产中的活劳动。','同一条产线加入视觉质检后，每天合格件更多。件数增加属于财富生产变化；设备折耗、工人劳动和社会必要劳动时间还要分别分析。',[[3,6],[5,2],[5,5],[4,2]]],
+    ['资本循环要把货币投入生产、形成商品并通过销售实现价值。社会化生产扩张与私人占有所产生的矛盾会表现为生产与有支付能力的需求脱节，并可能在危机中集中暴露。','厂商普遍扩大产量，实际购买力未同步扩张，商品便可能积压。社会仍有人需要商品，但购买条件限制了需求的实现。',[[5,5],[6,3],[6,7]]],
+    ['课件从经济基础和上层建筑的关系分析资本主义国家、民主和意识形态。理解其历史作用时考察它如何推动社会组织变化，理解其局限时考察政治参与所受的经济条件限制。','把一项劳动法规同时放进劳资关系与公共制度中观察，可以分析立法回应了什么矛盾、如何调节以及适用到什么程度。',[[4,3],[6,3],[6,7]]]
+  ],
+  [
+    ['竞争促进实力较强的资本通过积累、兼并等方式扩张，少数大企业可能取得对市场的支配地位。竞争会转为大组织之间争夺份额、技术、资源与规则。','一个行业由许多厂商变成少数大型厂商后，厂商仍会围绕专利、供应合同、定价和渠道开展竞争。',[[6,2],[5,3]]],
+    ['银行垄断资本与工业垄断资本融合后，金融寡头可以借助控股链条等方式影响更多企业。垄断利润反映对既有价值和剩余价值的分配影响。','少数大型资本集团通过控股和金融服务影响多家公司经营。理解这一点有助于区分生产领域的价值形成与分配领域的利润取得。',[[6,1],[5,5]]],
+    ['私人垄断资本难以独自承担大型基础设施、长期投资或总体经济调节，国家干预于是深化。调节可以缓和某些矛盾，制度性质仍要看占有和分配关系。','危机期间政府用采购和支出拉动需求，属于调节总需求；用市场规则约束行业行为，属于微观规制。',[[4,3],[6,7]]],
+    ['跨国扩展把资本活动从国内推向国际。概念题可按输出的对象区分：资金贷款、直接生产经营、商品销售。国际扩张使各地生产联系加深，也使矛盾跨境传导。','向海外项目贷款、到海外设厂、直接销售本国商品，分别帮助理解借贷资本、生产资本和商品资本的输出。',[[6,5],[4,4]]],
+    ['分工深化和技术进步降低跨境生产、贸易与金融活动的成本。经济体可以获得市场、设备和技术，也可能面临风险传导、收益分配不均与对关键环节的依赖。','企业借助国外的关键设备提高效率，但上游交货中断时也会减产。把“机遇”和“风险”分别对应到材料里的具体事实。',[[6,4],[6,6],[4,4]]],
+    ['有的经济体出于分配、就业或地缘考虑采用保护性政策，影响贸易投资以及供应链。一时的跨境限制，与技术进步、生产力发展和国际分工的长期动力可以并存。','提高关税影响某条贸易线路，企业可能调整供货国家或产业布局，形成新的跨境联系。答题时分别写政策影响和结构性动力。',[[6,5],[2,7]]],
+    ['用“变了什么、为什么变、基本矛盾怎样”三步作答。生产力发展和社会压力推动管理、福利、劳资及调节制度变化。变化的实质仍要落实到基本生产关系。','社会保障改善可以缓和生活压力。继续观察企业生产资料占有关系及剩余价值分配，才能判断制度性质是否发生根本改变。',[[6,3],[6,8],[5,7]]],
+    ['按历史阶段看，资本主义曾促进工业和社会化生产。随着生产社会化程度提高，私人占有及其矛盾也愈发突出，历史趋势需要通过长期复杂的过程实现。','一道材料若同时呈现生产效率提高和周期性危机，可以先分析历史进步性，再说明制度局限及其基本矛盾。',[[4,4],[5,7],[6,7]]]
+  ]
+];
+const detailTopics = [
+  [
+    [['唯物史观和剩余价值学说', '41–46', '唯物史观揭示社会历史发展的一般规律，剩余价值学说揭示资本主义生产方式运行的特殊规律。', '记成“一个说明社会历史，一个说明资本增殖”。'], ['两个发现对应不同分析层次。唯物史观从物质生产及其社会关系解释历史变化，剩余价值学说具体解释雇佣劳动条件下新价值怎样分割。','工厂由手工升级到机器生产，可用生产力与生产关系说明结构变化，再用剩余价值学说分析企业利润与雇佣劳动的关系。',[[4,2],[5,5]]]],
+    [['一般原理怎样落到具体实际', '31–36、68–71', '掌握立场、观点和方法，把基本原理同具体国情、时代条件和实践要求结合起来。', '用“原理—条件—运用—反馈”组织答题。'], ['一般原理提供分析框架，具体判断还要找实践条件。理解中国化时代化时，可结合矛盾的普遍性和特殊性，以及实践推动认识发展的观点。','同一项公共服务政策落地前，要先比较地区人口、交通和资源，再用试点反馈调整细节。',[[2,5],[3,3]]]]
+  ],
+  [
+    [['辩证法与形而上学的思维对立', '69–90', '唯物辩证法用联系、发展和矛盾的观点看世界。形而上学容易孤立、静止、片面地看问题。', '抓题干中的“有条件、在变化、要兼顾”三个线索。'], ['辩证思维要求把问题放回关系和发展过程，并分析变化的内部根据。判断单个指标时还要问它同其他指标的联系怎样。','评估改造项目不能只看当月收益，应把上下游、长期维护和环境代价放进同一分析。',[[2,4],[2,5],[2,9]]]],
+    [['新事物的判断与发展的道路', '104–113、157–172', '新事物符合客观规律并具有生命力与发展前途。事物发展体现前进性与曲折性的统一。', '出现得晚、规模暂时大，都不足以说明它是新事物。'], ['判断新事物看内在发展根据。成长过程中受到旧条件和既有利益限制，局部挫折与总体向前可以并存。','一项新工艺刚推广时使用者少。要看它能否长期解决实际问题，是否有扩大应用的条件。',[[2,4],[2,7],[6,6]]]]
+  ],
+  [
+    [['从感性材料形成理性认识的条件', '76–90', '占有丰富、真实的感性材料，并用科学思维对材料作加工。', '先有可靠材料，再做去粗取精、去伪存真、由此及彼、由表及里的加工。'], ['大量材料提供基础，合理的抽象和概括帮助识别本质。情感和意志可以激励探究，结论仍要以可靠材料和合理分析为依据。','实地记录多次排队时长后，区分偶然故障和规律性高峰，再推断拥堵是由时段分配造成。',[[3,3],[2,9]]]],
+    [['认识过程为什么反复发展', '90–95', '事物及其条件不断变化，认识主体的实践条件和能力也有历史局限。认识经过实践、认识、再实践、再认识，不断深化。', '讲反复性写“条件有限、需要反复”，讲无限性写“对象和实践继续发展”。'], ['一个阶段的正确认识可以指导实践。新问题、新条件和新的实践结果又会提出重新认识的任务。','一项社区服务经试点有效，推广到人口结构不同的街道时，调查、实施与评估会开始下一轮。',[[3,2],[3,4],[3,5]]]]
+  ],
+  [
+    [['科学技术的历史作用及其条件', '94–109', '科学技术是推动经济社会发展的强大杠杆，可改变生产方式、生活方式和思维方式。技术社会效果受社会制度、利益关系和使用方式影响。', '先答作用，再答发挥作用的社会条件。'], ['技术会拓展生产能力，但怎样部署、收益如何分配、风险由谁承担，要联系具体制度和组织安排。','自动化降低废品率，同时改变岗位技能要求。设备的技术作用和培训、劳动保障等社会安排要分别分析。',[[4,2],[4,5],[5,6]]]],
+    [['改革、社会革命与社会基本矛盾', '75–94', '阶级斗争是阶级社会发展的直接动力。社会革命实现社会形态的质变。改革是调整社会关系和制度安排、推动社会发展的重要动力。', '比较三者时，抓住直接动力、质变和制度调整三个关键词。'], ['社会基本矛盾是根本动力，革命与改革是矛盾在不同条件下推进社会变革的方式。应从涉及范围、变革程度和历史条件分析。','修改劳动保障规则调节既有经济关系，可说明改革的作用。分析社会形态更替时，还要考察占有关系与制度结构的根本改变。',[[4,3],[4,5],[4,6]]]]
+  ],
+  [
+    [['交换价值与价值形式的演进', '14–23、32–40', '交换价值是价值的表现形式。价值形式由简单或偶然形式发展到总和或扩大形式、一般价值形式和货币形式。', '记顺序“偶然交换—多种等价物—一般等价物—货币固定”。'], ['价值本身是凝结在商品中的无差别的人类劳动。交换价值以一种商品换取另一种商品的数量比例表现价值。货币固定成为一般等价物后，价值有了共同表达形式。','一件衣服偶尔换两袋米是简单形式，用共同货币标价则体现货币形式。',[[5,1],[5,3]]]],
+    [['资本积累与资本有机构成', '85–92、101–106', '把剩余价值的一部分转化为追加资本就是资本积累。资本有机构成是由技术构成决定并反映其变化的价值构成，通常用 c∶v 表示。', 'c 对应生产资料价值，v 对应劳动力价值。'], ['积累说明剩余价值如何用于扩大再生产，有机构成说明技术条件变化如何反映在生产资料与劳动力价值比例上。','企业把部分收益投入自动化设备，属于扩大投资。若其工艺所需设备增加且生产资料相对劳动力的价值比例提高，可以用有机构成解释。',[[5,5],[5,6],[5,7]]]]
+  ],
+  [
+    [['金融资本、参与制与金融垄断扩展', '17–29、41–49', '金融资本来自工业垄断资本和银行垄断资本的融合。金融寡头可通过参与制控制多层企业；金融垄断扩展伴随金融活动更复杂和风险累积。', '题干有层层控股先想参与制，有银行和工业融合先想金融资本。'], ['参与制说的是控制方式，金融资本说的是融合形成的资本形态。金融化可以扩大融资，也可能让风险在关联机构之间传递。','少数资本集团通过母公司和子公司股权链影响多家企业，能帮助理解参与制。',[[6,1],[6,2],[6,5]]]],
+    [['世界市场与经济全球化的历史联系', '63–74', '交通通信进步、生产力发展、世界市场扩大和跨国公司活动，使生产、贸易与金融更深地跨越国界。', '按“条件—跨境活动—联系加深”复述。'], ['世界市场为跨国活动提供空间，经济全球化强调分工、生产、贸易和金融联系的深化。两者既有历史联系，也有各自分析重点。','一个产品的研发、零件生产、组装和销售分布在不同国家，就能同时看到世界市场与全球生产分工。',[[4,4],[6,4],[6,5]]]]
+  ]
+];
+detailTopics.forEach((entries,index) => {
+  chapters[index].cards.push(...entries.map(([card]) => card));
+  explanations[index].push(...entries.map(([,detail]) => detail));
+});
+
+const extraFlash = [
+  [1,6,'唯物史观与剩余价值学说各揭示哪一层规律？','社会历史发展的一般规律 · 资本主义运行的特殊规律'],
+  [1,7,'怎样把一般理论用于具体问题？','找原理 · 查条件 · 用于行动 · 看结果'],
+  [2,10,'识别孤立、静止、片面思维，应改用哪些视角？','联系 · 发展 · 矛盾'],
+  [2,11,'判断新事物时，应考察什么？','是否符合客观规律 · 是否有生命力和发展前途'],
+  [3,8,'感性材料怎样转成理性认识？','先占有真实丰富材料，再作科学加工'],
+  [3,9,'为什么认识常需要重复试验、反复修正？','对象与条件变化 · 主体和实践有局限 · 再实践提供新认识'],
+  [4,8,'评价技术进步对社会的作用，应回答哪两个层次？','技术怎样改变生产生活 · 制度和使用方式怎样影响结果'],
+  [4,9,'社会革命与改革主要有何区别？','革命实现社会形态质变 · 改革调整既有社会关系和具体制度'],
+  [5,9,'价值形式发展的四个阶段如何依序复述？','简单或偶然 · 总和或扩大 · 一般 · 货币'],
+  [5,10,'资本积累和资本有机构成分别回答什么？','剩余价值怎样转成资本 · 技术关系怎样反映为 c∶v'],
+  [6,9,'金融资本的形成同参与制的关系是什么？','融合是资本形态 · 控股链是控制方式'],
+  [6,10,'世界市场如何促进生产、贸易和金融全球化？','跨国活动空间扩大 · 国际分工加深 · 要素流动加快']
+];
+const topicGroups = [
+  ['理论与方法','先了解理论的由来，再建立观察世界的基本方法。',[1,2]],
+  ['实践与社会','从认识怎样形成，进到社会怎样发展、谁创造历史。',[3,4]],
+  ['资本主义分析','从商品和劳动入手，再分析垄断、危机与全球化。',[5,6]]
+];
+const routes = [
+  {
+    title:'从客观规律到有效行动',
+    lead:'现实条件决定可以做什么。人通过实践形成认识、检验认识，再依据新认识调整行动。',
+    steps:[
+      [2,3,'辨认客观规律和能够改变的条件。'],
+      [3,2,'用调查与实践获得对问题的认识。'],
+      [3,3,'将方案投入试点，再根据反馈修正。'],
+      [3,6,'用客观结果与服务目标一同评价。']
+    ],
+    prompt:'遇到“试点、反馈、推广”类材料，可沿着这条线分析。',
+    link:'#practice/material/1'
+  },
+  {
+    title:'从商品到资本主义危机',
+    lead:'价值怎样形成，资本怎样获得剩余价值，生产扩张为什么可能导致危机。',
+    steps:[
+      [5,1,'先分清使用价值和价值，识别劳动二重性。'],
+      [5,2,'用社会必要劳动时间解释单位商品价值量。'],
+      [5,5,'从劳动力的特殊使用价值解释资本增殖。'],
+      [5,7,'用生产社会化与私人占有的矛盾解释相对过剩。'],
+      [6,3,'进一步分析国家调节如何应对矛盾及其限度。']
+    ],
+    prompt:'理解人工智能的影响时，可先定位生产效率，再分析价值形成。',
+    link:'#practice/material/0'
+  },
+  {
+    title:'把产业变迁放进历史条件',
+    lead:'生产力发展改变生产关系和制度安排，国际交往进一步扩大了变迁的影响。',
+    steps:[
+      [4,2,'先看技术、劳动者与生产工具发生了什么变化。'],
+      [4,3,'看劳动与分配关系的变化如何推动政策和规制调整。'],
+      [6,5,'将产业变化放入跨国分工和供应链。'],
+      [6,7,'分析调整的效果、条件及其制度限度。']
+    ],
+    prompt:'遇到“智能制造、产业转型、跨国协作”类材料，可从科技、制度和开放三个层次作答。',
+    link:'#practice/material/2'
+  }
+];
+function mapView() {
+  return pageHead('思维导图','从总体结构找到每章在回答的问题，再用三条主线练习跨专题分析。') + `
+    <section class="paper map-paper" aria-labelledby="map-title">
+      <div class="map-root"><h2 id="map-title">马克思主义基本原理</h2></div>
+      <div class="map-columns">${topicGroups.map(([title,intro,topics]) => `<section class="map-group">
+        <h3>${title}</h3><p>${intro}</p>
+        <div class="map-leaves">${topics.map(topic => {
+          const chapter = chapters[topic - 1];
+          return `<a class="map-leaf" href="#chapters/${topic}">
+            <span class="chapter-glyph ${chapter.color}" aria-hidden="true">${chapter.glyph}</span>
+            <span><strong>${chapter.name}</strong><span class="source">${chapter.focus}</span></span>
+          </a>`;
+        }).join('')}</div>
+      </section>`).join('')}</div>
+    </section>
+    <section class="block" aria-labelledby="routes-title">
+      <div class="section-head"><div><h2 id="routes-title">三条跨专题主线</h2><p>点击任一环节，直接打开那张考点卡。</p></div></div>
+      <div class="route-list">${routes.map(item => `<article class="paper">
+        <h3>${item.title}</h3><p class="muted">${item.lead}</p>
+        <ol class="route-steps">${item.steps.map(([topic,card,role]) => `<li>
+          <a href="#chapters/${topic}/${card}">${chapters[topic - 1].cards[card - 1][0]}</a><p>${role}</p>
+        </li>`).join('')}</ol>
+        <div class="route-foot"><p class="small">${item.prompt}</p><a class="btn secondary" href="${item.link}">练一道对应材料题</a></div>
+      </article>`).join('')}</div>
+    </section>` + comparisonView();
+}
+const extraChoices = [
+  [1,'一种理论能够回答新出现的社会问题，并根据新的实践成果不断丰富其内容。这一特点最直接体现马克思主义的什么特征？',['发展性','人民性','科学性','实践主体的社会性'],0,'材料的落点是理论不断丰富，直接对应发展性。实践为理论发展提供基础。','41–46'],
+  [1,'解释马克思主义为什么在19世纪欧洲产生时，工厂制度扩展和资本主义社会矛盾显露属于哪一层面？',['阶级基础','社会根源','理论来源','创立的文献标志'],1,'生产方式和社会矛盾属于社会根源，工人运动属于阶级基础。','17–25'],
+  [1,'下列哪一组正确对应了马克思主义的理论来源和理论组成部分？',['科学社会主义是理论来源，德国古典哲学是组成部分','英法空想社会主义和科学社会主义都只是理论来源','英国古典政治经济学是理论来源，马克思主义政治经济学是组成部分','三种思想渊源分别等同于三个组成部分'],2,'来源是被继承和批判吸收的既有成果，组成部分是形成后的理论结构。','15–25'],
+  [1,'研究青年就业问题时，先调查就业实际，再运用基本原理分析，并根据实际反馈调整方案。这最直接体现了哪种学风？',['只重结论记忆','以单一事例替代普遍规律','以先验设想替代调查','理论联系实际'],3,'从实际出发，把理论用于分析和解决问题，并回到实践检验。','68–71'],
+  [1,'把是否着眼于广大劳动者的利益作为考察理论立场的重要方面，主要对应哪项特征？',['人民性','发展性','认识的反复性','实践的客观实在性'],0,'人民性回答理论站在谁的立场、为谁谋求解放。','41–46'],
+  [2,'面对同一地区上下游水质变化，治理者先摸排排污、降雨与水流之间的相互影响，再制定分段方案。最直接体现哪一观点？',['物质的唯一特性是可感知性','事物的联系多样且有条件','事物的发展都没有曲折','偶然因素可以替代客观规律'],1,'不同地段、水文条件和排污环节之间有多种具体联系。','91–103'],
+  [2,'两种新技术都刚推出，其中一种符合实际需求且有持续应用条件。判断它是不是新事物的主要依据是什么？',['出现得是否最晚','初期是否占市场多数','是否符合发展规律并具有生命力','是否完全继承原来的生产方式'],2,'出现时间、早期规模和是否全盘继承都不是判定标准。','104–113'],
+  [2,'同一产品既有便捷性，也有维护难度。在评估该产品的性质时，重点判断这两个方面中哪一个占主导。这里主要运用哪组概念？',['必然与偶然','主要矛盾与次要矛盾','量变与质变','矛盾的主要方面与次要方面'],3,'题干比较的是同一矛盾内部两方面的地位。','137–140'],
+  [2,'治理团队发现某种污染风险有客观原因，仍可通过工程措施改变它发生的条件。说明什么？',['可以在认识规律的基础上创造和利用条件','客观规律会随意改变','只要提出目标就已改变现实','发挥能动性必须忽略外部条件'],0,'客观规律应尊重，规律发挥作用的具体条件可以通过实践改变。','54–64'],
+  [2,'对一项工艺改造结果，既追查原料与流程如何导致变化，也分析结果对后续流程的影响。主要运用哪对范畴？',['内容与形式','原因与结果','量与度','同一性与斗争性'],1,'关注变化怎样发生及其后续作用，就是在分析因果联系。','176–190'],
+  [3,'调查团队用一套问卷形成假设，换到新地点试行后发现只在部分条件下成立。最该补充说明什么？',['真理没有客观内容','正确认识可以免于检验','具体实践检验受条件制约，认识还需深化','多数人支持即可替代新的试验'],2,'既坚持实践检验的唯一标准，又具体考察每次实践的范围和条件。','102–119'],
+  [3,'下列哪项属于实践中的中介？',['进行现场测量的工作人员','接受治理的河道','对结果进行评价的服务对象','测量仪器及其使用方法'],3,'工具和方法把实践主体同实践客体联系起来。','31–43'],
+  [3,'用多次观察所得的数据形成关于设备故障的机制判断，这一步的核心是？',['从感性认识上升到理性认识','从认识回到实践','用已实施方案检验判断','由主观设想直接决定对象'],0,'复现、归纳现象并形成解释，体现第一次飞跃。','75–90'],
+  [3,'方案技术上可行，但距离太远，最需要服务的人难以使用。这一现象最适合提醒什么？',['只需检验技术指标','成功实践还要考察目标是否满足实际需要','事实判断和价值判断始终不能结合','价值评价等于个人好恶'],1,'技术可行体现一定条件下合规律，服务可及性关系到合目的。','120–131'],
+  [3,'通过试验形成判断后，把它用于改造现实并比较预期与实际结果，属于认识运动的哪个环节？',['只产生感性认识','提出新的假设便已完成检验','由认识回到实践','由个别感觉直接形成真理'],2,'用理性认识指导实践并接受检验，是第二次飞跃。','90–95'],
+  [4,'生产过程中人与人之间的组织协作方式，按唯物史观主要属于什么？',['生产工具','科学技术','自然地理环境','生产关系'],3,'生产关系包括生产资料所有制、生产中人与人的关系和产品分配关系。','19–26'],
+  [4,'新的产业关系发展后，出现针对用工和劳动保障的法律规则。最直接体现什么？',['经济基础的变化会要求上层建筑作相应调整','上层建筑完全独立于经济基础','社会意识变化始终先于经济变化','技术设备本身就是法律制度'],0,'法律规则属于上层建筑，其形成要联系相应的经济关系。','27–30'],
+  [4,'某项观念形成于旧的生活条件，现实变化后仍在一段时间内保留。主要体现什么？',['社会存在由观念任意决定','社会意识与社会存在的发展不完全同步','社会意识永远不会变化','社会意识与社会存在毫无联系'],1,'不完全同步和不平衡是社会意识相对独立性的表现。','14–18'],
+  [4,'通过居民访谈提炼意见，形成方案后再回到居民生活中试行。这最集中体现了哪一工作方法？',['脱离群众进行经验归纳','按个人愿望判断社会发展','从群众中来，到群众中去','把技术工具当作历史唯一主体'],2,'这一方法将群众实践中的意见集中并用实践检验方案。','127–138'],
+  [4,'经济关系和制度规则随着技术进步出现调整。若题目问“根本动力”，首先应答什么？',['工程师个人影响','单项政策措施','共识形成的心理过程','两对社会基本矛盾的运动'],3,'科技可以推动发展，根本动力仍是社会基本矛盾。','65–74、94–109'],
+  [5,'用机器生产比手工生产节省时间。分析机器的价值如何进入商品时，下列哪项符合课件口径？',['机器原有价值随使用耗损转移','机器独立创造剩余价值','机器原价在每件商品中完整重复','产品使用价值等于机器价值'],0,'机器属于生产资料，原有价值在生产过程中转移。活劳动形成新价值。','93–106'],
+  [5,'劳动者交付给资本家使用的商品是？',['尚未发生但已凝结为商品的劳动','劳动力','工人所使用的全部生产资料','事先确定的全部剩余价值'],1,'劳动力是劳动能力，劳动是这种能力在生产过程中的实际使用。','93–98'],
+  [5,'企业以货币购买生产资料和劳动力，进入生产，最后销售产品。这一顺序对应什么？',['生产阶段、销售阶段、购买阶段','商品资本、生产资本、货币资本','购买、生产、销售三个阶段','货币资本只在销售以后才第一次出现'],2,'产业资本依次经过购买、生产、销售，采取货币资本、生产资本和商品资本形态。','107–111'],
+  [5,'某地仍有人急需生活用品，但市场上的存货大量积压，企业因此停产。要解释“相对过剩”，比较的基准是什么？',['人们所有的愿望','原料的自然储量','单位商品的使用价值','有支付能力的社会需求'],3,'生产相对过剩是相对于有支付能力的需求。','112–124'],
+  [5,'商品生产者遇到市场价高于价值，随即扩大供给。这个现象主要说明哪一作用？',['价值规律通过价格信号自发调节资源配置','价格总能与价值完全相等','供求关系独立决定单位商品价值量','劳动生产率提高必然使价值尺度消失'],0,'价格随供求围绕价值波动，对生产方向和资源投入产生调节作用。','53–62'],
+  [6,'少数大企业仍通过专利和供应协议激烈竞争。这个情形说明什么？',['垄断只发生在完全无竞争的市场','垄断形成后竞争仍存在，手段可以变化','竞争会使一切企业规模保持相同','垄断组织不再面对市场条件'],1,'垄断不消除竞争，竞争的方式、范围和激烈程度可以变化。','6–16'],
+  [6,'政府调整总需求并对部分行业制定市场规则。这两类行为分别属于？',['贸易全球化、金融全球化','国家直接经营、生产资本输出','宏观调节、微观规制','自然竞争、自由放任'],2,'前者面向总体经济指标，后者面向具体行业或企业行为。','30–40'],
+  [6,'根据课程的区分，一家企业到海外直接设厂，与向海外客户销售本国制造的成品相比，前者主要是什么？',['商品资本输出','国际劳动力成本变化','借贷资本输出','生产资本输出'],3,'直接设厂属于生产资本输出，商品销售属于商品资本输出。','50–57'],
+  [6,'关键设备的跨境供应提升效率，但某地物流中断也影响多国生产。材料主要反映什么？',['全球分工既产生合作机会，也会传导风险','贸易全球化只存在好处','风险来自所有经济联系完全中断','经济全球化与国际分工无关'],0,'跨境分工使各国可以利用设备与技术，也使供应冲击更容易传播。','63–85'],
+  [6,'分析战后资本主义社会保障和宏观调节的发展时，判断制度实质主要依据什么？',['是否采用了新技术','资本主义基本生产关系有没有根本改变','城市规模有没有扩大','公共政策的名称是否变化'],1,'制度实质要看生产资料占有关系及其基本矛盾，调节措施能够缓解部分矛盾。','88–106']
+];
+
+const multiChoices = [
+  [1,'以下哪些属于马克思主义的三个基本组成部分？',['马克思主义哲学','英国古典政治经济学','科学社会主义','马克思主义政治经济学'],[0,2,3],'三个组成部分是哲学、政治经济学和科学社会主义。英国古典政治经济学属于思想渊源。','15–25'],
+  [1,'哪些事实可用于回答马克思主义形成的社会根源和阶级基础？',['工厂制度和社会化生产发展','《资本论》第一卷出版后产生的传播效应','无产阶级独立的政治斗争','资本主义经济和社会矛盾显露'],[0,2,3],'资本主义发展及矛盾属于社会根源，无产阶级斗争属于阶级基础。','17–25'],
+  [1,'下列哪些做法体现理论联系实际？',['从调查和具体条件入手','实践反馈与最初设想不符时修正认识','用概念名称代替事实证据','把一般原理用于分析具体问题'],[0,1,3],'调查、运用与检验构成理论联系实际的过程。原理要结合事实作分析。','68–71'],
+  [1,'下面关于马克思主义的鲜明特征，表述恰当的有？',['实践性强调理论在实践中形成和发挥作用','发展性意味着可以脱离现实任意修正结论','人民性涉及理论的立场','科学性与革命性的统一是集中概括'],[0,2,3],'发展性强调根据时代和实践的发展丰富理论。','41–46'],
+  [2,'哪些表述符合物质、运动和静止的关系？',['静止具有相对性','运动是物质的存在方式','运动可以脱离物质独立存在','物质具有客观实在性'],[0,1,3],'运动是物质的根本属性和存在方式，没有脱离物质的运动。','24–38'],
+  [2,'运用矛盾分析法处理多项具体问题时，哪些做法恰当？',['辨认当前起支配作用的矛盾','同时看到主要矛盾和次要矛盾','把主要矛盾等同于同一矛盾的主要方面','因条件不同选用不同解决方式'],[0,1,3],'应坚持具体问题具体分析，将两点论与重点论结合。','134–144'],
+  [2,'哪些说法符合量变和质变的关系？',['量变是质变的必要准备','任何微小量变都立刻造成根本质变','达到一定界限可以发生质变','量变与质变可以相互渗透'],[0,2,3],'度以内可以保持事物质的稳定，达到关节点才具备质变条件。','145–156'],
+  [2,'下列情形中，哪些与辩证否定的特点相符？',['改造旧制度时保留有成效的环节','把事物变化全部归结为外力','克服原有结构中的消极因素','通过改造使保留因素进入新结构'],[0,2,3],'辩证否定的实质是扬弃，既是发展的环节，也是联系的环节。','157–172'],
+  [3,'社区完成首轮助餐试点后，发现原先方案忽视部分居民出行限制，于是修改方案并复查结果。能从材料中看出哪些认识论原理？',['客观实践结果可以检验方案','实践中新出现的问题可以推动认识深化','正确方案一旦提出便适用所有社区','形成认识是为了指导进一步实践'],[0,1,3],'材料同时体现检验标准、动力和目的。具体方案的适用性还要受条件限制。','53–59、75–95'],
+  [3,'下列哪些属于感性认识的形式？',['感觉','判断','知觉','表象'],[0,2,3],'感觉、知觉、表象属于感性认识。判断属于理性认识。','76–89'],
+  [3,'理解真理的绝对性与相对性时，哪些说法成立？',['真理包含与客观实际相符合的内容','任何具体真理的范围和深度都有一定限度','真理的两种属性可以分别归给互不相干的两类认识','正确认识还可以随着实践发展而深化'],[0,1,3],'绝对性、相对性是同一真理的两种属性。','102–111'],
+  [3,'哪些论断有助于说明为什么实践可以检验真理？',['实践能把主观认识同客观实际联系起来','实践结果有可比较的客观效果','有说服力的论证可以完全代替实践','具体试验的历史条件影响检验的范围'],[0,1,3],'实践有直接现实性，可以检验认识。具体实践仍然有条件和局限。','112–119'],
+  [4,'从生产关系判断一种经济形式时，要考察哪些关系？',['生产资料所有制关系','生产中人与人的关系','劳动工具的物理性质','产品分配关系'],[0,1,3],'生产工具属于生产力的要素，所有制关系等属于生产关系。','19–26'],
+  [4,'下列哪些属于社会意识相对独立性的表现？',['社会意识有历史继承性','社会意识总同社会存在同步变化','社会意识的不同形式相互影响','社会意识能动地反作用于社会存在'],[0,2,3],'相对独立性还表现为与社会存在的发展不完全同步且不平衡。','14–17'],
+  [4,'哪些做法符合群众路线？',['在群众实践中了解真实需求','形成意见后回到群众实践中检验','以少数人的设想取代调查','依靠群众推进公共服务改进'],[0,1,3],'群众路线强调为了群众、依靠群众、从群众中来、到群众中去。','127–138'],
+  [4,'分析社会发展的不同动力时，哪些表述合适？',['社会基本矛盾是社会发展的根本动力','阶级斗争是阶级社会发展的直接动力','改革可以推动制度自我调整和社会进步','科学技术可以替代生产关系和上层建筑成为全部历史的决定因素'],[0,1,2],'科技是推动经济社会发展的强大杠杆，仍须放在具体的社会关系中理解。','65–109'],
+  [5,'以下哪些关于商品、劳动和价值的说法正确？',['商品具有使用价值和价值','具体劳动创造使用价值','商品价值量由生产者的个别劳动时间直接决定','抽象劳动形成商品价值'],[0,1,3],'商品价值量由社会必要劳动时间决定。','14–31'],
+  [5,'某行业普及自动化设备，其他条件不变。可以从课程框架推出哪些判断？',['单位商品所需社会必要劳动时间可能缩短','同样时间内使用价值的产量可以增加','机器可转移其已有价值','机器独立创造出新增的剩余价值'],[0,1,2],'区分生产率、财富实物产出和价值形成。','24–31、93–106'],
+  [5,'根据课件关于剩余价值的分析，哪些表述恰当？',['劳动力的使用可以形成超过其自身价值的新价值','剩余价值来自剩余劳动','相对剩余价值以延长工作日总长度为必要条件','缩短必要劳动时间可在工日不变时增加剩余劳动时间'],[0,1,3],'延长工作日对应绝对剩余价值的思路。工日不变时缩短必要劳动时间对应相对剩余价值。','93–100'],
+  [5,'以下哪些现象可以说明价值规律及其作用？',['短期内因供不应求导致价格高于价值','价格波动引导部分生产资料进入有需求的行业','竞争促使生产者改进技术和管理','社会必要劳动时间不再影响商品价值量'],[0,1,2],'价格围绕价值波动是价值规律的表现形式，调节配置和刺激提效是其作用。','53–62'],
+  [6,'垄断形成后竞争仍存在，可以从哪些角度理解？',['生产者与市场仍然彼此联系','垄断组织之间仍可争夺市场和资源','厂商获得垄断地位后所有利益差异都消失','垄断组织和非垄断企业之间仍有竞争'],[0,1,3],'垄断改变竞争的方式和范围，市场中的利益冲突仍然存在。','6–16'],
+  [6,'哪些属于课件所列国家垄断资本主义的主要形式？',['国家与私人垄断资本共有、合营','国家参加私人垄断资本再生产过程','国家运用财政政策实施宏观调节','企业仅在市场上进行普通的私人间交易'],[0,1,2],'还包括国家所有并直接经营、微观规制。','30–40'],
+  [6,'从跨国供应链看，经济全球化可能给发展中国家带来什么？',['技术和市场机会','外部危机的传导','参与国际分工的空间','各国收益必然均等'],[0,1,2],'机遇、依赖和风险并存，收益分配受国际分工地位等条件影响。','63–85'],
+  [6,'分析二战后资本主义的新变化时，哪些方面应当区分？',['资本占有形式、劳资关系等新表现','科技进步、社会斗争等变化原因','某项福利出台等同于基本矛盾消失','调节机制变化与基本制度性质'],[0,1,3],'按表现、原因、实质答题。调节可以缓和矛盾，基本矛盾依然存在。','88–106']
+];
+
+choices.push(...extraChoices);
+const extraShorts = [
+  [1,'马克思主义的三个组成部分各自研究什么？',['马克思主义哲学揭示自然、社会和思维发展的一般规律。','马克思主义政治经济学研究社会生产关系，揭示资本主义经济运行的规律。','科学社会主义研究无产阶级解放的条件、途径和社会发展方向。','三者有机统一，共同构成马克思主义理论的主要内容。'],'8–16'],
+  [1,'怎样理解马克思主义科学性与革命性的统一？',['科学性体现在揭示自然、社会和思维发展的客观规律。','革命性体现在人民立场和改造世界、实现人的解放的实践指向。','科学认识为革命实践提供依据，革命实践推动理论检验、充实和发展。'],'41–46'],
+  [1,'马克思主义的当代价值可以概括为哪三个方面？',['观察当代世界变化的认识工具。','指引当代中国发展的行动指南。','引领人类社会进步的科学真理。'],'53–62'],
+  [1,'学习和运用马克思主义应坚持哪些要求？',['掌握基本立场、观点和方法。','学习马克思主义中国化的理论成果。','坚持理论联系实际。','在学习和行动中做到内化于心、外化于行。'],'68–71'],
+  [2,'简述哲学基本问题的两个方面。',['哲学基本问题是思维和存在的关系问题。','何者是第一性，是区分唯物主义和唯心主义的标准。','思维能否认识存在，涉及可知论和不可知论的区分。'],'4–13'],
+  [2,'简述物质和意识的辩证关系。',['物质决定意识，意识是人脑对客观存在的反映。','意识能动地认识世界，并通过实践反作用于客观世界。','发挥主观能动性必须以尊重客观规律为前提。'],'39–64'],
+  [2,'简述矛盾普遍性和特殊性的关系及其方法论要求。',['普遍性是矛盾的共性，特殊性是矛盾的个性。','普遍性寓于特殊性之中，并通过特殊性表现出来。','二者在一定条件下可以相互转化。','把一般原理同具体实际结合起来，坚持具体问题具体分析。'],'134–144'],
+  [2,'简述辩证否定观的基本内容。',['辩证否定是事物的自我否定。','辩证否定是事物发展的环节。','辩证否定是新旧事物联系的环节。','辩证否定的实质是扬弃，即克服消极因素并保留、改造积极因素。'],'157–172'],
+  [3,'简述实践的基本特征、结构和形式。',['基本特征是客观实在性、自觉能动性和社会历史性。','基本结构包括实践主体、实践客体和实践中介。','基本形式是物质生产实践、社会政治实践和科学文化实践。'],'31–52'],
+  [3,'简述真理的客观性、绝对性和相对性。',['客观性指真理的内容客观，是对客观事物及其规律的正确反映。','绝对性指真理包含客观真实的内容，人类认识能够不断接近客观真理。','相对性指任何具体真理都有一定的条件、范围和深度。','绝对性和相对性是同一真理的两种属性，统一于认识的发展过程。'],'102–111'],
+  [3,'简述真理尺度与价值尺度在实践中的统一。',['真理尺度要求认识与活动符合客观事物及其规律。','价值尺度要求实践指向主体的合理需要和目的。','成功的实践要实现合规律性与合目的性的统一。'],'120–131'],
+  [4,'简述生产力与生产关系的辩证关系。',['生产力决定生产关系的性质及其发展变化。','生产关系对生产力具有反作用。','适合生产力状况的生产关系促进生产力发展，反之则阻碍。','生产关系一定要适合生产力状况。'],'19–26'],
+  [4,'简述经济基础与上层建筑的辩证关系。',['经济基础决定上层建筑的产生、性质及其变化方向。','上层建筑对经济基础具有能动反作用。','上层建筑一定要适合经济基础状况，其作用还应联系经济基础是否符合生产力的发展要求。'],'27–30'],
+  [4,'为什么说社会基本矛盾是社会历史发展的根本动力？',['社会基本矛盾包括生产力与生产关系、经济基础与上层建筑两对矛盾。','两对矛盾贯穿社会发展过程，制约其他社会矛盾及其作用。','生产力的发展推动生产关系调整，并通过经济基础的变化推动上层建筑变革。'],'65–74'],
+  [4,'群众路线的基本内容是什么？它同唯物史观有什么关系？',['一切为了群众，一切依靠群众。','从群众中来，到群众中去。','其理论依据是人民群众是历史的创造者。'],'127–138'],
+  [5,'简述劳动价值论的主要内容及其意义。',['商品具有使用价值和价值。','具体劳动创造使用价值，抽象劳动形成价值。','商品价值量由生产商品的社会必要劳动时间决定。','劳动价值论揭示商品生产者之间的社会关系，为剩余价值理论奠定基础，并帮助分析当代商品经济。'],'14–31、63–82'],
+  [5,'简述劳动力成为商品的条件及其使用价值的特殊性。',['劳动者有人身自由，能够支配和出售自己的劳动力。','劳动者缺乏独立维持生产和生活所必需的生产资料，必须出售劳动力。','劳动力的使用能够创造超过劳动力自身价值的新价值。','新价值中超过劳动力价值的部分形成剩余价值。'],'93–98'],
+  [5,'简述资本主义经济危机的实质和根源。',['实质是生产相对过剩，即生产相对于有支付能力的社会需求过剩。','根源是生产社会化与生产资料资本主义私人占有之间的矛盾。','这一矛盾会表现为生产扩张同有支付能力的需求相对缩小之间的冲突。'],'112–124'],
+  [6,'简述自由竞争如何引起垄断，以及垄断为什么没有消除竞争。',['自由竞争推动生产和资本集中，集中达到一定程度就会产生垄断。','垄断不能消除商品经济和市场竞争的条件。','垄断组织之间、组织内部以及它们与非垄断企业之间仍可发生竞争。','竞争的目的、手段和范围发生变化。'],'6–16'],
+  [6,'简述推动经济全球化的主要因素。',['科学技术进步和生产力发展是根本动力。','跨国公司追求利润和组织跨境生产推动生产要素流动。','各国经济体制和政策变化、市场扩大及国际协调为跨境经济活动创造条件。'],'63–74'],
+  [6,'简述经济全球化对发展中国家的双重影响。',['有利于利用国际市场、资本、技术和管理经验。','为参与国际分工、发展生产力和扩大贸易提供机会。','也可能加剧对外依赖、发展不平衡与外部风险传导。'],'75–85'],
+  [6,'简述二战后资本主义新变化的表现与实质。',['资本占有形式、劳资关系和分配关系发生变化。','社会阶层结构、经济调节机制和政治制度等出现新变化。','这些调整在一定范围调节了既有矛盾，资本主义基本生产关系及其基本矛盾仍然存在。'],'88–106']
+];
+
+shorts.push(...extraShorts);
+
+const shortHints = [
+  '来源 · 动力 · 唯一标准 · 目的',
+  '科学性 · 人民性 · 实践性 · 发展性 · 集中概括',
+  '社会根源 · 阶级基础 · 三大理论来源',
+  '相互依存和转化 · 相互排斥 · 联结和推动发展',
+  '量变准备质变 · 质变是结果 · 相互渗透',
+  '感性到理性 · 理论回到实践 · 循环深化',
+  '唯一标准 · 具体实践有条件 · 在发展中统一',
+  '存在决定 · 意识相对独立 · 能动反作用',
+  '物质财富 · 精神财富 · 社会变革',
+  '两种属性 · 两种劳动 · 对应关系',
+  '延长工日 · 工日不变、缩短必要劳动时间',
+  '价值量决定 · 等价交换 · 价格波动',
+  '国有经营 · 公私合营 · 参与再生产 · 宏观调节 · 微观规制',
+  '生产 · 贸易 · 金融',
+  '哲学 · 政治经济学 · 科学社会主义 · 有机统一',
+  '科学揭示规律 · 实践改造世界 · 二者统一',
+  '观察世界 · 指引中国 · 引领人类',
+  '掌握立场观点方法 · 学习理论成果 · 联系实际 · 内化外化',
+  '思维与存在 · 第一性 · 可知性',
+  '物质决定 · 意识能动 · 尊重规律',
+  '共性个性 · 寓于特殊性 · 条件转化 · 具体分析',
+  '自我否定 · 发展环节 · 联系环节 · 扬弃',
+  '三特征 · 三要素 · 三形式',
+  '客观内容 · 真实内容 · 具体限度 · 同一真理',
+  '合规律 · 合目的 · 两尺度统一',
+  '生产力决定 · 生产关系反作用 · 适合规律',
+  '经济基础决定 · 上层建筑反作用 · 适合规律',
+  '两对矛盾 · 贯穿全程 · 从生产力到制度变革',
+  '为了群众 · 依靠群众 · 来与去 · 历史主体',
+  '商品二因素 · 劳动二重性 · 社会必要劳动时间 · 意义',
+  '人身自由 · 缺少生产资料 · 能创造超过自身价值的新价值',
+  '相对过剩 · 私人占有矛盾 · 生产与支付能力',
+  '竞争到集中 · 集中到垄断 · 竞争仍在',
+  '科技生产力 · 跨国公司 · 市场及政策条件',
+  '市场技术机遇 · 分工机会 · 依赖与外部风险',
+  '占有劳资分配 · 结构和制度 · 基本矛盾'
+];
+
+const shortGuides = [
+  '先分清理论来源和三个组成部分，再背鲜明特征与当代价值。',
+  '关系题先写双方及其关系，再按设问补方法论。',
+  '四个作用按“从哪来、为何发展、怎么检验、为了什么”回忆。',
+  '唯物史观关系题先定位两端，再写决定和反作用。注意根本动力、直接动力和历史主体的区别。',
+  '从商品价值、劳动力到剩余价值与危机。涉及机器时区分原有价值转移与新价值形成。',
+  '抓住“集中、垄断、调节、跨国扩展”，分析新变化时按表现、原因、实质作答。'
+];
+const quiz = { scopes:{choice:'all',multi:'all'}, current:null, retry:null, pending:[] };
+
+function quizBank(mode) {
+  return mode === 'multi'
+    ? { rows:multiChoices, attempts:state.multiAttempts, multi:true }
+    : { rows:choices, attempts:state.attempts, multi:false };
+}
+function answeredQuestion(picked) {
+  return Number.isInteger(picked) || Array.isArray(picked);
+}
+function correctAnswer(picked,correct) {
+  if (Array.isArray(correct)) {
+    return Array.isArray(picked) && picked.length === correct.length &&
+      correct.every(option => picked.includes(option));
+  }
+  return picked === correct;
+}
+function optionsOrder(id) {
+  const order = [0,1,2,3];
+  let seed = Math.imul(id + 7957, 0x9e3779b1) >>> 0;
+  for (let index = order.length - 1; index > 0; index--) {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    const swap = (seed >>> 0) % (index + 1);
+    [order[index],order[swap]] = [order[swap],order[index]];
+  }
+  return order;
+}
+function quizBody(topic,mode) {
+  const {rows,attempts,multi} = quizBank(mode);
+  const topicIds = rows.flatMap((row,id) => !topic || row[0] === topic ? [id] : []);
+  const ids = topicIds.filter(id => {
+    if (quiz.scopes[mode] === 'all' || id === quiz.current) return true;
+    const picked = attempts[id];
+    return quiz.scopes[mode] === 'wrong'
+      ? answeredQuestion(picked) && !correctAnswer(picked,rows[id][3])
+      : !answeredQuestion(picked);
+  });
+  if (!ids.length) return `<p class="empty">${quiz.scopes[mode] === 'wrong' ? '这个范围暂无错题。' : '这个范围内的题都已做过。'}</p>`;
+  if (!ids.includes(quiz.current)) quiz.current = ids[0];
+  const id = quiz.current;
+  const position = ids.indexOf(id);
+  const [chapter,question,options,correct,explanation,pages] = rows[id];
+  const picked = quiz.retry === id ? undefined : attempts[id];
+  const answered = answeredQuestion(picked);
+  const order = optionsOrder(multi ? id + 1000 : id);
+  const expected = multi ? correct : [correct];
+  const chosen = answered ? (multi ? picked : [picked]) : quiz.pending;
+  const correctLetters = order.flatMap((number,index) => expected.includes(number) ? [letters[index]] : []).join('、');
+  const wrong = answered && !correctAnswer(picked,correct);
+  const done = topicIds.filter(index => answeredQuestion(attempts[index])).length;
+  const right = topicIds.filter(index => correctAnswer(attempts[index],rows[index][3])).length;
+  return `<div class="paper">
+    <div class="quiz-top"><p class="eyebrow">${numberedTopic(chapter)} · 第 ${position + 1}/${ids.length} 题</p><p class="muted small">当前范围已做 ${done}/${topicIds.length} · 答对 ${right}</p></div>
+    <h2 class="quiz-title" id="quiz-question" tabindex="-1">${question}</h2>
+    <div class="options" role="group" aria-labelledby="quiz-question">${order.map((original,position) => {
+      const selected = chosen.includes(original);
+      const correctOption = expected.includes(original);
+      const status = answered && correctOption ? 'correct' : answered && selected ? 'incorrect' : !answered && selected ? 'selected' : '';
+      return `<button class="option ${status}" data-action="pick" data-id="${id}" data-option="${original}"
+        ${multi ? 'aria-pressed="' + selected + '"' : ''} ${answered ? 'disabled' : ''}>
+        <span class="letter">${letters[position]}</span><span>${options[original]}</span>
+        ${answered && correctOption ? '<span class="option-status">正确选项</span>' : answered && selected ? '<span class="option-status">误选</span>' : ''}
+      </button>`;
+    }).join('')}</div>
+    ${answered ? `<div class="quiz-feedback ${wrong ? 'wrong' : ''}" id="quiz-feedback" role="status" tabindex="-1">
+      <p><strong>${wrong ? '答错了' : '回答正确'} · 正确答案 ${correctLetters}</strong></p><p>${explanation}</p>${sourceLine(chapter,pages)}
+    </div>` : ''}
+    <div class="actions">
+      ${multi && !answered ? `<button class="btn primary" data-action="submit-multi" data-id="${id}" ${quiz.pending.length ? '' : 'disabled'}>提交所选</button>` : ''}
+      <button class="btn secondary" data-action="step" data-id="${ids[position - 1] ?? ''}" ${position === 0 ? 'disabled' : ''}>上一题</button>
+      <button class="btn ${multi && !answered ? 'secondary' : 'primary'}" data-action="step" data-id="${ids[position + 1] ?? ''}" ${position === ids.length - 1 ? 'disabled' : ''}>下一题</button>
+      ${answered ? `<button class="btn secondary" data-action="retry" data-id="${id}">重做本题</button>` : ''}
+    </div>
+  </div>
+  <nav class="steps" aria-label="题号导航">${ids.map((target,index) => {
+    const selection = attempts[target];
+    const status = !answeredQuestion(selection) ? '' : correctAnswer(selection,rows[target][3]) ? 'correct' : 'incorrect';
+    const statusText = status === 'correct' ? '，已答对' : status === 'incorrect' ? '，曾答错，待订正' : '，未答';
+    return `<button class="step ${status}" data-action="step" data-id="${target}" aria-label="第 ${index + 1} 题${statusText}" ${target === id ? 'aria-current="step"' : ''}>${index + 1}</button>`;
+  }).join('')}</nav>`;
+}
+function choiceView(topic,mode) {
+  const hint = mode === 'multi'
+    ? '选齐后提交。本练习按选项完全匹配判对。'
+    : '根据课件编写，答完即看解析。';
+  return `<div class="topic-toolbar"><div class="quiz-controls">
+    <label><span class="small">专题</span><select id="choice-topic">${chapterOptions(topic)}</select></label>
+    <label><span class="small">题目范围</span><select id="choice-scope">
+      <option value="all" ${quiz.scopes[mode] === 'all' ? 'selected' : ''}>全部题</option>
+      <option value="new" ${quiz.scopes[mode] === 'new' ? 'selected' : ''}>未做题</option>
+      <option value="wrong" ${quiz.scopes[mode] === 'wrong' ? 'selected' : ''}>错题</option>
+    </select></label></div><p class="muted small">${hint}</p>
+  </div><div id="quiz-body">${quizBody(topic,mode)}</div>`;
+}
+function redrawQuiz(topic,mode,focus) {
+  document.querySelector('#quiz-body').innerHTML = quizBody(topic,mode);
+  if (focus) document.querySelector(focus)?.focus({preventScroll:false});
+}
+function clearQuizSelection() {
+  quiz.retry = null;
+  quiz.pending = [];
+}
+const shortConcepts = [
+  2,4,2,5,6,3,5,1,6,1,5,3,3,5,
+  1,4,5,5,1,3,5,7,1,4,6,2,3,5,6,4,5,7,1,5,5,7
+];
+
+function shortHref(topic,summary=false) {
+  return '#practice/short' + (summary ? '/' + (topic || 0) + '/summary' : topic ? '/' + topic : '');
+}
+function shortPoints(points) {
+  return '<ol>' + points.map(point => ' <li>' + point + '</li>').join('') + '</ol>';
+}
+function shortMarkup([chapter,question,points,pages,example],id,summary) {
+  const concept = `<a class="inline-link small" href="#chapters/${chapter}/${shortConcepts[id]}">看原理讲解</a>`;
+  const source = sourceLine(chapter,pages);
+  if (summary) return `<details class="card concept short-summary">
+    <summary><span>${question}<span class="short-keywords">${shortHints[id]}</span></span></summary>
+    <div class="concept-body">${shortPoints(points)}${source}${concept}</div>
+  </details>`;
+  return `<article class="paper practice-item">
+    <p class="eyebrow">${example ? '老师举例' : '课件自编'} · ${numberedTopic(chapter)}</p>
+    <h2 style="font-size:1.18rem;margin-top:5px">${question}</h2>
+    <label class="field-label" for="short-answer-${id}">默写草稿</label>
+    <textarea id="short-answer-${id}" data-draft="short-${id}" placeholder="每条要点单独一行">${escapeHtml(state.drafts['short-' + id] ?? '')}</textarea>
+    <details class="answer"><summary>查看参考要点</summary><p class="short-keywords">${shortHints[id]}</p>
+      ${shortPoints(points)}${source}${concept}
+      <label class="field-label"><input type="checkbox" data-check="${id}" ${state.selfChecks[id] ? 'checked' : ''}> 已掌握</label>
+    </details>
+  </article>`;
+}
+function shortView(topic,summary) {
+  const checked = shorts.filter((_,id) => state.selfChecks[id]).length;
+  const visible = shorts.flatMap((entry,id) => !topic || entry[0] === topic ? [{entry,id}] : []);
+  const questions = summary
+    ? chapters.map((chapter,index) => {
+      const chapterNumber = index + 1;
+      if (topic && topic !== chapterNumber) return '';
+      const rows = visible.filter(({entry}) => entry[0] === chapterNumber);
+      return `<section class="short-group"><div class="section-head"><div><h2>${chapter.name}</h2>
+        <p>${shortGuides[index]}</p></div><a class="btn secondary small" href="${shortHref(chapterNumber)}">去默写</a></div>
+        ${rows.map(({entry,id}) => shortMarkup(entry,id,true)).join('')}
+      </section>`;
+    }).join('')
+    : visible.map(({entry,id}) => shortMarkup(entry,id,false)).join('');
+  return `<nav class="pills" aria-label="简答复习方式">
+    <a href="${shortHref(topic,true)}" ${summary ? 'aria-current="page"' : ''}>考点速记</a>
+    <a href="${shortHref(topic)}" ${summary ? '' : 'aria-current="page"'}>闭卷默写</a>
+  </nav>
+  <div class="topic-toolbar"><label><span class="small">专题</span><select id="short-topic">${chapterOptions(topic)}</select></label><p class="muted small" id="short-count">已自评掌握 ${checked}/${shorts.length}</p></div>
+  <p class="note short-instructions">${summary ? '按关键词串联概念，展开可看完整得分点。关系题通常按“双方是什么、谁决定谁、怎样反作用”组织，方法论只在设问要求时补写。' : '按老师要求，简答分点列关键词即可。先写草稿，再核对参考要点。'}</p>
+  ${questions}`;
+}
+
+const comparisons = [
+  ['理论来源与组成部分','德国古典哲学、英国古典政治经济学和英法空想社会主义说明理论从何处吸收材料。哲学、政治经济学和科学社会主义是理论创立后的三部分。',[[1,2],[1,1]]],
+  ['主要矛盾与矛盾的主要方面','多项问题之间找起支配作用的一项。已经确定一对矛盾后，再比较双方中哪一方占主导。',[[2,5],[4,5]]],
+  ['尊重规律与发挥能动性','规律限定行动可以奏效的条件。先调查条件，再通过实际行动利用规律、改变具体条件。',[[2,3],[3,7]]],
+  ['认识的目的与检验的标准','目的回答形成认识最终为了什么。标准回答怎样验证认识是否符合实际。两者都指向实践，作答时写清各自的作用。',[[3,2],[3,5]]],
+  ['社会存在与经济基础','社会存在包括地理环境、人口因素和物质生产方式。经济基础是生产关系的总和。材料出现法律制度及经济关系的相互作用时，定位到经济基础与上层建筑。',[[4,1],[4,3]]],
+  ['根本动力与历史主体','根本动力回答社会为什么变，抓两对社会基本矛盾。历史主体回答谁创造历史，抓人民群众在生产和变革中的作用。',[[4,5],[4,6]]],
+  ['使用价值增加与单位商品价值变动','机器提高生产率时，有用产品可以增多。行业普遍提效并缩短社会必要劳动时间时，单位商品价值量可以下降。',[[5,6],[5,2]]],
+  ['剩余价值的生产与垄断利润的取得','从劳动过程中理解剩余价值的产生。再从定价、竞争地位和分配过程分析垄断企业如何取得利润。',[[5,5],[6,2]]]
+];
+
+function comparisonView() {
+  return `<section class="block" aria-labelledby="comparison-title">
+    <div class="section-head"><div><h2 id="comparison-title">易混考点对照</h2><p>先看题干在比较什么，再打开两边的原理。</p></div></div>
+    <div class="comparison-grid">${comparisons.map(([title,body,links]) => `<article class="paper">
+      <h3>${title}</h3><p>${body}</p>
+      <div class="related">${links.map(([topic,card]) => `<a href="#chapters/${topic}/${card}">${chapters[topic - 1].cards[card - 1][0]}</a>`).join('')}</div>
+    </article>`).join('')}</div>
+  </section>`;
+}
+const mockMaterials = [
+  {
+    title:'暴雨积水治理',type:'原创材料题',description:'从治理过程读出原理，再指出材料中的依据。',
+    excerpts:[['分段治理试验','某市对三个低洼片区采用统一的排水改造方案。首次暴雨后，老城区仍有积水。排查发现，老城区管网容量不足，上游来水的峰值也比其他片区早。第二轮采用分片改造，并用后续三场降雨监测校验效果。']],
+    prompts:[
+      ['如何用矛盾的普遍性和特殊性分析分片治理？',[
+        '各片区面对排涝这一共性问题，普遍性通过具体片区的不同条件表现。',
+        '老城区的管网容量和上游来水峰值具有特殊性。应在统一治理目标下，按片区查找瓶颈、设置不同改造重点。'
+      ],'专题二 PDF 第134–144页'],
+      ['结合两轮治理过程，说明认识如何在实践中发展。',[
+        '首轮暴雨暴露问题，为进一步认识提供材料和动力。排查从积水现象上升到对管网、来水条件的判断。',
+        '第二轮依据判断改造，再用三场降雨的监测结果进行检验。新的实践结果还可推动方案继续修正。'
+      ],'专题三 PDF 第53–59、75–95页']
+    ]
+  },
+  {
+    title:'智能工厂与供应中断',type:'原创材料题',description:'分别看产量、价值和跨国供应关系。',
+    excerpts:[['调度提效与外部风险','一家零件厂上线智能排产后，每周合格品增加。生产仍需工人操作和维护，设备也不断折耗。该厂引进部分海外设备和原料，但供货中断一度使产线停工。后来企业与本地供应商合作并拓展进口来源。']],
+    prompts:[
+      ['区分材料中的财富生产和商品价值形成。',[
+        '合格品增加体现财富或使用价值产出提高。智能系统通过优化调度提高劳动生产率。',
+        '按照劳动价值论，设备原有价值随耗用转移，活劳动形成新价值。若行业普遍提效并缩短社会必要劳动时间，单位商品价值量可能下降。'
+      ],'专题五 PDF 第14–31、93–106页'],
+      ['用经济全球化的双重作用解释企业的应对。',[
+        '海外设备与原料体现国际分工带来的生产协作、技术和市场机会。',
+        '供货中断说明跨国依赖会传导风险。拓展来源与本地合作可以提高应对能力，同时继续利用跨境协作。'
+      ],'专题六 PDF 第63–85页']
+    ]
+  },
+  {
+    title:'社区助行与制度调整',type:'原创材料题',description:'阅读居民参与与制度调整两个线索。',
+    excerpts:[['需求调查与服务改进','某地上线社区助行预约平台后，老年人和行动不便者的有效预约低于预期。居民与志愿者参加访谈并试用新流程，街道据此保留电话预约、增加无障碍站点，并将线下服务纳入新的管理规则。']],
+    prompts:[
+      ['结合群众路线说明为什么要让居民参与。',[
+        '人民群众是社会历史的创造者。公共服务要以群众利益和实际需要为出发点，并依靠群众参与。',
+        '访谈和试用把居民实践经验集中为方案，调整后的服务再回到居民实践中接受检验，体现从群众中来、到群众中去。'
+      ],'专题四 PDF 第127–138页'],
+      ['结合材料说明成功的实践怎样统一真理尺度和价值尺度。',[
+        '真理尺度要求掌握客观条件。平台预约率、出行能力和区域无障碍条件，都是选择方案的事实依据。',
+        '价值尺度要求服务符合使用者需要。保留电话预约和改善无障碍条件，要同时经实际数据检验并能改善可及性。'
+      ],'专题三 PDF 第112–131页']
+    ]
+  },
+  {
+    title:'产能扩张与市场调节',type:'原创材料题',description:'区分价格调节、相对过剩和制度层次。',
+    excerpts:[['扩产后的库存压力','某行业产品价格一度上涨，企业集中扩产。之后购买力增速放缓，库存大增，但仍有一部分人需要该产品。政府推出采购计划，并用竞争监管约束行业中的排他交易。']],
+    prompts:[
+      ['用价值规律和经济危机实质分析库存积压。',[
+        '价格围绕价值波动，短期涨价会引导资本和资源流入，从而推动扩产。',
+        '库存积压同仍有需要可以并存，说明需要与有支付能力的需求不同。若分析资本主义经济危机，还需指出生产社会化与生产资料私人占有的基本矛盾。单一行业库存只能说明其局部机制。'
+      ],'专题五 PDF 第53–62、112–124页'],
+      ['怎样区分材料中的两种国家调节，并说明调节的限度？',[
+        '政府采购影响总需求，体现宏观调节。约束排他交易是针对具体市场行为的微观规制。',
+        '调节可以缓和某些经营和市场矛盾。制度性质及基本矛盾要结合生产资料占有关系来判断。'
+      ],'专题六 PDF 第30–40、88–106页']
+    ]
+  }
+];
+materials.push(...mockMaterials);
+
+const mockPapers = [
+  {name:'A 卷', theme:'认识论、劳动价值论与材料应用',
+    choice:[0,2,43,7,9,12,47,14,16,53,21,23,25,58,28,32,34,64,36,39],
+    short:[0,29], materials:[3,4]},
+  {name:'B 卷', theme:'唯物史观、矛盾分析与资本主义发展',
+    choice:[1,4,45,6,10,13,49,15,18,54,22,24,27,59,30,31,33,63,37,40],
+    short:[20,28], materials:[5,6]}
+];
+const studyPlans = {
+  20: {
+    label:'20 分钟', name:'考前快速回忆',
+    steps:[
+      [6,'先闭卷回忆','翻几张记忆卡，先说出口，再看答案。优先重刷标成「还不熟」的卡片。','#practice/flash'],
+      [8,'写一题简答','任选一题，把答案按点写完，再对照漏写的词。','#practice/short/0/summary'],
+      [6,'拆一问材料','选一个设问，只写“原理、材料依据、解释”三步提纲。','#practice/material/0']
+    ]
+  },
+  60: {
+    label:'60 分钟', name:'理解、背诵与刷题',
+    steps:[
+      [10,'建立章节关系','沿导图找到要复习的专题，先读易混点，再展开核心概念。','#map'],
+      [15,'闭卷回忆和纠错','按专题写两道简答。先写得分词，再核对遗漏。','#practice/short'],
+      [20,'做一轮选择题','专题筛选后集中练习。把错题对应的概念再看一遍。','#practice/choice'],
+      [15,'用原理解释材料','独立写一个材料组，检查每问有没有用到材料的具体信息。','#practice/material/0']
+    ]
+  },
+  120: {
+    label:'120 分钟', name:'整卷练习与订正',
+    steps:[
+      [65,'做一套模拟卷','按 20 道单选、2 道简答、2 道材料练习完整作答。此处时间是练习建议。','#practice/mock'],
+      [30,'按失分原因订正','回看客观题解析，并给简答与材料题做自评。记录漏点、概念混淆和材料证据三类问题。','#practice/mock'],
+      [25,'再回想一遍错过的概念','把相关记忆卡标为「还不熟」，用口头复述验证能否独立答出。','#practice/flash']
+    ]
+  }
+};
+
+function planView(minutes) {
+  const selected = studyPlans[minutes] ? minutes : 20;
+  const plan = studyPlans[selected];
+  const done = plan.steps.filter((_,index) => state.planChecks[selected + '-' + index]).length;
+  return pageHead('按时间复习','按今天能用的时间选路线。每一步都有对应入口，完成后可勾选。') + `
+    <nav class="pills" aria-label="复习时长">${Object.entries(studyPlans).map(([key,item]) =>
+      `<a href="#plan/${key}" ${Number(key) === selected ? 'aria-current="page"' : ''}>${item.label}</a>`
+    ).join('')}</nav>
+    <section class="paper plan">
+      <div class="section-head"><div><h2>${plan.name}</h2><p id="plan-count" role="status">已完成 ${done}/${plan.steps.length} 步</p></div></div>
+      <ol class="plan-steps">${plan.steps.map(([time,title,description,href],index) => {
+        const key = selected + '-' + index;
+        return `<li><span class="study-time">${time} 分钟</span>
+        <div><h3>${title}</h3><p>${description}</p>
+          <div class="plan-actions"><a class="inline-link" href="${href}">进入此环节</a>
+          <label><input type="checkbox" data-plan-check="${key}" ${state.planChecks[key] ? 'checked' : ''}> 标记完成</label></div>
+        </div></li>`;
+      }).join('')}</ol>
+    </section>
+    <section class="paper block">
+      <h2>六专题一页速背</h2>
+      <p class="study-chain">沿着“立场与方法、认识与实践、社会与经济”的顺序复述。每一步先回答它要解决的问题。</p>
+      <ol class="spine">${[
+        ['用什么立场和方法看问题？','科学性与革命性统一，原则要落到具体实践。'],
+        ['客观世界怎样存在和发展？','物质第一性，联系和发展有条件，矛盾推动变化。'],
+        ['怎样得到并检验认识？','从实践到认识，再用认识指导实践并接受检验。'],
+        ['社会为什么变，由谁创造历史？','两对基本矛盾是根本动力，人民群众是历史主体。'],
+        ['商品价值和资本增殖怎样形成？','抽象劳动形成价值，价值量由社会必要劳动时间决定，剩余价值来自剩余劳动。'],
+        ['竞争怎样发展到垄断与全球化？','竞争推动集中，国家调节与跨国扩展改变运行形式，基本矛盾有待具体分析。']
+      ].map(([question,answer],index) => `<li><a href="#chapters/${index + 1}">${question}</a><p>${answer}</p></li>`).join('')}</ol>
+      <div class="actions"><a class="btn secondary" href="#map">打开完整导图</a><a class="btn secondary" href="#practice/flash">开始翻卡</a></div>
+    </section>`;
+}
+
+const flashDeck = [
+  ...shorts.map(([topic,question,points,pages],index) => ({
+    topic, question, points, pages, cue:shortHints[index], concept:shortConcepts[index]
+  })),
+  ...extraFlash.map(([topic,concept,question,cue]) => {
+    const [name,pages,definition,note] = chapters[topic - 1].cards[concept - 1];
+    return {topic,question,cue,points:[definition,note],pages,concept};
+  })
+];
+const flash = { current:null, open:false, scope:'all' };
+
+function flashIndex(topic) {
+  const all = flashDeck.flatMap((card,id) => !topic || topic === card.topic ? [id] : []);
+  const active = all.filter(id => {
+    if (flash.scope === 'all' || id === flash.current) return true;
+    if (flash.scope === 'again') return state.recallMarks[id] === 'again';
+    return !state.recallMarks[id];
+  });
+  return {all,active};
+}
+function flashBody(topic) {
+  const {all,active} = flashIndex(topic);
+  const known = all.filter(id => state.recallMarks[id] === 'known').length;
+  const again = all.filter(id => state.recallMarks[id] === 'again').length;
+  if (!active.includes(flash.current)) {
+    flash.current = active[0] ?? null;
+    flash.open = false;
+  }
+  const stats = `<p class="muted small" id="flash-progress" role="status">此范围 ${all.length} 张 · 已记住 ${known} 张 · 待回练 ${again} 张</p>`;
+  if (flash.current === null) return stats + `<p class="empty">${flash.scope === 'again' ? '这里还没有待回练的卡片。' : '这个范围的卡片都已评估过。'}</p>`;
+  const position = active.indexOf(flash.current);
+  const item = flashDeck[flash.current];
+  const mark = state.recallMarks[flash.current];
+  const markText = mark === 'known' ? '已记住' : mark === 'again' ? '待回练' : '待自评';
+  return stats + `<article class="paper flash-card">
+    <div class="flash-meta"><p class="eyebrow">${numberedTopic(item.topic)} · 第 ${position + 1}/${active.length} 张</p><span class="small">${markText}</span></div>
+    <h2 id="flash-question" tabindex="-1">${item.question}</h2>
+    ${flash.open ? `<div class="flash-answer" id="flash-answer" tabindex="-1">
+      <p class="short-keywords">${item.cue}</p>${shortPoints(item.points)}${sourceLine(item.topic,item.pages)}
+      <a class="inline-link small" href="#chapters/${item.topic}/${item.concept}">看对应原理</a>
+    </div>` : '<p class="muted">先不看答案，试着说出完整要点。</p>'}
+    <div class="actions">
+      ${flash.open ? `<button class="btn secondary" data-study="flash-again">还不熟</button><button class="btn primary" data-study="flash-known">记住了</button>` :
+        '<button class="btn primary" data-study="flash-reveal">翻卡看答案</button>'}
+      <button class="btn secondary" data-study="flash-prev" data-index="${active[position - 1] ?? ''}" ${position === 0 ? 'disabled' : ''}>上一张</button>
+      <button class="btn secondary" data-study="flash-next" data-index="${active[position + 1] ?? ''}" ${position === active.length - 1 ? 'disabled' : ''}>下一张</button>
+    </div>
+  </article>`;
+}
+function flashView(topic) {
+  return `<div class="topic-toolbar"><div class="quiz-controls">
+    <label><span class="small">专题</span><select id="flash-topic">${chapterOptions(topic)}</select></label>
+    <label><span class="small">卡片范围</span><select id="flash-scope">
+      <option value="all" ${flash.scope === 'all' ? 'selected':''}>全部卡片</option>
+      <option value="again" ${flash.scope === 'again' ? 'selected':''}>待回练</option>
+      <option value="new" ${flash.scope === 'new' ? 'selected':''}>未自评</option>
+    </select></label>
+  </div></div><div id="flash-body">${flashBody(topic)}</div>`;
+}
+function redrawFlash(topic,focus) {
+  document.querySelector('#flash-body').innerHTML = flashBody(topic);
+  document.querySelector(focus)?.focus();
+}
+
+function progressView() {
+  return `<section class="paper exam-item" id="study-backup">
+    <h2>学习记录</h2><p>进度保存在当前网页地址和浏览器。换设备，或从独立站切换到总网页时，可以先导出记录，再在新页面导入。已有记录会保留。</p>
+    <div class="actions"><button class="btn secondary" data-study="backup-export">导出记录</button>
+      <button class="btn secondary" data-study="backup-open">导入并合并</button><input id="study-import" type="file" accept="application/json,.json" hidden>
+    </div><p class="source" id="backup-message" role="status"></p>
+  </section>`;
+}
+function exportProgress() {
+  const file = new Blob([JSON.stringify({format:'mayuan-progress',version:1,state},null,2)],{type:'application/json'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = '马原复习进度.json';
+  link.click();
+  const url = link.href;
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+  document.querySelector('#backup-message').textContent = '已导出。';
+}
+async function importProgress(field) {
+  const message = document.querySelector('#backup-message');
+  const file = field.files[0];
+  if (!file) return;
+  try {
+    const backup = JSON.parse(await file.text());
+    if (backup.format !== 'mayuan-progress' || backup.version !== 1 || !backup.state || typeof backup.state !== 'object') throw new Error();
+    for (const key of Object.keys(state)) {
+      const previous = backup.state[key];
+      if (previous && typeof previous === 'object' && !Array.isArray(previous)) {
+        state[key] = {...previous,...state[key]};
+      }
+    }
+    save();
+    message.textContent = '已导入并合并记录。';
+  } catch {
+    message.textContent = '读不到复习记录。请选择本站导出的 JSON 文件。';
+  } finally {
+    field.value = '';
+  }
+}
+
+function bindStudyControls() {
+  main.addEventListener('click',event => {
+    const button = event.target.closest('button[data-study]');
+    if (!button || button.disabled) return;
+    const {topic} = route();
+    const action = button.dataset.study;
+    if (action === 'backup-export') exportProgress();
+    if (action === 'backup-open') document.querySelector('#study-import').click();
+    if (action === 'flash-reveal') {
+      flash.open = true;
+      redrawFlash(topic,'#flash-answer');
+    }
+    if (action === 'flash-prev' || action === 'flash-next') {
+      flash.current = Number(button.dataset.index);
+      flash.open = false;
+      redrawFlash(topic,'#flash-question');
+    }
+    if (action === 'flash-known' || action === 'flash-again') {
+      const {active} = flashIndex(topic);
+      const next = active[active.indexOf(flash.current) + 1];
+      state.recallMarks[flash.current] = action === 'flash-known' ? 'known' : 'again';
+      save();
+      if (next !== undefined || flash.scope !== 'all') flash.current = next ?? null;
+      flash.open = false;
+      redrawFlash(topic,'#flash-question');
+    }
+  });
+  main.addEventListener('change',event => {
+    const field = event.target;
+    if (field.id === 'study-import') importProgress(field);
+    if (field.id === 'flash-topic') location.hash = 'practice/flash' + (field.value === '0' ? '' : '/' + field.value);
+    if (field.id === 'flash-scope') {
+      flash.scope = field.value;
+      flash.current = null;
+      flash.open = false;
+      document.querySelector('#flash-body').innerHTML = flashBody(route().topic);
+    }
+    if (field.hasAttribute('data-plan-check')) {
+      state.planChecks[field.dataset.planCheck] = field.checked;
+      save();
+      const fields = Array.from(main.querySelectorAll('[data-plan-check]'));
+      const done = fields.filter(item => item.checked).length;
+      document.querySelector('#plan-count').textContent = '已完成 ' + done + '/' + fields.length + ' 步';
+    }
+  });
+}
+const mockRubrics = [
+  ['short-0','简答第 1 题',10],['short-1','简答第 2 题',10],
+  ['material-0','材料第 1 题',20],['material-1','材料第 2 题',20]
+];
+
+function mockRecord(id) {
+  const old = state.mockPapers[id];
+  if (old && [old.answers,old.drafts,old.scores].every(value => value && typeof value === 'object')) return old;
+  return (state.mockPapers[id] = {answers:{},drafts:{},scores:{},submitted:false});
+}
+function mockId(value) {
+  return value === 'b' ? 'b' : 'a';
+}
+function objectiveScore(paper,answers) {
+  return paper.choice.reduce((score,id) => score + (answers[id] === choices[id][3] ? 2 : 0),0);
+}
+function mockStatus(paper,record) {
+  if (!record.submitted) {
+    const done = paper.choice.filter(id => Number.isInteger(record.answers[id])).length;
+    const written = Object.values(record.drafts).filter(value => typeof value === 'string' && value.trim()).length;
+    return `<p id="mock-status" role="status">已选 ${done}/20 道单选 · 已写 ${written} 处主观题草稿</p>`;
+  }
+  const objective = objectiveScore(paper,record.answers);
+  const marked = mockRubrics.filter(([key,,max]) => Number.isInteger(record.scores[key]) && record.scores[key] >= 0 && record.scores[key] <= max);
+  const total = marked.reduce((sum,[key]) => sum + record.scores[key],objective);
+  const description = marked.length === mockRubrics.length ? '总自测分 ' + total + '/100' : '主观题自评 ' + marked.length + '/4 项';
+  return `<p id="mock-status" role="status"><strong>单选 ${objective}/40 分</strong> · ${description}</p>`;
+}
+function mockChoiceRow(id,index,record) {
+  const [chapter,question,options,correct,reason,pages] = choices[id];
+  const order = optionsOrder(id + 2000);
+  return `<fieldset class="mock-choice">
+    <legend>${index + 1}. ${question}</legend>
+    <div class="mock-options">${order.map((option,index) => `<label class="mock-option ${record.submitted && option === correct ? 'mock-correct' : ''}">
+      <input type="radio" name="mock-choice-${id}" value="${option}" data-mock-choice="${id}"
+      ${record.answers[id] === option ? 'checked' : ''} ${record.submitted ? 'disabled' : ''}>
+      <span>${letters[index]}．${options[option]}</span>
+    </label>`).join('')}</div>
+    ${record.submitted ? `<details class="answer"><summary>正确答案 ${letters[order.indexOf(correct)]} · 查看解析</summary><p>${reason}</p>${sourceLine(chapter,pages)}</details>` : ''}
+  </fieldset>`;
+}
+function mockTextarea(key,record,placeholder) {
+  return `<label class="field-label" for="mock-${key}">作答草稿</label>
+    <textarea id="mock-${key}" data-mock-draft="${key}" ${record.submitted ? 'readonly' : ''} placeholder="${placeholder}">${escapeHtml(record.drafts[key] ?? '')}</textarea>`;
+}
+function mockShortRow(id,index,record) {
+  const [chapter,question,points,pages] = shorts[id];
+  const key = 'short-' + index;
+  return `<article class="paper practice-item"><p class="eyebrow">简答第 ${index + 1} 题 · 10 分</p>
+    <h3>${question}</h3>
+    ${mockTextarea(key,record,'分条列关键点')}
+    ${record.submitted ? `<details class="answer"><summary>对照参考要点</summary>${shortPoints(points)}${sourceLine(chapter,pages)}</details>` : ''}
+  </article>`;
+}
+function mockMaterialRow(id,index,record) {
+  const sample = materials[id];
+  return `<article class="paper practice-item"><p class="eyebrow">材料第 ${index + 1} 题 · 20 分</p>
+    <h3>${sample.title}</h3>
+    ${sample.excerpts.map(([title,body]) => `<div class="material-text"><h4>${title}</h4><p>${body}</p></div>`).join('')}
+    ${sample.prompts.map(([question,points,source],part) => `<div class="mock-prompt">
+      <p><strong>第 ${part + 1} 问</strong> ${question}</p>
+      ${mockTextarea('material-' + index + '-' + part,record,'写出原理、材料依据和解释')}
+      ${record.submitted ? `<details class="answer"><summary>对照参考分析</summary>${shortPoints(points)}<p class="source">${source}</p></details>` : ''}
+    </div>`).join('')}
+  </article>`;
+}
+function mockScoreRows(record) {
+  return `<div class="mock-scores">${mockRubrics.map(([key,title,max]) => `
+    <label>${title}<input type="number" min="0" max="${max}" step="1" value="${Number.isInteger(record.scores[key]) ? record.scores[key] : ''}" data-mock-score="${key}"><span class="muted small">满分 ${max}</span></label>`).join('')}
+  </div>`;
+}
+function mockView(value) {
+  const id = mockId(value);
+  const paper = mockPapers[id === 'a' ? 0 : 1];
+  const record = mockRecord(id);
+  return `<nav class="pills" aria-label="选择模拟卷">
+    <a href="#practice/mock/a" ${id === 'a' ? 'aria-current="page"':''}>A 卷</a>
+    <a href="#practice/mock/b" ${id === 'b' ? 'aria-current="page"':''}>B 卷</a>
+  </nav>
+  <section class="paper mock-header">
+    <p class="eyebrow">${paper.name} · 卷面 100 分</p><h2>${paper.theme}</h2>
+    <p>单选 20 题 × 2 分，简答 2 题 × 10 分，材料 2 题 × 20 分。</p>
+    ${mockStatus(paper,record)}
+    <div class="actions">
+      <button class="btn secondary" data-mock-jump="mock-single">跳到单选</button>
+      <button class="btn secondary" data-mock-jump="mock-short">跳到简答</button>
+      <button class="btn secondary" data-mock-jump="mock-material">跳到材料</button>
+      <button class="btn secondary" data-mock-jump="mock-end">${record.submitted ? '跳到自评':'跳到交卷'}</button>
+    </div>
+  </section>
+  <section class="block" id="mock-single" tabindex="-1">
+    <div class="section-head"><div><h2>单项选择</h2><p>每题选一个最佳答案，交卷后显示解析。</p></div></div>
+    <div class="paper">${paper.choice.map((id,index) => mockChoiceRow(id,index,record)).join('')}</div>
+  </section>
+  <section class="block" id="mock-short" tabindex="-1">
+    <div class="section-head"><div><h2>简答题</h2><p>按要点分条作答。</p></div></div>
+    ${paper.short.map((id,index) => mockShortRow(id,index,record)).join('')}
+  </section>
+  <section class="block" id="mock-material" tabindex="-1">
+    <div class="section-head"><div><h2>材料分析题</h2><p>先点原理，从材料找证据，再解释这条证据怎样体现原理。</p></div></div>
+    ${paper.materials.map((id,index) => mockMaterialRow(id,index,record)).join('')}
+  </section>
+  <section class="paper block" id="mock-end" tabindex="-1">
+    <h2>${record.submitted ? '主观题自评' : '交卷'} </h2>
+    ${record.submitted ? `<p>对照展开的简答与材料参考分析。写齐要点、贴合材料，再给自己打分。</p>${mockScoreRows(record)}
+      <div class="actions"><button class="btn secondary" data-mock-action="top">查看卷首得分</button>
+      <button class="btn secondary" data-mock-action="restart">重做本卷</button></div>` :
+      '<p>提交后显示单选得分和主观题参考要点。未答的单选题按 0 分计。</p><div class="actions"><button class="btn primary" data-mock-action="submit">交卷并看解析</button></div>'}
+  </section>`;
+}
+
+function currentMock() {
+  const id = mockId(route().value);
+  return {id,paper:mockPapers[id === 'a' ? 0 : 1],record:mockRecord(id)};
+}
+function updateMockStatus(paper,record) {
+  document.querySelector('#mock-status').outerHTML = mockStatus(paper,record);
+}
+function bindMockControls() {
+  main.addEventListener('input',event => {
+    if (!event.target.hasAttribute('data-mock-draft')) return;
+    const {paper,record} = currentMock();
+    record.drafts[event.target.dataset.mockDraft] = event.target.value;
+    save();
+    updateMockStatus(paper,record);
+  });
+  main.addEventListener('change',event => {
+    const field = event.target;
+    if (field.hasAttribute('data-mock-choice')) {
+      const {paper,record} = currentMock();
+      record.answers[field.dataset.mockChoice] = Number(field.value);
+      save();
+      updateMockStatus(paper,record);
+    }
+    if (field.hasAttribute('data-mock-score')) {
+      const {paper,record} = currentMock();
+      const value = field.valueAsNumber;
+      if (!Number.isFinite(value)) {
+        delete record.scores[field.dataset.mockScore];
+      } else {
+        const score = Math.max(0,Math.min(Number(field.max),Math.round(value)));
+        field.value = score;
+        record.scores[field.dataset.mockScore] = score;
+      }
+      save();
+      updateMockStatus(paper,record);
+    }
+  });
+  main.addEventListener('click',event => {
+    const target = event.target.closest('button[data-mock-action],button[data-mock-jump]');
+    if (!target) return;
+    if (target.dataset.mockJump) {
+      document.getElementById(target.dataset.mockJump).focus();
+      return;
+    }
+    const {id,record} = currentMock();
+    if (target.dataset.mockAction === 'top') {
+      window.scrollTo({top:0,behavior:'instant'});
+      document.querySelector('#page-title').focus({preventScroll:true});
+      return;
+    }
+    if (target.dataset.mockAction === 'submit') {
+      record.submitted = true;
+    } else if (target.dataset.mockAction === 'restart') {
+      if (!window.confirm('清除这套卷的答案和自评分，重新开始？')) return;
+      delete state.mockPapers[id];
+    }
+    save();
+    render({focus:true});
+  });
+}
+const main = document.querySelector('main');
+const storageKey = 'mayuan-final-review-v1';
+const chineseNumbers = '一二三四五六';
+const letters = 'ABCD';
+let state = { reviewed: {}, attempts: {}, multiAttempts: {}, drafts: {}, selfChecks: {}, recallMarks: {}, planChecks: {}, mockPapers: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved && typeof saved === 'object') {
+    for (const key of Object.keys(state)) {
+      if (saved[key] && typeof saved[key] === 'object') state[key] = saved[key];
+    }
+  }
+} catch {}
+let storageAvailable = true;
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {
+    if (storageAvailable) {
+      storageAvailable = false;
+      document.querySelector('.footer').insertAdjacentHTML('beforeend','<span role="status">当前浏览器无法保存记录，刷新后草稿和进度会清空。</span>');
+    }
+  }
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function numberedTopic(number) {
+  return '专题' + chineseNumbers[number - 1];
+}
+function pageHead(title, copy, eyebrow='') {
+  const prefix = eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : '';
+  return `<div class="page-head">${prefix}<h1 id="page-title" tabindex="-1">${title}</h1><p>${copy}</p></div>`;
+}
+function chapterOptions(active) {
+  return '<option value="0">全部专题</option>' + chapters.map((chapter,index) =>
+    `<option value="${index + 1}" ${active === index + 1 ? 'selected' : ''}>${numberedTopic(index + 1)} · ${chapter.short}</option>`
+  ).join('');
+}
+function chapterNumber(value) {
+  const number = Number(value);
+  return Number.isInteger(number) && number >= 1 && number <= chapters.length ? number : 0;
+}
+function sourceLine(number,pages) {
+  return `<p class="source">${numberedTopic(number)} PDF 第${pages}页</p>`;
+}
+
+const practiceTabs = [
+  ['choice','单选练习'],
+  ['multi','多选练习'],
+  ['short','简答背诵'],
+  ['material','材料分析'],
+  ['flash','记忆卡'],
+  ['mock','模拟卷']
+];
+const types = [
+  { name:'单选题', count:20, each:2, score:40, advice:'考点较细，先做确定题，卡题跳过。' },
+  { name:'简答题', count:2, each:10, score:20, advice:'分点列关键词，写足要点即可。' },
+  { name:'材料分析题', count:2, each:20, score:40, advice:'原理、材料证据和解释都要写清。' }
+];
+
+function homeView() {
+  const reviewed = chapters.filter((_,index) => state.reviewed[index + 1]).length;
+  const answered = choices.filter((_,index) => answeredQuestion(state.attempts[index])).length;
+  const answeredMulti = multiChoices.filter((_,index) => answeredQuestion(state.multiAttempts[index])).length;
+  return `<section class="hero">
+    <div>
+      <p class="eyebrow">马克思主义基本原理</p>
+      <h1 id="page-title" tabindex="-1">马原期末复习</h1>
+      <p class="hero-copy">跟着六个课堂专题梳理考点，再做选择题、背简答、练材料分析。</p>
+      <div class="actions"><a class="btn primary" href="#chapters/1">开始专题复习</a><a class="btn secondary" href="#practice/choice">开始刷题</a><a class="btn secondary" href="#plan/20">按时间复习</a></div>
+    </div>
+    <div class="score">
+      <div class="score-head"><h2>试卷分值</h2><span>卷面满分 100</span></div>
+      <div class="score-list">${types.map((type,index) => `<div class="score-row"><span>${type.name}</span><div class="track" aria-hidden="true"><span style="width:${type.score}%;background:${['#bfa5ff','#eaa9f7','#a8c2ff'][index]}"></span></div><strong>${type.score} 分</strong></div>`).join('')}</div>
+      <p class="score-foot">卷面占总成绩 50% · 平时成绩占 50%</p>
+    </div>
+  </section>
+  <section class="block study-entry" aria-label="专项复习入口">
+    <a class="card practice-link" href="#plan/20"><h3>按时间复习</h3><p>20 分钟速过、60 分钟查漏、120 分钟整卷练习</p></a>
+    <a class="card practice-link" href="#practice/flash"><h3>记忆卡</h3><p>${flashDeck.length} 张 · 先回忆后翻卡 · 可回练不熟的题</p></a>
+    <a class="card practice-link" href="#practice/mock/a"><h3>模拟卷</h3><p>两套 100 分卷 · 单选计分 · 主观题对照自评</p></a>
+  </section>
+  <section class="block overview" aria-label="考前提醒和复习进度">
+    <div class="card mini"><span class="icon gold" aria-hidden="true">考</span><div><h2>考试时间待教务通知</h2><p>第 16 周后留意教务系统与班群，确认时间后再订返程票。</p></div></div>
+    <div class="card mini"><span class="icon" aria-hidden="true">记</span><div><h2>我的复习进度</h2><p>已复习 ${reviewed}/6 个专题 · 单选 ${answered}/${choices.length} · 多选 ${answeredMulti}/${multiChoices.length}。</p></div></div>
+  </section>
+  <section class="block">
+    <div class="section-head"><div><h2>六个复习专题</h2><p>按课堂课件顺序整理，考点附原理解释、例子和原 PDF 页码。</p></div><a class="btn secondary" href="#map">查看导图</a></div>
+    <div class="chapter-grid">${chapters.map((chapter,index) => `
+      <a href="#chapters/${index + 1}" class="card chapter-card">
+        <div class="chapter-meta"><span class="chapter-glyph ${chapter.color}" aria-hidden="true">${chapter.glyph}</span>${state.reviewed[index + 1] ? '<span class="chapter-state">已复习</span>' : numberedTopic(index + 1)}</div>
+        <h3>${chapter.name}</h3><p>${chapter.focus}</p>
+      </a>`).join('')}</div>
+  </section>
+  <section class="block">
+    <div class="section-head"><div><h2>按题型练习</h2><p>简答列要点，材料题练习用材料里的事实解释原理。</p></div></div>
+    <div class="practice-grid">
+      <a class="card practice-link" href="#practice/choice"><h3>单选练习</h3><p>${choices.length} 道分章自测题 · 即时解析与错题回练</p></a>
+      <a class="card practice-link" href="#practice/multi"><h3>多选练习</h3><p>${multiChoices.length} 道分章巩固题 · 提交后逐项核对</p></a>
+      <a class="card practice-link" href="#practice/short/0/summary"><h3>简答背诵</h3><p>${shorts.length} 道题 · 关键词速记与闭卷默写</p></a>
+      <a class="card practice-link" href="#practice/material"><h3>材料分析</h3><p>老师三问样题 · 共 ${materials.length} 组场景可练笔</p></a>
+    </div>
+  </section>`;
+}
+
+function cardMarkup(card,number,index,includeTopic) {
+  const [meaning,example,related] = explanations[number - 1][index];
+  return `<details class="card concept" id="concept-${number}-${index + 1}">
+    <summary>${card[0]}</summary>
+    <div class="concept-body">
+      <p class="definition">${card[2]}</p>
+      <h3>怎么理解</h3><p>${meaning}</p>
+      <div class="concept-example"><h3>用例子理解</h3><p>${example}</p></div>
+      <p class="note">${card[3]}</p>
+      <h3>相关知识点</h3>
+      <div class="related">${related.map(([topic,cardNumber]) =>
+        `<a href="#chapters/${topic}/${cardNumber}">${chapters[topic - 1].cards[cardNumber - 1][0]}</a>`
+      ).join('')}</div>
+      ${sourceLine(number,card[1])}
+      ${includeTopic ? `<a class="inline-link small" href="#chapters/${number}">查看${numberedTopic(number)}</a>` : ''}
+    </div>
+  </details>`;
+}
+function chapterResults(topic,query='') {
+  const normalized = query.trim().toLowerCase().replace(/\s+/g,'');
+  if (!normalized) return chapters[topic - 1].cards.map((card,index) => cardMarkup(card,topic,index,false)).join('');
+  const result = chapters.flatMap((chapter,index) => chapter.cards.flatMap((card,cardIndex) => {
+    const [meaning,example] = explanations[index][cardIndex];
+    const content = [chapter.name,...card,meaning,example].join('').toLowerCase().replace(/\s+/g,'');
+    return content.includes(normalized) ? [cardMarkup(card,index + 1,cardIndex,true)] : [];
+  }));
+  return result.length ? `<p class="source">搜到 ${result.length} 个考点</p>${result.join('')}` :
+    '<p class="empty">没有找到对应考点。可尝试“实践”“价值”“矛盾”等较短的关键词。</p>';
+}
+function chaptersView(topic) {
+  const chapter = chapters[topic - 1];
+  const reviewed = Boolean(state.reviewed[topic]);
+  return pageHead('专题复习','展开考点看解释、例子和易混点，也可以跳到关联原理。') + `
+    <div class="workspace">
+      <nav class="card chapter-nav" aria-label="专题目录">${chapters.map((entry,index) => `
+        <a href="#chapters/${index + 1}" ${index + 1 === topic ? 'aria-current="page"' : ''}>
+          <span class="chapter-glyph ${entry.color}" aria-hidden="true">${entry.glyph}</span>${entry.short}
+        </a>`).join('')}</nav>
+      <section class="workspace-main">
+        <div class="topic-toolbar"><label><span class="small">搜全站考点</span><input type="search" id="topic-search" placeholder="例如：社会必要劳动时间"></label></div>
+        <div id="topic-summary">
+          <div class="paper" style="margin-bottom:14px">
+            <p class="eyebrow">${numberedTopic(topic)} · ${chapter.pages} 页课件</p>
+            <h2>${chapter.name}</h2><p class="muted">${chapter.focus}</p>
+            <div class="actions"><a class="btn primary" href="#practice/choice/${topic}">刷本专题单选</a>
+            <a class="btn secondary" href="${shortHref(topic,true)}">看本专题简答速记</a>
+            <a class="btn secondary" href="#practice/flash/${topic}">翻本专题记忆卡</a>
+            <button class="btn secondary" data-action="review" data-id="${topic}" aria-pressed="${reviewed}">${reviewed ? '已复习 · 撤销' : '标记已复习'}</button></div>
+          </div>
+        </div>
+        <div id="topic-results" aria-live="polite">${chapterResults(topic)}</div>
+      </section>
+    </div>`;
+}
+
+function materialView(id) {
+  const index = materials[id] ? id : 0;
+  const sample = materials[index];
+  return `<nav aria-label="材料组" class="pills">
+  ${materials.map((item,idx) => `<a href="#practice/material/${idx}" ${idx === index ? 'aria-current="page"' : ''}>${idx === 0 ? '老师样题' : item.title}</a>`).join('')}</nav>
+  <p class="note" style="margin-bottom:14px">先用一句话点明原理，接着引用材料里的具体信息解释，最后回答设问。</p>
+  <div class="material-layout">
+    <section class="paper" aria-label="练习材料"><p class="eyebrow">${sample.type}</p><h2 style="font-size:1.28rem;margin:4px 0 7px">${sample.title}</h2><p class="source">${sample.description}</p>
+    ${sample.excerpts.map(([title,body]) => `<div class="material-text"><h3>${title}</h3><p>${body}</p></div>`).join('')}</section>
+    <section class="paper" aria-label="材料设问">${sample.prompts.map(([question,steps,source],prompt) => {
+      const key = 'material-' + index + '-' + prompt;
+      return `<article class="prompt"><p class="eyebrow">第 ${prompt + 1} 问</p><h3>${question}</h3>
+        <label class="field-label" for="${key}">作答草稿</label><textarea id="${key}" data-draft="${key}" placeholder="写下你会用到的原理和材料证据">${escapeHtml(state.drafts[key] ?? '')}</textarea>
+        <details class="answer"><summary>查看参考分析</summary>${steps.map(step => `<p>${step}</p>`).join('')}<p class="source">${source}</p></details>
+      </article>`;
+    }).join('')}</section>
+  </div>`;
+}
+function practiceView(mode,value,summary) {
+  const titles = { choice:choices.length + ' 道单选自测，按专题或错题筛选。', multi:multiChoices.length + ' 道分章巩固题。按老师说明，期末卷面选择题为单选。', short:'按专题速记答题关键词，或闭卷写出要点。', material:'对照原理与材料，练习写出解释。', flash:'先自己复述，再翻卡核对。重点回练标成「还不熟」的题。', mock:'按本课卷面结构练习。两套卷的答案和草稿分别保存。' };
+  const tabNav = `<nav class="pills" aria-label="练习题型">${practiceTabs.map(([key,label]) => `<a href="#practice/${key}" ${key === mode ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
+  const topic = chapterNumber(value);
+  const views = {
+    choice:() => choiceView(topic,mode),
+    multi:() => choiceView(topic,mode),
+    short:() => shortView(topic,summary),
+    material:() => materialView(Number(value) || 0),
+    flash:() => flashView(topic),
+    mock:() => mockView(value)
+  };
+  const heading = mode === 'flash' ? '记忆卡' : mode === 'mock' ? '模拟卷' : '练习';
+  return pageHead(heading,titles[mode]) + tabNav + views[mode]();
+}
+
+function examView() {
+  return pageHead('考试说明','根据老师课堂说明整理。考试日期以教务通知为准。') + `
+    <section class="paper exam-item"><h2>题型与分值</h2>
+      <div class="table-wrap"><table><thead><tr><th scope="col">题型</th><th scope="col">题量</th><th scope="col">每题</th><th scope="col">卷面分</th><th scope="col">作答要求</th></tr></thead>
+      <tbody>${types.map(type => `<tr><th scope="row">${type.name}</th><td>${type.count} 题</td><td>${type.each} 分</td><td><strong>${type.score} 分</strong></td><td>${type.advice}</td></tr>`).join('')}</tbody></table></div>
+      <p>卷面满分 <strong>100 分</strong>，卷面和平时成绩各占总成绩 <strong>50%</strong>。老师提到平时分包括考勤 20 分、作业测评 30 分及课堂表现等。若有缺勤请假或作业提交问题，尽早找助教核对或补手续。</p>
+    </section>
+    <div class="exam-columns block">
+      <section class="paper exam-item"><h2>复习资料与范围</h2><ul>
+        <li>老师预计第 14–16 周在班群发课件。课件覆盖考试考点，建议认真刷 2–3 遍。</li>
+        <li>复习《学习指导》书后的单选与多选，可拍照或扫描后刷题。有疑问可私信老师。</li>
+        <li>按老师说明，教材不用带。本页的练习题用于自测，班群新发课件也应及时补看。</li>
+      </ul></section>
+      <section class="paper exam-item"><h2>考试时间</h2>
+        <p>学校教务处统一安排，老师提到全校同届学生同卷，具体日期待定。第 16 周后留意教务系统和班群，确认考试时间再买回家车票。</p>
+        <p>老师建议把卷面目标定在 85 分以上。</p>
+      </section>
+    </div>
+    <section class="paper exam-item block" style="margin-top:16px"><h2>答题策略</h2><ul>
+      <li><strong>单选题</strong>先答确定题，卡住时跳过，最后回看。老师提过猜 C 的个人经验，缺少这张试卷的选项分布依据，能排除时优先排除。</li>
+      <li><strong>简答题</strong>分条列要点即可。例如实践对认识的决定作用，写来源、动力、检验认识真理性的唯一标准、最终目的四点。</li>
+      <li><strong>材料分析题</strong>留足时间，尽量写完。先点明原理，再扣住材料事实解释，逐问回应设问。</li>
+    </ul><div class="actions"><a class="btn primary" href="#practice/material/0">练老师的材料样题</a><a class="btn secondary" href="#practice/short/0/summary">背简答要点</a></div></section>
+    <section class="paper exam-item" id="exam-sources"><h2>资料来源</h2>
+      <p>考试信息、老师的简答示例和三道材料设问来自你提供的课堂记录。练习及答案依据六份课件编写，材料段落根据课堂记录的主题拟写。新增题参考公开资料的设问方式。</p>
+      <ol>${chapters.map(chapter => `<li>${numberedTopic(chapters.indexOf(chapter) + 1)} · ${chapter.name}（PDF ${chapter.pages} 页）</li>`).join('')}</ol>
+      <p class="source">复习页标注的是 PDF 阅读器从第 1 页起的页码。原课件保存在本地资料文件夹。</p>
+      <h3 class="source-heading">公开题型参考</h3>
+      <ul>
+        <li>单项概念辨析与多项选项组合。<a href="https://www.tup.tsinghua.edu.cn/upload/books/yz/085021-01.pdf#page=13" target="_blank" rel="noopener noreferrer">清华大学出版社公开样章</a></li>
+        <li>原理关系与材料应用的设问方式。<a href="https://www.yz.sdu.edu.cn/__local/E/CC/F8/2BE2DDE5AEBDF4AF0A865F031F3_4F6F1D5F_39B3F.pdf#page=1" target="_blank" rel="noopener noreferrer">山东大学公开试题</a></li>
+        <li>课程常考概念、关系及方法。<a href="https://szb.syuct.edu.cn/info/1029/1114.htm" target="_blank" rel="noopener noreferrer">沈阳化工大学课程大纲</a></li>
+      </ul>
+    </section>` + progressView();
+}
+
+function route() {
+  const [tab,part,value,view] = location.hash.slice(1).split('/');
+  if (tab === 'chapters') return { tab, topic:chapterNumber(part) || 1, concept:Number(value) || 0 };
+  if (tab === 'map') return { tab };
+  if (tab === 'plan') return { tab, minutes:Number(part) || 20 };
+  if (tab === 'practice') return { tab, mode:practiceTabs.some(([key]) => key === part) ? part : 'choice', value, topic:chapterNumber(value), summary:view === 'summary' };
+  if (tab === 'exam') return { tab, sources:part === 'sources', backup:part === 'backup' };
+  return { tab:'home' };
+}
+function render({ focus=false }={}) {
+  const current = route();
+  document.querySelectorAll('[data-tab]').forEach(link => {
+    if (link.dataset.tab === current.tab) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  const titles = {home:'马原期末复习',chapters:'专题复习',map:'思维导图',plan:'按时间复习',practice:'练习',exam:'考试说明'};
+  document.title = current.tab === 'home' ? titles.home : titles[current.tab] + ' · ' + titles.home;
+  if (current.tab === 'chapters') main.innerHTML = chaptersView(current.topic);
+  else if (current.tab === 'map') main.innerHTML = mapView();
+  else if (current.tab === 'plan') main.innerHTML = planView(current.minutes);
+  else if (current.tab === 'practice') main.innerHTML = practiceView(current.mode,current.value,current.summary);
+  else if (current.tab === 'exam') main.innerHTML = examView();
+  else main.innerHTML = homeView();
+  const activeConcept = current.concept ? document.getElementById('concept-' + current.topic + '-' + current.concept) : null;
+  if (activeConcept) {
+    activeConcept.open = true;
+    activeConcept.dataset.active = 'true';
+    activeConcept.scrollIntoView({block:'start',behavior:'instant'});
+    if (focus) activeConcept.querySelector('summary').focus({preventScroll:true});
+  } else if (current.sources) document.querySelector('#exam-sources').scrollIntoView({behavior:'instant'});
+  else if (current.backup) document.querySelector('#study-backup').scrollIntoView({behavior:'instant'});
+  else if (focus) {
+    window.scrollTo({top:0,behavior:'instant'});
+    document.querySelector('#page-title').focus({preventScroll:true});
+  }
+}
+window.addEventListener('hashchange', () => {
+  clearQuizSelection();
+  quiz.current = null;
+  flash.current = null;
+  flash.open = false;
+  render({focus:true});
+});
+document.querySelector('.skip').addEventListener('click',event => {
+  event.preventDefault();
+  main.focus();
+});
+main.addEventListener('click',event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button || button.disabled) return;
+  const id = Number(button.dataset.id);
+  const {topic,mode} = route();
+  switch (button.dataset.action) {
+    case 'review': {
+      state.reviewed[id] = !state.reviewed[id];
+      save();
+      button.setAttribute('aria-pressed',state.reviewed[id]);
+      button.textContent = state.reviewed[id] ? '已复习 · 撤销' : '标记已复习';
+      break;
+    }
+    case 'pick': {
+      const option = Number(button.dataset.option);
+      if (mode === 'multi') {
+        quiz.pending = quiz.pending.includes(option) ? quiz.pending.filter(value => value !== option) : [...quiz.pending,option];
+        redrawQuiz(topic,mode,'[data-option="' + option + '"]');
+      } else {
+        state.attempts[id] = option;
+        clearQuizSelection();
+        save();
+        redrawQuiz(topic,mode,'#quiz-feedback');
+      }
+      break;
+    }
+    case 'submit-multi':
+      state.multiAttempts[id] = quiz.pending;
+      clearQuizSelection();
+      save();
+      redrawQuiz(topic,mode,'#quiz-feedback');
+      break;
+    case 'retry':
+      clearQuizSelection();
+      quiz.retry = id;
+      redrawQuiz(topic,mode,'#quiz-question');
+      break;
+    case 'step':
+      quiz.current = id;
+      clearQuizSelection();
+      redrawQuiz(topic,mode,'#quiz-question');
+      break;
+  }
+});
+main.addEventListener('input',event => {
+  const field = event.target;
+  if (field.id === 'topic-search') {
+    document.querySelector('#topic-summary').hidden = Boolean(field.value.trim());
+    document.querySelector('#topic-results').innerHTML = chapterResults(route().topic,field.value);
+  }
+  if (field.dataset.draft) {
+    state.drafts[field.dataset.draft] = field.value;
+    save();
+  }
+});
+main.addEventListener('change',event => {
+  const field = event.target;
+  const {mode,topic,summary} = route();
+  if (field.id === 'short-topic') location.hash = shortHref(Number(field.value),summary);
+  if (field.id === 'choice-topic') {
+    const suffix = Number(field.value) ? '/' + field.value : '';
+    location.hash = 'practice/' + mode + suffix;
+  }
+  if (field.id === 'choice-scope') {
+    quiz.scopes[mode] = field.value;
+    quiz.current = null;
+    clearQuizSelection();
+    redrawQuiz(topic,mode);
+  }
+  if (field.hasAttribute('data-check')) {
+    state.selfChecks[field.dataset.check] = field.checked;
+    save();
+    const checked = shorts.filter((_,id) => state.selfChecks[id]).length;
+    document.querySelector('#short-count').textContent = '已自评掌握 ' + checked + '/' + shorts.length;
+  }
+});
+bindStudyControls();
+bindMockControls();
+render();</script>
+<noscript>请启用 JavaScript，以使用专题导航和练习。</noscript>
+</body>
+</html>

@@ -22,6 +22,10 @@ jobs:
             unzip -q "site-part-${part}.zip" -d public
           done
           unzip -oq ppt-interface.zip -d public
+          python3 scripts/add-mayuan-entry.py public/review/index.html
+          mkdir -p public/mayuan
+          cp mayuan/index.html public/mayuan/index.html
+          test -s public/mayuan/index.html
           unzip -q study-figures.zip -d public
           cp study-supplement.js public/
           test -s public/index.html
