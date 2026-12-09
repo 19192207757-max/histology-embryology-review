@@ -26,6 +26,9 @@ jobs:
           mkdir -p public/mayuan
           cp mayuan/index.html public/mayuan/index.html
           test -s public/mayuan/index.html
+          cp -r anatomy/routes public/anatomy/
+          python3 scripts/add-anatomy-routes-entry.py public
+          test -s public/anatomy/routes/index.html
           unzip -q study-figures.zip -d public
           cp study-supplement.js public/
           test -s public/index.html

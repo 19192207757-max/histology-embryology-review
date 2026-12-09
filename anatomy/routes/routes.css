@@ -1,0 +1,144 @@
+.routes-shell { width: min(900px, calc(100% - 2rem)); }
+#vessel-nerve-routes-illustrated {
+  --font-size-base: 16px;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --border: var(--line);
+  --primary: var(--blue);
+  --red: #ad3732;
+  p { margin: 0; }
+  h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); }
+  h3 { font-size: 1.15rem; }
+  .text-muted { color: var(--muted); }
+  .text-small { font-size: .875rem; }
+  .form-select {
+    background: var(--surface);
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: .35rem;
+    color: var(--ink);
+    padding: .38rem .5rem;
+  }
+  .route-fields label { font-weight: 600; }
+  .form-select { font-weight: 400; }
+}
+.routes-footer { margin-top: 2rem; }
+.routes-footer p { margin: 0; }
+@media (max-width: 470px) {
+  .site-header .shell { width: calc(100% - 2rem); }
+  .site-header .header-inner { flex-wrap: wrap; }
+  .site-header .header-inner nav a { padding-inline: .35rem; }
+}
+
+#vessel-nerve-routes-illustrated { display: grid; gap: calc(var(--font-size-base) * 0.85); }
+    #vessel-nerve-routes-illustrated h2 { max-width: calc(100% - 90px); }
+    #vessel-nerve-routes-illustrated .route-fields { display: grid; grid-template-columns: 1fr 2fr; gap: calc(var(--font-size-base) * 0.65); }
+    #vessel-nerve-routes-illustrated .route-fields label, #vessel-nerve-routes-illustrated .route-name { display: grid; gap: calc(var(--font-size-base) * 0.2); min-width: 0; }
+    #vessel-nerve-routes-illustrated .route-fields select { width: 100%; min-width: 0; }
+    #vessel-nerve-routes-illustrated .route-output { display: grid; gap: calc(var(--font-size-base) * 0.6); }
+    #vessel-nerve-routes-illustrated .route-list { margin: 0; padding: 0; list-style: none; }
+    #vessel-nerve-routes-illustrated .route-list li {
+      position: relative; padding: 0 0 calc(var(--font-size-base) * 0.7) calc(var(--font-size-base) * 1.25);
+      overflow-wrap: anywhere;
+    }
+    #vessel-nerve-routes-illustrated .route-list li:last-child { padding-bottom: 0; }
+    #vessel-nerve-routes-illustrated .route-list li::before {
+      content: ''; position: absolute; left: calc(var(--font-size-base) * 0.22);
+      top: calc(var(--font-size-base) * 0.45); bottom: calc(var(--font-size-base) * -0.52);
+      width: 1px; background: var(--border);
+    }
+    #vessel-nerve-routes-illustrated .route-list li:last-child::before { display: none; }
+    #vessel-nerve-routes-illustrated .route-list li::after {
+      content: ''; position: absolute; left: 0; top: calc(var(--font-size-base) * 0.43);
+      width: calc(var(--font-size-base) * 0.46); height: calc(var(--font-size-base) * 0.46);
+      border-radius: 50%; background: var(--viz-series-1, var(--primary));
+    }
+    #vessel-nerve-routes-illustrated .route-key { font-weight: 500; }
+    #vessel-nerve-routes-illustrated .route-gap { color: var(--muted-foreground); letter-spacing: 0.12em; }
+    @media (max-width: 470px) { #vessel-nerve-routes-illustrated .route-fields { grid-template-columns: minmax(0, 1fr); } }
+#vessel-nerve-routes-illustrated .route-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: calc(var(--font-size-base) * 0.85);
+}
+#vessel-nerve-routes-illustrated .route-figure {
+  --artery: var(--red, #b93432);
+  --vein: var(--blue, #2467af);
+  --nerve: light-dark(#976000, #f6bf60);
+  --duct: light-dark(#3b6f5b, #81c7a9);
+  margin: 0;
+  min-width: 0;
+}
+#vessel-nerve-routes-illustrated .route-art {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+#vessel-nerve-routes-illustrated figcaption {
+  display: grid;
+  gap: calc(var(--font-size-base) * 0.35);
+  text-align: center;
+}
+#vessel-nerve-routes-illustrated .route-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: calc(var(--font-size-base) * 0.85);
+  row-gap: calc(var(--font-size-base) * 0.2);
+}
+#vessel-nerve-routes-illustrated .route-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--font-size-base) * 0.3);
+}
+#vessel-nerve-routes-illustrated .route-legend span::before {
+  content: '';
+  width: calc(var(--font-size-base) * 0.8);
+  border-top: 3px solid var(--route-color);
+}
+#vessel-nerve-routes-illustrated .type-a { --route-color: var(--artery); }
+#vessel-nerve-routes-illustrated .type-v { --route-color: var(--vein); }
+#vessel-nerve-routes-illustrated .type-n { --route-color: var(--nerve); }
+#vessel-nerve-routes-illustrated .type-d { --route-color: var(--duct); }
+#vessel-nerve-routes-illustrated .anatomy-layer path,
+#vessel-nerve-routes-illustrated .route-stroke,
+#vessel-nerve-routes-illustrated .landmark-line {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#vessel-nerve-routes-illustrated .anatomy-layer path {
+  stroke: color-mix(in srgb, var(--foreground) 38%, var(--background));
+  stroke-width: 0.9px;
+}
+#vessel-nerve-routes-illustrated .tissue-body { fill: color-mix(in srgb, var(--foreground) 5%, var(--background)); }
+#vessel-nerve-routes-illustrated .tissue-bone { fill: color-mix(in srgb, var(--foreground) 10%, var(--background)); }
+#vessel-nerve-routes-illustrated .tissue-muscle { fill: color-mix(in srgb, var(--foreground) 14%, var(--background)); }
+#vessel-nerve-routes-illustrated .tissue-cut { fill: var(--background); }
+#vessel-nerve-routes-illustrated .tissue-detail { fill: none; }
+#vessel-nerve-routes-illustrated .route-stroke { fill: none; stroke: var(--route-color); stroke-width: 3px; }
+#vessel-nerve-routes-illustrated .route-stroke.wide { stroke-width: 5px; }
+#vessel-nerve-routes-illustrated .route-stroke.behind { stroke-dasharray: 4 3; }
+#vessel-nerve-routes-illustrated .route-stroke.context { opacity: 0.56; stroke-width: 2px; }
+#vessel-nerve-routes-illustrated .landmark-line { fill: none; stroke: var(--muted-foreground); stroke-width: 0.8px; }
+#vessel-nerve-routes-illustrated .landmark-dot { fill: var(--background); stroke: var(--foreground); stroke-width: 1px; }
+#vessel-nerve-routes-illustrated .landmark-label {
+  font-size: max(12px, calc(var(--font-size-base) * 0.86));
+  font-weight: 500;
+  fill: var(--foreground);
+  paint-order: stroke;
+  stroke: var(--background);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+#vessel-nerve-routes-illustrated .landmark-label.question { fill: var(--muted-foreground); }
+@media (min-width: 620px) {
+  #vessel-nerve-routes-illustrated .route-body {
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 1fr);
+    gap: calc(var(--font-size-base) * 1.15);
+  }
+}
