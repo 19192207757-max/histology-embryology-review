@@ -29,6 +29,10 @@ jobs:
           cp -r anatomy/routes public/anatomy/
           python3 scripts/add-anatomy-routes-entry.py public
           test -s public/anatomy/routes/index.html
+          cp -r anatomy/specimen public/anatomy/
+          python3 scripts/add-anatomy-specimen-entry.py public
+          test -s public/anatomy/specimen/index.html
+          test -s public/anatomy/specimen/assets/integrated.js
           unzip -q study-figures.zip -d public
           cp study-supplement.js public/
           test -s public/index.html
