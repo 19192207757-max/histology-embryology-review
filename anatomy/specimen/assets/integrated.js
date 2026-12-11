@@ -338,12 +338,12 @@ document.querySelectorAll('.lookup-shortcut').forEach(button=>button.addEventLis
 }));
 renderLibrary();
 
-document.querySelectorAll('.walk-toggle').forEach(toggle=>toggle.addEventListener('click',()=>{
+document.querySelectorAll('.walk-toggle[data-view]').forEach(toggle=>toggle.addEventListener('click',()=>{
   const panel=toggle.closest('.walk-content');
   const figure=panel.querySelector('.walk-figure');
   const img=figure.querySelector('img');
   const detail=toggle.dataset.view==='detail';
-  panel.querySelectorAll('.walk-toggle').forEach(button=>button.setAttribute('aria-pressed',String(button===toggle)));
+  panel.querySelectorAll('.walk-toggle[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button===toggle)));
   img.src=detail?figure.dataset.detail:figure.dataset.full;
   figure.querySelector('figcaption').textContent=detail?figure.dataset.detailCaption:figure.dataset.fullCaption;
   img.alt=figure.querySelector('figcaption').textContent;
@@ -359,14 +359,19 @@ function setZoom(expanded){
   if(!expanded)zoomScroll.scrollTo(0,0);
 }
 
-document.querySelectorAll('.figure-zoom').forEach(button=>button.addEventListener('click',()=>{
+function openFigureZoom(button, overview=false){
   const src=button.querySelector('img');
-  const label=button.closest('figure').querySelector('figcaption').textContent.trim();
-  el('zoom-photo').src=src.src;
-  el('zoom-photo').alt=src.alt;
+  const figure=button.closest('figure');
+  const label=overview?figure.dataset.fullCaption:figure.querySelector('figcaption').textContent.trim();
+  el('zoom-photo').src=overview?figure.dataset.full:src.src;
+  el('zoom-photo').alt=overview?label:src.alt;
   el('zoom-caption').textContent=label;
   setZoom(false);
   zoomViewer.showModal();
+}
+document.querySelectorAll('.figure-zoom').forEach(button=>button.addEventListener('click',()=>openFigureZoom(button)));
+document.querySelectorAll('.walk-overview').forEach(button=>button.addEventListener('click',()=>{
+  openFigureZoom(button.closest('.walk-content').querySelector('.figure-zoom'),true);
 }));
 el('zoom-close').addEventListener('click',()=>zoomViewer.close());
 el('zoom-size').addEventListener('click',()=>setZoom(el('zoom-size').getAttribute('aria-pressed')!=='true'));

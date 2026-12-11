@@ -12,6 +12,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 @media print{body{background:#fff;color:#111;font:10.5pt/1.45 var(--sans)}.hero{background:white;color:#000;padding:0}.hero .sub,.hero .date,.lesson-body strong,.primer strong{color:#111}.hero-aside,.hero .stack,.chap-nav,.chapter-foot,.practice,.screen-note,dialog{display:none!important}.hero .wide,.layout{display:block}.wide{padding:0}.primer,.chapter,.sources{padding:.4rem 0}.chapter{break-before:page}.lesson-body figure,.step-grid>div{break-inside:avoid}.lesson-body img{max-height:260px!important}.chapter h3{break-after:avoid}a{color:#000}.step-grid{gap:.2rem}}
 </style>
 <link rel="stylesheet" href="assets/integrated.css">
+<link rel="stylesheet" href="assets/arrows.v1.css">
 </head>
 <body>
 <header class="hero">
@@ -83,70 +84,102 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
   <p class="deck">先学会把散落的骨摆回人体。骨的凸起、凹面、孔和沟各有用途，能解释用途就能记住大半名称。</p>
   <div class="walkthrough">
     <h3 class="walkthrough-label">逐图精讲 <span>4 组</span></h3>
-    <p class="walkthrough-intro">先用全图定位，再切到局部看边界、走向和箭头。点击图片可放大。</p>
+    <p class="walkthrough-intro">点箭头或空心圈，放大那一处。指针挤在一起时，从图下的结构名单选。</p>
 
-    <details class="walk-card" open>
+    <details class="walk-card" id="figure-1" open>
       <summary>寰椎、枢椎和普通颈椎怎么分</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/01-full.webp" data-detail="assets/walkthrough/01-detail.webp" data-full-caption="原 PDF 第 3 页，图 1.1–1.3" data-detail-caption="寰椎上面观的骨环和两侧小孔">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/01-full.webp" loading="lazy" alt="寰椎、枢椎和普通颈椎怎么分，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="1">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/01-full.webp" loading="lazy" alt="寰椎、枢椎和普通颈椎怎么分，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 3 页，图 1.1–1.3</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先定方向</dt><dd>图1.3 的普通颈椎最方便建立坐标。先找厚、平、居中的椎体，椎体在前。后面向外突出的棘突在后，两者围成中央大孔。回到图1.1 时，尽管看不见普通椎体，仍能先找作为整体轮廓的骨环和两侧成对突起。</dd><dt>循箭头找实体</dt><dd>箭头落在骨环中央的大开口，写 <strong>vertebral foramen</strong>。落在横突内部两侧的小圆孔，写 <strong>transverse foramen</strong>。看到图1.2 中线前方有向上伸出的骨柱，先用它认枢椎，再把骨柱写成 <strong>dens</strong>。如果只问图1.2 是哪一块骨，答案是 <strong>axis</strong>。</dd><dt>换图自查</dt><dd>别用「大孔就是椎间孔」做捷径。穿过单个椎骨中间是椎孔；左右椎间孔是相邻两块椎骨拼合后才形成的侧窗。闭眼写完四个名词，再打开图看自己是否把 bone、process 和 foramen 混在一起。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-2" >
       <summary>胸骨角或剑突，先看它位于哪一段</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/02-full.webp" data-detail="assets/walkthrough/02-detail.webp" data-full-caption="原 PDF 第 6 页，图 1.9" data-detail-caption="胸骨柄和胸骨体的接合处">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/02-full.webp" loading="lazy" alt="胸骨角或剑突，先看它位于哪一段，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="2">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/02-full.webp" loading="lazy" alt="胸骨角或剑突，先看它位于哪一段，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 6 页，图 1.9</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>从上向下找</dt><dd>上面宽而扁的是 <strong>manubrium</strong>，长条状的是 <strong>body of sternum</strong>，最下面小片是 <strong>xiphoid process</strong>。图1.9 第二根箭头在宽块与长条的接缝处。正面可能只见一条横线，从侧面更容易看出角度。</dd><dt>比较两处切迹</dt><dd>胸骨角是柄、体之间，约和第二肋软骨相接。胸骨上切迹（<strong>jugular notch</strong>）则是胸骨柄最上面正中的凹缘。考试投影只给胸骨局部时，先找标志上下各接着什么，然后写名词。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-3" >
       <summary>肩胛骨侧别和外侧四个地标</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/03-full.webp" data-detail="assets/walkthrough/03-detail.webp" data-full-caption="原 PDF 第 6 页，图 1.10–1.11" data-detail-caption="肩峰、喙突、关节盂及盂上结节">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/03-full.webp" loading="lazy" alt="肩胛骨侧别和外侧四个地标，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="3">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/03-full.webp" loading="lazy" alt="肩胛骨侧别和外侧四个地标，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 6 页，图 1.10–1.11</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先找到关节面</dt><dd>从图1.10 的侧面看，最大的浅椭圆形关节面叫 <strong>glenoid cavity</strong>。其上下边缘有盂上、盂下结节，指到紧贴关节面边缘的隆起时再分别写 <strong>supraglenoid tubercle</strong> 或 <strong>infraglenoid tubercle</strong>。</dd><dt>换到背面</dt><dd>图1.11 的长骨嵴是 <strong>spine of scapula</strong>，沿它向外追到肩峰 <strong>acromion</strong>。另一根向前突出的弯钩是 <strong>coracoid process</strong>。拿到散骨时把下角朝下、肩胛冈朝后，关节盂所在的一侧就是这块骨的外侧。复原到自己背上，再判断左或右。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-4" >
       <summary>膝切开后先找半月板，再找交叉韧带</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/04-full.webp" data-detail="assets/walkthrough/04-detail.webp" data-full-caption="原 PDF 第 10 页，图 1.19" data-detail-caption="打开膝关节后可比较两侧半月板">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/04-full.webp" loading="lazy" alt="膝切开后先找半月板，再找交叉韧带，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="4">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/04-full.webp" loading="lazy" alt="膝切开后先找半月板，再找交叉韧带，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 10 页，图 1.19</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>辨平面</dt><dd>上半图先找圆滑的股骨髁，再看髁间有没有带状结构。下半图从胫骨平台看，半月板是铺在内、外侧关节面周边的纤维软骨，和跨在中间的交叉韧带处于不同区域。</dd><dt>辨内外侧</dt><dd>典型内侧半月板较开呈 C 形，外侧较接近环形。形状受到切割或标本张力影响时，再找腓骨头所在的外侧。如果问 <strong>medial meniscus</strong>，判断的是靠近中线的一侧。若还问哪条腿，再独立判断 <strong>right/left</strong>。</dd><dt>辨前后</dt><dd>前交叉韧带和后交叉韧带先用胫骨髁间区的前、后附着来识别。记为 <strong>anterior cruciate ligament</strong> 和 <strong>posterior cruciate ligament</strong>，不要只凭一根带子在屏幕里压在另一根带子前面就命名。</dd>
         </dl>
@@ -162,7 +195,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>寰椎（<strong>atlas, C1</strong>）是无典型椎体的骨环，枢椎（<strong>axis, C2</strong>）则有向上伸的齿突（<strong>dens</strong>）。常见胸椎有与肋骨关节相接的肋凹，腰椎椎体更粗大。相邻椎骨侧方拼成的孔叫<strong>椎间孔 intervertebral foramen</strong>，是脊神经出椎管的通道。图1.7 椎间盘的外圈是<strong>anulus fibrosus</strong>，中心是<strong>nucleus pulposus</strong>。骶骨前面较平滑，能看见成对骶前孔，最下方接尾骨。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/01-3-2.webp" loading="lazy" alt="图1.1 · 一个正中椎孔，两侧各有横突孔，PDF 第3页"></button><figcaption>图1.1 · 一个正中椎孔，两侧各有横突孔　·　PDF 第 3 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/01-3-2.webp" loading="lazy" alt="图1.1 · 一个正中椎孔，两侧各有横突孔，PDF 第3页"></button><figcaption>图1.1 · 一个正中椎孔，两侧各有横突孔　<a href="#figure-1">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -170,7 +203,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>沿胸骨正中从上向下找<strong>manubrium → sternal body → xiphoid process</strong>。柄和体接合处有台阶感，就是胸骨角（<strong>sternal angle</strong>）。肩胛骨先找背面的肩胛冈（<strong>spine of scapula</strong>），顺向外侧是肩峰（<strong>acromion</strong>）。向前弯出的“喙”是喙突（<strong>coracoid process</strong>）。外侧浅浅的椭圆关节面是关节盂（<strong>glenoid cavity</strong>），和肱骨头相接。判断肩胛骨侧别时把下角朝下、肩胛冈朝后，关节盂朝身体哪侧就是哪侧。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/01-6-1.webp" loading="lazy" alt="图1.10 · 盂是椭圆关节面，肩峰和喙突都在它上方附近，PDF 第6页"></button><figcaption>图1.10 · 盂是椭圆关节面，肩峰和喙突都在它上方附近　·　PDF 第 6 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/01-6-1.webp" loading="lazy" alt="图1.10 · 盂是椭圆关节面，肩峰和喙突都在它上方附近，PDF 第6页"></button><figcaption>图1.10 · 盂是椭圆关节面，肩峰和喙突都在它上方附近　<a href="#figure-3">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -209,53 +242,77 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
   <p class="deck">把下肢分成前面腹股沟、后面臀部和膝后、小腿和足四个取景范围。每个范围先锁定肌肉或骨性地标，再沿血管与神经追一小段。</p>
   <div class="walkthrough">
     <h3 class="walkthrough-label">逐图精讲 <span>3 组</span></h3>
-    <p class="walkthrough-intro">先用全图定位，再切到局部看边界、走向和箭头。点击图片可放大。</p>
+    <p class="walkthrough-intro">点箭头或空心圈，放大那一处。指针挤在一起时，从图下的结构名单选。</p>
 
-    <details class="walk-card" open>
+    <details class="walk-card" id="figure-5" open>
       <summary>股三角按一个方向找完神经、动脉、静脉</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/05-full.webp" data-detail="assets/walkthrough/05-detail.webp" data-full-caption="原 PDF 第 11 页，图 2.2" data-detail-caption="腹股沟韧带下的股血管神经束">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/05-full.webp" loading="lazy" alt="股三角按一个方向找完神经、动脉、静脉，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="5">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/05-full.webp" loading="lazy" alt="股三角按一个方向找完神经、动脉、静脉，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 11 页，图 2.2</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>找起点</dt><dd>先找横跨大腿根部、上方靠腹部的腹股沟韧带。把标本的大腿前面与身体中线对应好，确认大腿外侧。再从韧带正下方沿同一横向走一遍。</dd><dt>从外往内</dt><dd>常见顺序 <strong>femoral nerve → femoral artery → femoral vein</strong>。神经在最外侧，外观常是纤维束。动脉是较厚壁主干，静脉较容易变扁，位于动脉内侧。箭头掠过某条红管却落在旁边的束上，应跟着箭头尖回答。</dd><dt>继续追一段</dt><dd>股深动脉 <strong>deep femoral artery</strong> 从股动脉分出后转深。贴近皮下的 <strong>great saphenous vein</strong> 沿内侧来，在大腿根部入股静脉。题图若只截到下方，别机械套「外神内静」到每一个横断面，先确认是否仍在股三角。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-6" >
       <summary>臀大肌翻开之后，沿梨状肌下缘找坐骨神经</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/06-full.webp" data-detail="assets/walkthrough/06-detail.webp" data-full-caption="原 PDF 第 13 页，图 2.5" data-detail-caption="臀部深层的肌肉与粗大神经">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/06-full.webp" loading="lazy" alt="臀大肌翻开之后，沿梨状肌下缘找坐骨神经，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="6">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/06-full.webp" loading="lazy" alt="臀大肌翻开之后，沿梨状肌下缘找坐骨神经，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 13 页，图 2.5</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先认扇形空间</dt><dd>臀大肌被翻开以后，找横向从骶骨区域往股骨大转子方向走的 <strong>piriformis</strong>。图里很粗、出盆后转向股后区的神经是 <strong>sciatic nerve</strong>，多数标本可从梨状肌下方追出。</dd><dt>区别邻近索条</dt><dd>梨状肌下面还有闭孔内肌腱与上下孖肌，再下方股方肌较方扁。肌肉往骨上附着，肌腱跨过骨性地标，坐骨神经则沿后面的肌群间继续下行。看到粗索时，先顺着它走到哪一段，再认名字。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-7" >
       <summary>腘窝哪一根神经绕向腓骨颈</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/07-full.webp" data-detail="assets/walkthrough/07-detail.webp" data-full-caption="原 PDF 第 14 页，图 2.8" data-detail-caption="腘窝的神经分叉及深浅层次">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/07-full.webp" loading="lazy" alt="腘窝哪一根神经绕向腓骨颈，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="7">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/07-full.webp" loading="lazy" alt="腘窝哪一根神经绕向腓骨颈，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 14 页，图 2.8</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>定位</dt><dd>膝后稍上方先找从大腿后方来的坐骨神经。如果箭头指它还未分叉的一段，写 <strong>sciatic nerve</strong>。沿中间直下进小腿后群是 <strong>tibial nerve</strong>，沿外侧边出去绕向腓骨颈是 <strong>common fibular nerve</strong>，也常写 <strong>common peroneal nerve</strong>。</dd><dt>深一层看血管</dt><dd>腘窝中央由浅到深通常是胫神经、腘静脉和腘动脉。两条血管相邻时，结合它们被打开还是保有圆管壁，以及和神经的深浅关系。题目如果写 nerve，你的落点仍要跟箭头相符。</dd>
         </dl>
@@ -271,7 +328,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>股深动脉（<strong>deep femoral artery</strong>）离开主干后向深部走，股动脉主干继续下行。股直肌（<strong>rectus femoris</strong>）居前，股内、外侧肌分别在膝的内外两侧，股薄肌（<strong>gracilis</strong>）是大腿内侧的长窄条。腹股沟浅淋巴结在浅层、接近韧带和大隐静脉近端。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/02-11-2.webp" loading="lazy" alt="图2.2 · 先在腹股沟韧带下定位，再辨股神经、股动脉与股静脉，PDF 第11页"></button><figcaption>图2.2 · 先在腹股沟韧带下定位，再辨股神经、股动脉与股静脉　·　PDF 第 11 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/02-11-2.webp" loading="lazy" alt="图2.2 · 先在腹股沟韧带下定位，再辨股神经、股动脉与股静脉，PDF 第11页"></button><figcaption>图2.2 · 先在腹股沟韧带下定位，再辨股神经、股动脉与股静脉　<a href="#figure-5">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -310,53 +367,77 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
   <p class="deck">先把上肢的两条线放在脑子里：外侧一路接拇指，内侧一路接小指。再顺着“腋窝—上臂—肘—前臂—掌”追主干。</p>
   <div class="walkthrough">
     <h3 class="walkthrough-label">逐图精讲 <span>3 组</span></h3>
-    <p class="walkthrough-intro">先用全图定位，再切到局部看边界、走向和箭头。点击图片可放大。</p>
+    <p class="walkthrough-intro">点箭头或空心圈，放大那一处。指针挤在一起时，从图下的结构名单选。</p>
 
-    <details class="walk-card" open>
+    <details class="walk-card" id="figure-8" open>
       <summary>头静脉、贵要静脉和肘正中静脉放一张图记</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/08-full.webp" data-detail="assets/walkthrough/08-detail.webp" data-full-caption="原 PDF 第 15 页，图 3.1" data-detail-caption="上臂浅静脉与肘前交通支">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/08-full.webp" loading="lazy" alt="头静脉、贵要静脉和肘正中静脉放一张图记，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="8">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/08-full.webp" loading="lazy" alt="头静脉、贵要静脉和肘正中静脉放一张图记，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 15 页，图 3.1</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先找拇指侧</dt><dd>用肘、肩、胸壁辨清身体内外。<strong>Cephalic vein</strong> 在上肢外侧，近端从三角肌与胸大肌之间通过。<strong>Basilic vein</strong> 在内侧，近端更早入深筋膜。胸壁在身体内侧，因此照片裁到手指以外，也能重建外侧。</dd><dt>再找桥</dt><dd><strong>Median cubital vein</strong> 在肘前连接这两条静脉，走行可有变异。图3.1 箭头落在斜着经过肘前的接桥，答 median cubital vein。箭头若落在接桥旁一根纵行的管，应先判断它通向哪一边，再选名称。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-9" >
       <summary>同在腋窝，用走向区分五条大神经</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/09-full.webp" data-detail="assets/walkthrough/09-detail.webp" data-full-caption="原 PDF 第 16 页，图 3.3" data-detail-caption="腋窝的动脉主干与分出的神经束">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/09-full.webp" loading="lazy" alt="同在腋窝，用走向区分五条大神经，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="9">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/09-full.webp" loading="lazy" alt="同在腋窝，用走向区分五条大神经，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 16 页，图 3.3</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先抓腋动脉</dt><dd>打开腋窝后先找继续进入上臂的粗血管。由腋动脉经过大圆肌下缘后成为 <strong>brachial artery</strong>。四周神经束的名字要观察近端的位置和远端走向，裁图时常只露其中一段。</dd><dt>逐条找出口</dt><dd><strong>Musculocutaneous nerve</strong> 往喙肱肌方向。<strong>Median nerve</strong> 在胸前看常见两根会合后向臂前，继续过肘前。<strong>Ulnar nerve</strong> 向臂内侧，靠肱骨内上髁处转到后方。向臂后走的是 <strong>radial nerve</strong>，靠近肱骨外科颈往三角肌深面的常是 <strong>axillary nerve</strong>。</dd><dt>自查</dt><dd>问某一支时答其具体英文名。圈住一组从腋窝分开的大神经时，才考虑它指代的整体是 <strong>brachial plexus</strong> 还是指定的束、干。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-10" >
       <summary>从四边孔辨腋神经，再找下方的桡神经</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/10-full.webp" data-detail="assets/walkthrough/10-detail.webp" data-full-caption="原 PDF 第 16 页，图 3.4" data-detail-caption="肩胛后区的四边孔、腋神经与桡神经">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/10-full.webp" loading="lazy" alt="从四边孔辨腋神经，再找下方的桡神经，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="10">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/10-full.webp" loading="lazy" alt="从四边孔辨腋神经，再找下方的桡神经，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 16 页，图 3.4</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先把肌肉框出来</dt><dd>顺冈下窝找到冈下肌，再往下找小圆肌和大圆肌；肱三头肌长头纵向经过其间。小圆肌上界、大圆肌下界、长头内侧、肱骨外科颈外侧，一起框出四边孔。从前方观察时上缘还可见肩胛下肌，考试要结合视角。</dd><dt>再认穿行物</dt><dd>四边孔里是 <strong>axillary nerve</strong> 和旋肱后血管。较低、走向肱骨后方的 <strong>radial nerve</strong> 常与 <strong>deep brachial artery</strong> 伴行。同一张图里两根神经离得不远，按孔和离开的方向认。三边孔侧重旋肩胛血管，题干问 space 与问 nerve 要分别作答。</dd>
         </dl>
@@ -372,7 +453,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>臂前面大块肌腹是肱二头肌（<strong>biceps brachii</strong>）。到肘窝先找到它的腱，典型由外向内为 <strong>biceps tendon → brachial artery → median nerve</strong>，桡神经在更外侧附近。被翻开的胸大肌（<strong>pectoralis major</strong>）看附着边追踪，切开后的肌形会变。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/03-15-2.webp" loading="lazy" alt="图3.1 · 从三角胸肌沟辨头静脉，用肘部交通分辨另外两条浅静脉，PDF 第15页"></button><figcaption>图3.1 · 从三角胸肌沟辨头静脉，用肘部交通分辨另外两条浅静脉　·　PDF 第 15 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/03-15-2.webp" loading="lazy" alt="图3.1 · 从三角胸肌沟辨头静脉，用肘部交通分辨另外两条浅静脉，PDF 第15页"></button><figcaption>图3.1 · 从三角胸肌沟辨头静脉，用肘部交通分辨另外两条浅静脉　<a href="#figure-8">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -385,7 +466,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>图3.4 看见小圆肌、大圆肌、肱三头肌长头后找四边孔（<strong>quadrangular space</strong>）。腋神经（<strong>axillary nerve</strong>）和旋肱后血管从这里出去，绕肱骨外科颈。肱骨更远端向后绕行的桡神经伴肱深动脉（<strong>deep brachial artery</strong>）。三边孔里典型是旋肩胛血管。图3.5 前臂拇指侧是<strong>radial artery</strong>，小指侧是<strong>ulnar artery</strong>；掌浅弓（<strong>superficial palmar arch</strong>）通常以尺动脉供血为主。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/03-16-1.webp" loading="lazy" alt="图3.4 · 四边孔里的腋神经，与下方的桡神经分开记，PDF 第16页"></button><figcaption>图3.4 · 四边孔里的腋神经，与下方的桡神经分开记　·　PDF 第 16 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/03-16-1.webp" loading="lazy" alt="图3.4 · 四边孔里的腋神经，与下方的桡神经分开记，PDF 第16页"></button><figcaption>图3.4 · 四边孔里的腋神经，与下方的桡神经分开记　<a href="#figure-10">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -410,70 +491,102 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
   <p class="deck">胸部照片先问自己在看什么：外表有裂的是肺；切开的腔里出现瓣膜和腱索的是心；心肺之间带一束管道的是纵隔或肺门。</p>
   <div class="walkthrough">
     <h3 class="walkthrough-label">逐图精讲 <span>4 组</span></h3>
-    <p class="walkthrough-intro">先用全图定位，再切到局部看边界、走向和箭头。点击图片可放大。</p>
+    <p class="walkthrough-intro">点箭头或空心圈，放大那一处。指针挤在一起时，从图下的结构名单选。</p>
 
-    <details class="walk-card" open>
+    <details class="walk-card" id="figure-11" open>
       <summary>肺三叶、两条裂和左肺舌段</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/11-full.webp" data-detail="assets/walkthrough/11-detail.webp" data-full-caption="原 PDF 第 19 页，图 4.3" data-detail-caption="水平裂、斜裂，以及夹在其中的右肺中叶">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/11-full.webp" loading="lazy" alt="肺三叶、两条裂和左肺舌段，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="11">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/11-full.webp" loading="lazy" alt="肺三叶、两条裂和左肺舌段，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 19 页，图 4.3</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>找裂的顺序</dt><dd>先确认看到大块光滑肺外侧面，肺尖在上，宽阔的膈面在下。沿第一条较水平的裂追到斜裂交会处。两裂夹出的前外侧区域就是右中叶，最上方是上叶，贴近肺底并向后上延伸的是下叶。</dd><dt>再判侧别</dt><dd>典型标本同时有 <strong>horizontal fissure</strong> 和 <strong>oblique fissure</strong> 时倾向右肺。左肺的舌段属于左上叶，通过心切迹附近判断，不能写成左肺中叶。标本残缺或者裂不完整时，用题干提供的视角和可见地标核对。</dd><dt>细看箭头尖</dt><dd>落在缝隙写 <strong>horizontal fissure of the right lung</strong>。落在两条裂之间的肺组织写 <strong>middle lobe of the right lung</strong>。一个是 fissure，一个是 lobe，考试差的就是这个词。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-12" >
       <summary>肺门像一扇门，肺根像通过门的一束管道</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/12-full.webp" data-detail="assets/walkthrough/12-detail.webp" data-full-caption="原 PDF 第 19 页，图 4.4" data-detail-caption="右肺内侧面的肺门与主要出入结构">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/12-full.webp" loading="lazy" alt="肺门像一扇门，肺根像通过门的一束管道，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="12">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/12-full.webp" loading="lazy" alt="肺门像一扇门，肺根像通过门的一束管道，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 19 页，图 4.4</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>换到内侧</dt><dd>图4.4 转过来的是右肺内侧面。先找内侧有多根管道进出的凹区域，把「门」这个地点写成 <strong>hilum</strong>。在门上能一起提起的管道、结缔组织等组成 <strong>root of lung</strong>。题图箭头指单根结构时需要再命名。</dd><dt>辨三类管</dt><dd>较厚并有软骨的口是支气管，较薄而偏低的开口可能是肺静脉，结合图上标签核对和肺动脉的相对位置。典型右上叶支气管可高过肺动脉，左肺动脉在左主支气管上方。注意肺动脉沿气道分支伴行，肺静脉向左房回流。</dd><dt>辨邻接</dt><dd>放回纵隔，<strong>phrenic nerve</strong> 从肺根前经过，<strong>vagus nerve</strong> 从后经过。一个孤立肺标本上未必能看到这两根神经；见在位图时再用肺根做这个前后参照。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-13" >
       <summary>先找到上腔静脉，再判左右头臂静脉</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/13-full.webp" data-detail="assets/walkthrough/13-detail.webp" data-full-caption="原 PDF 第 20 页，图 4.5–4.6" data-detail-caption="心脏原位图里跨过中线的静脉">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/13-full.webp" loading="lazy" alt="先找到上腔静脉，再判左右头臂静脉，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="13">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/13-full.webp" loading="lazy" alt="先找到上腔静脉，再判左右头臂静脉，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 20 页，图 4.5–4.6</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先定位汇合处</dt><dd>在前观图看上方灰蓝色两条静脉到哪里汇合。共同向下进入右心房的是 <strong>superior vena cava</strong>。向图中另一侧横斜走一长段的通常是 <strong>left brachiocephalic vein</strong>，另一支较短，写 <strong>right brachiocephalic vein</strong>。</dd><dt>别把干和静脉混</dt><dd>图4.6 的 <strong>brachiocephalic trunk</strong> 是主动脉弓发出的动脉支，往上分出右颈总和右锁骨下动脉。左右头臂静脉汇入上腔静脉，名称结尾是 <strong>vein</strong>。用「从哪儿来，往哪儿去」定类型，比根据图上的染色稳。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-14" >
       <summary>心室打开了就按壁、瓣、腱、柱逐层对照</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/14-full.webp" data-detail="assets/walkthrough/14-detail.webp" data-full-caption="原 PDF 第 21 页，图 4.8–4.9" data-detail-caption="右心室的三尖瓣、腱索和隔缘肉柱">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/14-full.webp" loading="lazy" alt="心室打开了就按壁、瓣、腱、柱逐层对照，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="14">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/14-full.webp" loading="lazy" alt="心室打开了就按壁、瓣、腱、柱逐层对照，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 21 页，图 4.8–4.9</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>从瓣膜往下看</dt><dd>瓣是薄片，边缘接丝样的 <strong>chordae tendineae</strong>，腱索接到壁上的肉样突起叫 <strong>papillary muscle</strong>。箭头指位置很靠近时，用组织形态分层。右室房室瓣是 <strong>tricuspid valve</strong>，左室是 <strong>mitral valve</strong>。</dd><dt>从两侧心室互证</dt><dd>典型左室壁厚，主动脉瓣在左室流出道，无腱索连接；右室可见横跨腔内的 <strong>septomarginal trabecula</strong>（moderator band）。拿到一张割开标本，靠壁厚、室内结构和血管出口三个线索确认，再回答箭头。</dd>
         </dl>
@@ -489,7 +602,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>通常右肺有上、中、下三叶，见<strong>horizontal fissure</strong>和<strong>oblique fissure</strong>；左肺上、下两叶，由斜裂分开，左上叶舌段并非右肺中叶。右肺两条裂夹着的前外侧区域是 <strong>middle lobe of the right lung</strong>。从肺门看，右主支气管一般较粗短、较垂直；右上叶支气管可位于肺动脉上方。肺根前方常可追到 <strong>phrenic nerve</strong>，后方是 <strong>vagus nerve</strong>。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/04-19-2.webp" loading="lazy" alt="图4.3 · 先看两条裂的交会，再判肺叶和侧别，PDF 第19页"></button><figcaption>图4.3 · 先看两条裂的交会，再判肺叶和侧别　·　PDF 第 19 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/04-19-2.webp" loading="lazy" alt="图4.3 · 先看两条裂的交会，再判肺叶和侧别，PDF 第19页"></button><figcaption>图4.3 · 先看两条裂的交会，再判肺叶和侧别　<a href="#figure-11">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -506,7 +619,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>心表面先分沟：房室间环绕一圈的是冠状沟，两心室之间向心尖走的是室间沟。<strong>Anterior interventricular branch</strong> 在前室间沟；心后侧冠状沟里的粗静脉通道是 <strong>coronary sinus</strong>，入右心房。心耳（<strong>auricle</strong>）是心房伸出的袋样结构，和整间心房（<strong>atrium</strong>）有不同标注范围。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/04-20-2.webp" loading="lazy" alt="图4.5 · 用上腔静脉确定人体右侧，再追跨中线的静脉，PDF 第20页"></button><figcaption>图4.5 · 用上腔静脉确定人体右侧，再追跨中线的静脉　·　PDF 第 20 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/04-20-2.webp" loading="lazy" alt="图4.5 · 用上腔静脉确定人体右侧，再追跨中线的静脉，PDF 第20页"></button><figcaption>图4.5 · 用上腔静脉确定人体右侧，再追跨中线的静脉　<a href="#figure-13">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -530,107 +643,180 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
   <p class="meta"><em lang="en">Abdomen</em>　·　PDF 第 23–30 页　·　图 5.1–5.20</p>
   <p class="deck">看腹部照片先分深浅。开腹浅层是大网膜和肠；掀胃才进入胃后关系；把肠和腹膜结构移开，才容易看见肾、腹主动脉和后腹壁肌。</p>
   <div class="walkthrough">
-    <h3 class="walkthrough-label">逐图精讲 <span>6 组</span></h3>
-    <p class="walkthrough-intro">先用全图定位，再切到局部看边界、走向和箭头。点击图片可放大。</p>
+    <h3 class="walkthrough-label">逐图精讲 <span>7 组</span></h3>
+    <p class="walkthrough-intro">点箭头或空心圈，放大那一处。指针挤在一起时，从图下的结构名单选。</p>
 
-    <details class="walk-card" open>
+    <details class="walk-card" id="figure-15" open>
       <summary>腹白线和三层腹壁肌</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/15-full.webp" data-detail="assets/walkthrough/15-detail.webp" data-full-caption="原 PDF 第 23 页，图 5.1–5.2" data-detail-caption="腹直肌、正中白线及相邻的腹斜肌">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/15-full.webp" loading="lazy" alt="腹白线和三层腹壁肌，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="15">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/15-full.webp" loading="lazy" alt="腹白线和三层腹壁肌，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 23 页，图 5.1–5.2</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先认一条中线</dt><dd>腹壁正中发白的腱膜线是 <strong>linea alba</strong>。它两侧是上下走直的腹直肌，腹直肌上横着的纤维带是腱划 <strong>tendinous intersection</strong>。只指一段白线时，从走向区分正中纵线和肌腹上的横线。</dd><dt>再分三层纤维</dt><dd>图5.1 注意外侧的肌肉有的被翻开。一般腹外斜肌纤维从外上斜向内下，腹内斜肌多反向，腹横肌多横行。图5.2 看深层时，先用切口边缘、被翻起的层次判断，再用纤维走向确认。单凭红色深浅难以区分。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-16" >
       <summary>胃的四个地方先认外缘再追出口</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/16-full.webp" data-detail="assets/walkthrough/16-detail.webp" data-full-caption="原 PDF 第 27 页，图 5.9" data-detail-caption="长凸的大弯、短凹的小弯及幽门端">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/16-full.webp" loading="lazy" alt="胃的四个地方先认外缘再追出口，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="16">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/16-full.webp" loading="lazy" alt="胃的四个地方先认外缘再追出口，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 27 页，图 5.9</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>顺着边缘把胃摆正</dt><dd>食管进入胃的部位靠上，旁边胃底抬高。外侧长而凸的一边为 <strong>greater curvature</strong>，内侧短而凹的一边为 <strong>lesser curvature</strong>。胃底与食管之间的切口是 <strong>cardiac notch</strong>，位置靠上且短。辨认时在图上先用手沿整条边缘走一遍。</dd><dt>到另一端找出口</dt><dd>与十二指肠相接的收窄处是 <strong>pylorus</strong>。靠近它而仍属于胃的较宽段可认 <strong>pyloric antrum</strong>，再往出口处较窄的是幽门管 <strong>pyloric canal</strong>。问某一个口的时候，图上可能留有邻近胃组织，用十二指肠相连这个固定关系来核对。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-17" >
       <summary>网膜囊和网膜孔在同一条空间路径上</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/17-full.webp" data-detail="assets/walkthrough/17-detail.webp" data-full-caption="原 PDF 第 24 页，图 5.4" data-detail-caption="肝下方的网膜孔和胃后方的网膜囊">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/17-full.webp" loading="lazy" alt="网膜囊和网膜孔在同一条空间路径上，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="17">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/17-full.webp" loading="lazy" alt="网膜囊和网膜孔在同一条空间路径上，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 24 页，图 5.4</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先在头脑中挪开胃</dt><dd>大网膜从胃大弯垂下。胃后面的潜在空间是 <strong>omental bursa</strong>。把胃理解成它的前方参照，胰理解成后方参照。标本上看到通向胃后的空隙时，先确定看的是囊的空间，还是通向它的门。</dd><dt>从肝下找门</dt><dd>在肝十二指肠韧带游离缘后面的交通口是 <strong>omental foramen</strong>。它前邻肝十二指肠韧带，后邻下腔静脉，上邻肝尾状叶，下邻十二指肠上部。图中若把这条通道映成空隙，照这四个方向在脑中定位。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-18" >
       <summary>门静脉怎么从血管网找到肝门</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/18-full.webp" data-detail="assets/walkthrough/18-detail.webp" data-full-caption="原 PDF 第 26 页，图 5.8" data-detail-caption="脾静脉、肠系膜上静脉与走向肝门的主干">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/18-full.webp" loading="lazy" alt="门静脉怎么从血管网找到肝门，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="18">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/18-full.webp" loading="lazy" alt="门静脉怎么从血管网找到肝门，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 26 页，图 5.8</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>把左右两股血流拼起来</dt><dd>先顺脾侧到胰后找 <strong>splenic vein</strong>，再从小肠系膜追 <strong>superior mesenteric vein</strong>。两者典型在胰颈后汇为 <strong>hepatic portal vein</strong>，主干向上入肝。肠系膜下静脉汇入位置会有变异，图上需看实际连接点。</dd><dt>用进出方向校验</dt><dd>肝门静脉把血带进肝，肝静脉把血带出肝并入下腔静脉。肝十二指肠韧带内，门静脉常在肝固有动脉与胆总管的后方。看到红蓝管交叠，先问哪一条仍在走向肝门、哪一条在肝背面接下腔静脉。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-19" >
       <summary>切开的肾从皮质一路找到输尿管</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/19-full.webp" data-detail="assets/walkthrough/19-detail.webp" data-full-caption="原 PDF 第 28 页，图 5.13" data-detail-caption="肾锥体尖端、肾盏和肾盂">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/19-full.webp" loading="lazy" alt="切开的肾从皮质一路找到输尿管，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="19">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/19-full.webp" loading="lazy" alt="切开的肾从皮质一路找到输尿管，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 28 页，图 5.13</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>从外往内找</dt><dd>外层是 <strong>renal cortex</strong>。三角或楔形条纹区域属于肾髓质，一个楔形叫 <strong>renal pyramid</strong>。两个锥体之间伸进去的皮质柱叫肾柱。肾锥体朝肾窦突出的尖叫 <strong>renal papilla</strong>。</dd><dt>按尿流复原腔</dt><dd>肾乳头把尿送进像小杯一样的 <strong>minor renal calyx</strong>。小盏汇成大盏，大盏汇成宽喇叭口 <strong>renal pelvis</strong>，再缩成 <strong>ureter</strong>。题目指尖、指杯状腔、指大漏斗、指离开肾的细管，依次是不同答案。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-20" >
       <summary>看肾血管时用下腔静脉定人体右侧</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/20-full.webp" data-detail="assets/walkthrough/20-detail.webp" data-full-caption="原 PDF 第 29 页，图 5.15" data-detail-caption="跨过腹主动脉的左肾静脉">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/20-full.webp" loading="lazy" alt="看肾血管时用下腔静脉定人体右侧，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="20">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/20-full.webp" loading="lazy" alt="看肾血管时用下腔静脉定人体右侧，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 29 页，图 5.15</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>找两根中线管</dt><dd>标本前观常把红色腹主动脉和蓝色下腔静脉标开。下腔静脉在人体右侧。连到下腔静脉较长、典型从腹主动脉前跨过去的一侧是 <strong>left renal vein</strong>。较短、直接进入下腔静脉一侧是右肾静脉。</dd><dt>找同一肾门的配对</dt><dd>在肾门附近再次核对静脉、动脉和肾盂。血管末端接腹主动脉的是 <strong>renal artery</strong>，接下腔静脉的是 <strong>renal vein</strong>。同一侧常同时出现两条管，所问侧别和管型两项都要写齐。</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="walk-card" id="figure-39" >
+      <summary>沿肠系膜动脉找到回盲部和右半结肠</summary>
+      <div class="walk-content">
+        <div class="walk-switch stack" role="group" aria-label="标本视图">
+          <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
+          <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
+        </div>
+        <figure class="walk-figure" data-full="assets/walkthrough/39-full.webp" data-detail="assets/walkthrough/39-detail.webp" data-full-caption="原 PDF 第 26 页，图 5.7" data-detail-caption="小肠系膜中的动脉及附近的肠管">
+          <div class="arrow-stage" data-arrow-group="39">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/39-full.webp" loading="lazy" alt="沿肠系膜动脉找到回盲部和右半结肠，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
+          <figcaption>原 PDF 第 26 页，图 5.7</figcaption>
+        </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
+        <dl class="walk-steps">
+          <dt>先认动脉主干</dt><dd>沿腹主动脉发出的肠系膜上动脉向下追，看见多条支进入小肠系膜，再回到分支共同起源处，那里才是主干。</dd><dt>从盲肠往上找</dt><dd>先找末段回肠进入的盲袋，向上接到升结肠；再追到肝下方弯折，往人体左侧的横段是横结肠。</dd>
         </dl>
       </div>
     </details>
@@ -649,10 +835,10 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>沿胃的外缘找凸出的<strong>greater curvature</strong>和内侧凹弯的<strong>lesser curvature</strong>；连十二指肠的一端是<strong>pylorus</strong>。胃前是大腹膜腔，胃后、胰前的间隙是<strong>omental bursa / lesser sac</strong>。网膜囊通过<strong>omental foramen / epiploic foramen</strong>与大腹膜腔相通。识图从肝十二指肠韧带游离缘向后找门，门的后界是下腔静脉；上邻肝尾状叶，下邻十二指肠上部。指到一片空间与指到入口，答案不同。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/05-27-1.webp" loading="lazy" alt="图5.9 · 胃的长凸缘是大弯，短凹缘是小弯，PDF 第27页"></button><figcaption>图5.9 · 胃的长凸缘是大弯，短凹缘是小弯　·　PDF 第 27 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/05-27-1.webp" loading="lazy" alt="图5.9 · 胃的长凸缘是大弯，短凹缘是小弯，PDF 第27页"></button><figcaption>图5.9 · 胃的长凸缘是大弯，短凹缘是小弯　<a href="#figure-16">点图上的箭头逐个学</a></figcaption></figure>
 
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/05-24-2.webp" loading="lazy" alt="图5.4 · 胃后方的囊与通往囊的孔是两个指认目标，PDF 第24页"></button><figcaption>图5.4 · 胃后方的囊与通往囊的孔是两个指认目标　·　PDF 第 24 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/05-24-2.webp" loading="lazy" alt="图5.4 · 胃后方的囊与通往囊的孔是两个指认目标，PDF 第24页"></button><figcaption>图5.4 · 胃后方的囊与通往囊的孔是两个指认目标　<a href="#figure-17">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -662,7 +848,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>脾静脉（<strong>splenic vein</strong>）沿胰后方走，通常与<strong>superior mesenteric vein</strong>在胰颈后方汇成<strong>hepatic portal vein</strong>，门静脉再走向第一肝门。门静脉是进肝的，<strong>hepatic veins</strong>从肝出来直接入下腔静脉。图5.8 的回肠按 <strong>ileum</strong> 识记。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/05-26-2.webp" loading="lazy" alt="图5.7 · 追着小肠系膜根找肠系膜上动脉，PDF 第26页"></button><figcaption>图5.7 · 追着小肠系膜根找肠系膜上动脉　·　PDF 第 26 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/05-26-2.webp" loading="lazy" alt="图5.7 · 追着小肠系膜根找肠系膜上动脉，PDF 第26页"></button><figcaption>图5.7 · 追着小肠系膜根找肠系膜上动脉　<a href="#figure-39">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -696,70 +882,102 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
   <p class="deck">矢状切面先用耻骨或骶骨定前后，再分尿路、生殖道和消化道。箭头指壁、管腔还是脏器间的反折，决定你写哪一类名字。</p>
   <div class="walkthrough">
     <h3 class="walkthrough-label">逐图精讲 <span>4 组</span></h3>
-    <p class="walkthrough-intro">先用全图定位，再切到局部看边界、走向和箭头。点击图片可放大。</p>
+    <p class="walkthrough-intro">点箭头或空心圈，放大那一处。指针挤在一起时，从图下的结构名单选。</p>
 
-    <details class="walk-card" open>
+    <details class="walk-card" id="figure-21" open>
       <summary>髂血管先看分叉后的去向</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/21-full.webp" data-detail="assets/walkthrough/21-detail.webp" data-full-caption="原 PDF 第 31 页，图 6.1" data-detail-caption="髂总、髂内、髂外动脉与附近输尿管">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/21-full.webp" loading="lazy" alt="髂血管先看分叉后的去向，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="21">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/21-full.webp" loading="lazy" alt="髂血管先看分叉后的去向，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 31 页，图 6.1</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>地标</dt><dd>在腹主动脉分叉后先辨 <strong>common iliac artery</strong>，再向下追到髂总的分叉。沿盆缘继续往腹股沟韧带和大腿前方走的是 <strong>external iliac artery</strong>。转向小骨盆深处并分支的是 <strong>internal iliac artery</strong>。</dd><dt>与输尿管区分</dt><dd>输尿管在髂血管区域跨入骨盆，之后去膀胱；题图常把细白管留在粗动脉前面。看到一根浅色管跨过分叉，先沿它向上、向下看走向，在纸上写 <strong>ureter</strong> 或相应 artery。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-22" >
       <summary>膀胱三角要从三个角定位</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/22-full.webp" data-detail="assets/walkthrough/22-detail.webp" data-full-caption="原 PDF 第 31 页，图 6.3" data-detail-caption="两个输尿管口、一个尿道内口及围出的区域">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/22-full.webp" loading="lazy" alt="膀胱三角要从三个角定位，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="22">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/22-full.webp" loading="lazy" alt="膀胱三角要从三个角定位，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 31 页，图 6.3</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先从内面看</dt><dd>打开膀胱可见内表面。两个相隔左右的 <strong>ureteric orifices</strong> 在上方，通向尿道的 <strong>internal urethral orifice</strong> 比它们偏下。前两点连线和下方一点围出的平坦区就是 <strong>vesical trigone</strong>。</dd><dt>箭头落点</dt><dd>圈在三点之间是面，答 <strong>trigone of the urinary bladder</strong>。指某个孔时再分输尿管口和尿道内口。若指膀胱外面细长入壁的管，写 <strong>ureter</strong>。看见管样形状不要因拼写相近写成 <strong>urethra</strong>。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-23" >
       <summary>女性盆腔里相邻的阴道穹和直肠子宫陷凹</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/23-full.webp" data-detail="assets/walkthrough/23-detail.webp" data-full-caption="原 PDF 第 32 页，图 6.5" data-detail-caption="子宫颈后方的两处凹陷">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/23-full.webp" loading="lazy" alt="女性盆腔里相邻的阴道穹和直肠子宫陷凹，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="23">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/23-full.webp" loading="lazy" alt="女性盆腔里相邻的阴道穹和直肠子宫陷凹，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 32 页，图 6.5</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>做一条前后轴</dt><dd>从耻骨、膀胱开始向后，依次找子宫和阴道、直肠、骶骨。子宫狭窄处向下伸进阴道的是 <strong>cervix</strong>。它和阴道壁之间的穹窿样空隙是阴道腔的一部分。</dd><dt>精确对照</dt><dd>箭头落在贴着宫颈、向阴道内相通的凹处，答 <strong>vaginal fornix</strong>。落在子宫后壁和直肠前壁之间较上方的腹膜反折处，答 <strong>rectouterine pouch</strong>。在原题同一张侧切图里，指针上下挪一点，考的就是这两个不同的结构。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-24" >
       <summary>男性膀胱后面如何认输精管壶腹与精囊</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/24-full.webp" data-detail="assets/walkthrough/24-detail.webp" data-full-caption="原 PDF 第 32 页，图 6.4" data-detail-caption="膀胱后壁、精囊和输精管末端">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/24-full.webp" loading="lazy" alt="男性膀胱后面如何认输精管壶腹与精囊，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="24">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/24-full.webp" loading="lazy" alt="男性膀胱后面如何认输精管壶腹与精囊，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 32 页，图 6.4</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>顺管追</dt><dd>跟输精管从外上方向内下走，接近末端膨大的一段为 <strong>ampulla of ductus deferens</strong>。较分叶、呈囊样的精囊 <strong>seminal vesicle</strong> 位于旁边。两者都接近膀胱后面，因此先看是「一路接着来的管」还是「旁侧分叶的腺」。</dd><dt>看整体位置</dt><dd>在正中矢状面图6.6，膀胱下方围住近端尿道的是前列腺。定位先找膀胱、尿道二者交接，再看箭头有没有指到后方的精囊或直肠。</dd>
         </dl>
@@ -780,7 +998,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>睾丸沿附睾接<strong>ductus deferens / vas deferens</strong>，向上爬的输精管在精索（<strong>spermatic cord</strong>）内。输精管近末端变宽为<strong>ampulla of ductus deferens</strong>，膀胱后下方另有分叶状精囊（<strong>seminal vesicle</strong>）。前列腺（<strong>prostate</strong>）在膀胱颈下方、围住近段尿道。男性直肠在膀胱与前列腺后方。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/06-31-2.webp" loading="lazy" alt="图6.3 · 先找两个输尿管口和一个尿道内口，再找三者围出的面，PDF 第31页"></button><figcaption>图6.3 · 先找两个输尿管口和一个尿道内口，再找三者围出的面　·　PDF 第 31 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/06-31-2.webp" loading="lazy" alt="图6.3 · 先找两个输尿管口和一个尿道内口，再找三者围出的面，PDF 第31页"></button><figcaption>图6.3 · 先找两个输尿管口和一个尿道内口，再找三者围出的面　<a href="#figure-22">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -788,7 +1006,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>典型矢状面，从前向后是<strong>urinary bladder → uterus / vagina → rectum</strong>。子宫底（<strong>fundus of uterus</strong>）是上方圆顶，子宫体居中，细窄向下连阴道处是<strong>cervix</strong>。阴道上端围绕宫颈突出的凹处是<strong>vaginal fornix</strong>，属于阴道腔；它后上方、子宫与直肠之间的腹膜低处是<strong>rectouterine pouch</strong>（直肠子宫陷凹）。向前在膀胱和子宫之间还可找<strong>vesicouterine pouch</strong>，男性对应位置关系的补充词是<strong>rectovesical pouch</strong>。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/06-32-1.webp" loading="lazy" alt="图6.5 · 子宫颈后方有近邻的穹和陷凹，先分清一个在阴道腔、一个在腹膜反折，PDF 第32页"></button><figcaption>图6.5 · 子宫颈后方有近邻的穹和陷凹，先分清一个在阴道腔、一个在腹膜反折　·　PDF 第 32 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/06-32-1.webp" loading="lazy" alt="图6.5 · 子宫颈后方有近邻的穹和陷凹，先分清一个在阴道腔、一个在腹膜反折，PDF 第32页"></button><figcaption>图6.5 · 子宫颈后方有近邻的穹和陷凹，先分清一个在阴道腔、一个在腹膜反折　<a href="#figure-23">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -808,36 +1026,52 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
   <p class="deck">接着第1章的定位，想象从前到后穿过椎体、椎管和椎弓。多数韧带凭附着点就能确定。</p>
   <div class="walkthrough">
     <h3 class="walkthrough-label">逐图精讲 <span>2 组</span></h3>
-    <p class="walkthrough-intro">先用全图定位，再切到局部看边界、走向和箭头。点击图片可放大。</p>
+    <p class="walkthrough-intro">点箭头或空心圈，放大那一处。指针挤在一起时，从图下的结构名单选。</p>
 
-    <details class="walk-card" open>
+    <details class="walk-card" id="figure-25" open>
       <summary>同在一条脊柱上，三条韧带靠附着点区分</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/25-full.webp" data-detail="assets/walkthrough/25-detail.webp" data-full-caption="原 PDF 第 33 页，图 7.3" data-detail-caption="以椎体与椎弓板定位前、后纵韧带和黄韧带">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/25-full.webp" loading="lazy" alt="同在一条脊柱上，三条韧带靠附着点区分，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="25">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/25-full.webp" loading="lazy" alt="同在一条脊柱上，三条韧带靠附着点区分，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 33 页，图 7.3</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>找积木与骨弓</dt><dd>图7.3 先认叠放的椎体。<strong>Anterior longitudinal ligament</strong> 沿椎体前方走，<strong>posterior longitudinal ligament</strong> 贴椎体后面，在椎管前壁位置。两者靠的是椎体两面。</dd><dt>再向后找</dt><dd><strong>Ligamentum flavum</strong> 连接相邻椎弓板，属于椎管后方的所在区域。靠近它的椎间孔在侧方，箭头落在开口时才写 foramen。若只看见黄色软组织而不知道附着在什么骨面，回到全图从椎体把方向重新定一遍。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-26" >
       <summary>椎动脉、横突和横突孔要看清命名对象</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/26-full.webp" data-detail="assets/walkthrough/26-detail.webp" data-full-caption="原 PDF 第 34 页，图 7.4" data-detail-caption="颈椎横突之间连续上行的椎动脉">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/26-full.webp" loading="lazy" alt="椎动脉、横突和横突孔要看清命名对象，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="26">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/26-full.webp" loading="lazy" alt="椎动脉、横突和横突孔要看清命名对象，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 34 页，图 7.4</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>用串联定位</dt><dd>在多节颈椎两侧找一根一段一段出现但走向连续的管，通常是 <strong>vertebral artery</strong>。它穿行的是 <strong>transverse foramina</strong>，围成孔的骨结构是横突。图中针尖落红色管壁、骨突表面或孔心，三者命名不同。</dd><dt>定侧别需视角</dt><dd>如果图裁掉了上下和前后提示，只凭血管出现在屏幕哪一边并不能确定 side。先从枕骨、椎体或棘突复原前后，再判断该侧。</dd>
         </dl>
@@ -851,7 +1085,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>沿多个椎体前表面走的是<strong>anterior longitudinal ligament</strong>。沿椎体后面、在椎管内前壁走的是<strong>posterior longitudinal ligament</strong>，即使它出现在“后面观”图片上，它仍贴在椎体背面。两块相邻椎弓板之间的是<strong>ligamentum flavum</strong>，属后方。棘突尖上拉成纵线的是<strong>supraspinous ligament</strong>，相邻横突之间是<strong>intertransverse ligament</strong>。侧面图先找像积木一样堆着的椎体，再向后确认哪两块骨之间有标线。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/07-33-1.webp" loading="lazy" alt="图7.3 · 认椎体所在一边，再用附着位置划分三条韧带，PDF 第33页"></button><figcaption>图7.3 · 认椎体所在一边，再用附着位置划分三条韧带　·　PDF 第 33 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/07-33-1.webp" loading="lazy" alt="图7.3 · 认椎体所在一边，再用附着位置划分三条韧带，PDF 第33页"></button><figcaption>图7.3 · 认椎体所在一边，再用附着位置划分三条韧带　<a href="#figure-25">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -876,53 +1110,77 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
   <p class="deck">第一定位点是**胸锁乳突肌**，第二个是**气管中线**。一个帮你分颈前三角和颈后三角，一个帮你找甲状腺和喉的层次。</p>
   <div class="walkthrough">
     <h3 class="walkthrough-label">逐图精讲 <span>3 组</span></h3>
-    <p class="walkthrough-intro">先用全图定位，再切到局部看边界、走向和箭头。点击图片可放大。</p>
+    <p class="walkthrough-intro">点箭头或空心圈，放大那一处。指针挤在一起时，从图下的结构名单选。</p>
 
-    <details class="walk-card" open>
+    <details class="walk-card" id="figure-27" open>
       <summary>颈后三角先找胸锁乳突肌后缘</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/27-full.webp" data-detail="assets/walkthrough/27-detail.webp" data-full-caption="原 PDF 第 36 页，图 8.2" data-detail-caption="颈外静脉、颈丛皮支和副神经的走向">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/27-full.webp" loading="lazy" alt="颈后三角先找胸锁乳突肌后缘，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="27">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/27-full.webp" loading="lazy" alt="颈后三角先找胸锁乳突肌后缘，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 36 页，图 8.2</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>以大肌定区域</dt><dd>胸锁乳突肌自乳突斜到胸骨和锁骨，后缘可以引出颈后三角。跨在它浅面的粗纵行静脉常是 <strong>external jugular vein</strong>。知其深处另有 <strong>internal jugular vein</strong>，看标本层次后再定。</dd><dt>以去向判神经</dt><dd>多条细支从后缘近中部向耳、颈部皮肤、锁骨附近散开，认成颈丛皮支再逐条分。<strong>Accessory nerve</strong> 穿过颈后三角接向斜方肌；若题图指一条跨过三角的神经，结合是否往斜方肌走来确认。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-28" >
       <summary>甲状腺峡与甲状软骨都在中线，靠上下辨</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/28-full.webp" data-detail="assets/walkthrough/28-detail.webp" data-full-caption="原 PDF 第 37 页，图 8.4" data-detail-caption="喉与气管前面的两侧叶和峡部">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/28-full.webp" loading="lazy" alt="甲状腺峡与甲状软骨都在中线，靠上下辨，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="28">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/28-full.webp" loading="lazy" alt="甲状腺峡与甲状软骨都在中线，靠上下辨，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 37 页，图 8.4</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>找下方的气管</dt><dd>在颈前标本找到环状排列的气管软骨。<strong>Isthmus of thyroid gland</strong> 是横跨气管前方、向左右接两个甲状腺侧叶的腺组织。问整个甲状腺可以跨到两侧，问峡只看中间相连的窄部。</dd><dt>找上方的软骨</dt><dd>比较上方块状的 <strong>thyroid cartilage</strong> 和其下较窄的 <strong>cricoid cartilage</strong>。一个名字里虽也有 thyroid，结构类型是软骨。箭头如果指腺体外侧的管索，先核对是否指颈总动脉、迷走神经或甲状腺下静脉。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-29" >
       <summary>打开喉腔，看上下两层襞</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/29-full.webp" data-detail="assets/walkthrough/29-detail.webp" data-full-caption="原 PDF 第 40 页，图 8.10" data-detail-caption="前庭襞在上、声襞在下">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/29-full.webp" loading="lazy" alt="打开喉腔，看上下两层襞，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="29">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/29-full.webp" loading="lazy" alt="打开喉腔，看上下两层襞，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 40 页，图 8.10</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先找上下</dt><dd>会厌在喉入口上方，顺着内侧壁往下看两条横向隆起。较高的是 <strong>vestibular fold</strong>，稍低的为 <strong>vocal fold</strong>。两者之间的侧方隐窝叫喉室 <strong>laryngeal ventricle</strong>。</dd><dt>精细分辨</dt><dd>如果标本倾斜，先从会厌和气管复原上下，再找箭头尖所在的一层。指到这两条襞围出的正中裂隙时，和指向襞本体要分别回答；这里先掌握上前庭、下声襞。</dd>
         </dl>
@@ -946,7 +1204,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p><strong>Epiglottis</strong> 叶片样，在喉入口上方；<strong>thyroid cartilage</strong> 像前方的盾；其下<strong>cricoid cartilage</strong> 是完整环，后板高前弓低。后上方成对的<strong>arytenoid cartilages</strong>像两个小基座。打开喉腔后，<strong>vestibular fold</strong> 在上，<strong>vocal fold</strong> 在下，两者之间是喉室。先确认上下层，再写词。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/08-40-1.webp" loading="lazy" alt="图8.10 · 比较前庭襞与声襞的位置，PDF 第40页"></button><figcaption>图8.10 · 比较前庭襞与声襞的位置　·　PDF 第 40 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/08-40-1.webp" loading="lazy" alt="图8.10 · 比较前庭襞与声襞的位置，PDF 第40页"></button><figcaption>图8.10 · 比较前庭襞与声襞的位置　<a href="#figure-29">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -966,70 +1224,102 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
   <p class="deck">先分四张“地图”：颅骨骨面及孔道、面侧神经血管、口鼻腔的开口、眼球与耳的分层。不要试图用一张正面照片解决所有结构。</p>
   <div class="walkthrough">
     <h3 class="walkthrough-label">逐图精讲 <span>4 组</span></h3>
-    <p class="walkthrough-intro">先用全图定位，再切到局部看边界、走向和箭头。点击图片可放大。</p>
+    <p class="walkthrough-intro">点箭头或空心圈，放大那一处。指针挤在一起时，从图下的结构名单选。</p>
 
-    <details class="walk-card" open>
+    <details class="walk-card" id="figure-30" open>
       <summary>颅底内面的三个孔按前后外侧连成组</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/30-full.webp" data-detail="assets/walkthrough/30-detail.webp" data-full-caption="原 PDF 第 42 页，图 9.3" data-detail-caption="圆孔、卵圆孔、棘孔以及眶尖附近开口">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/30-full.webp" loading="lazy" alt="颅底内面的三个孔按前后外侧连成组，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="30">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/30-full.webp" loading="lazy" alt="颅底内面的三个孔按前后外侧连成组，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 42 页，图 9.3</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>从中线定前后</dt><dd>前方蜂窝状小孔与鸡冠伴行，后方枕骨大孔很大。颅中窝夹在两者之间。先在颅中窝找较明显的椭圆孔 <strong>foramen ovale</strong>，再向它前内方找圆孔，向后外方找小的 <strong>foramen spinosum</strong>。</dd><dt>把孔与经过物一起记</dt><dd>圆孔 <strong>foramen rotundum</strong> 通上颌神经 V2，卵圆孔通下颌神经 V3，棘孔通脑膜中动脉。靠眶尖小而圆的 <strong>optic canal</strong> 和旁边细长的眶上裂是另一组。并排记一个圆形通道和一个裂隙，有助于指尖判题。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-31" >
       <summary>侧面颅骨先看眼眶和颧弓</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/31-full.webp" data-detail="assets/walkthrough/31-detail.webp" data-full-caption="原 PDF 第 41 页，图 9.2" data-detail-caption="侧面眶外缘、颧弓和下颌髁突">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/31-full.webp" loading="lazy" alt="侧面颅骨先看眼眶和颧弓，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="31">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/31-full.webp" loading="lazy" alt="侧面颅骨先看眼眶和颧弓，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 41 页，图 9.2</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>眼眶外下侧</dt><dd>颧骨 <strong>zygomatic bone</strong> 构成眶外下缘，并与向后延伸的颧弓相连。上颌骨在上牙齿所在的一侧，下颌骨在下牙列和下颌体。这些结构常挨得很近，先确定指针是否落在关节、骨缝还是某一块骨上。</dd><dt>下颌后部</dt><dd>沿下颌支向上有两个突起。较后、有圆形关节头的为髁突，较前尖扁的为冠突。两者之间才是 <strong>mandibular notch</strong>。侧别要求体位图无镜像；将鼻尖朝前、牙列横平、脑颅在上后方之后，判断见到的是哪侧的外面。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-32" >
       <summary>鼻甲、鼻道和鼻旁窦开口</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/32-full.webp" data-detail="assets/walkthrough/32-detail.webp" data-full-caption="原 PDF 第 48 页，图 9.20–9.21" data-detail-caption="鼻腔侧壁的开口分布">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/32-full.webp" loading="lazy" alt="鼻甲、鼻道和鼻旁窦开口，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="32">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/32-full.webp" loading="lazy" alt="鼻甲、鼻道和鼻旁窦开口，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 48 页，图 9.20–9.21</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先区分骨板与空间</dt><dd>鼻甲 <strong>nasal concha</strong> 是鼻外侧壁伸向腔内的卷曲骨板，鼻道 <strong>nasal meatus</strong> 在相应鼻甲下方。原图箭头常只差很小距离，确认指到凸起还是凸起下方的通道。</dd><dt>追开口</dt><dd>鼻泪管开在下鼻道；上颌窦和额窦引流至中鼻道，后组筛窦通常开向上鼻道，蝶窦开向蝶筛隐窝。侧面切图里还可见鼻咽侧壁咽鼓管咽口。排除题目问的是窦腔、开口还是所进入的鼻道。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-33" >
       <summary>眼球的透明部位、眼壁与视神经</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/33-full.webp" data-detail="assets/walkthrough/33-detail.webp" data-full-caption="原 PDF 第 51 页，图 9.28" data-detail-caption="眼球断面里的晶状体、玻璃体与眼壁三层">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/33-full.webp" loading="lazy" alt="眼球的透明部位、眼壁与视神经，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="33">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/33-full.webp" loading="lazy" alt="眼球的透明部位、眼壁与视神经，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 51 页，图 9.28</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>由前到后追光路</dt><dd>先找最前面弧形透明的 <strong>cornea</strong>。虹膜上中央孔是瞳孔；后方较厚的双凸体是 <strong>lens</strong>，再后方大腔充满 <strong>vitreous body</strong>。箭头若指一个透明层，不要把角膜和晶状体混称。</dd><dt>由内到外看壁</dt><dd>最内贴玻璃体的是 <strong>retina</strong>，中间有血管的薄层是 <strong>choroid</strong>，外面较厚的白色是 <strong>sclera</strong>。后方粗索是视神经。图中视神经轴与视觉轴略有差异，中心凹在后极附近而不等于视神经出口。</dd>
         </dl>
@@ -1045,7 +1335,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>颅底内面先把鸡冠（<strong>crista galli</strong>）放在前、枕骨大孔（<strong>foramen magnum</strong>）放在后。看中颅窝翼状区域，辨<strong>foramen rotundum</strong>（圆孔，V2）、<strong>foramen ovale</strong>（卵圆孔，V3）和<strong>foramen spinosum</strong>（棘孔，脑膜中动脉）。通常卵圆孔在圆孔后外侧，棘孔较小且在卵圆孔后外侧。<strong>Optic canal</strong> 是小的管口；相邻的 <strong>superior orbital fissure</strong> 是蝶骨大小翼之间的裂。颅底后部颈静脉孔的位置比枕骨大孔外侧。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/09-42-2.webp" loading="lazy" alt="图9.3 · 先定颅底前后，再沿圆孔、卵圆孔、棘孔成组找，PDF 第42页"></button><figcaption>图9.3 · 先定颅底前后，再沿圆孔、卵圆孔、棘孔成组找　·　PDF 第 42 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/09-42-2.webp" loading="lazy" alt="图9.3 · 先定颅底前后，再沿圆孔、卵圆孔、棘孔成组找，PDF 第42页"></button><figcaption>图9.3 · 先定颅底前后，再沿圆孔、卵圆孔、棘孔成组找　<a href="#figure-30">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -1080,87 +1370,127 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
   <p class="deck">先辨这张是纵向的脊髓、完整脑的外表面、脑干，还是一片切面。把方向确定后，再看箭头标的是一个突起、一条沟，还是切面里的白质束。</p>
   <div class="walkthrough">
     <h3 class="walkthrough-label">逐图精讲 <span>5 组</span></h3>
-    <p class="walkthrough-intro">先用全图定位，再切到局部看边界、走向和箭头。点击图片可放大。</p>
+    <p class="walkthrough-intro">点箭头或空心圈，放大那一处。指针挤在一起时，从图下的结构名单选。</p>
 
-    <details class="walk-card" open>
+    <details class="walk-card" id="figure-34" open>
       <summary>看脊髓先辨尾端与横断面的前后</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/34-full.webp" data-detail="assets/walkthrough/34-detail.webp" data-full-caption="原 PDF 第 52 页，图 10.1–10.2" data-detail-caption="脊髓横断面：灰质的前后角和周围白质">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/34-full.webp" loading="lazy" alt="看脊髓先辨尾端与横断面的前后，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="34">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/34-full.webp" loading="lazy" alt="看脊髓先辨尾端与横断面的前后，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 52 页，图 10.1–10.2</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>整体从头到尾追</dt><dd>脊髓末端渐细成 <strong>conus medullaris</strong>，往下散成多根长索的是 <strong>cauda equina</strong>。中线能追的一根细丝是 <strong>filum terminale</strong>。指针指圆锥形本体、许多根，还是中央一条细丝，答案逐一不同。</dd><dt>切面辨方向</dt><dd>先找较深的前正中裂，前角通常更宽，后角窄而向外延伸。中央灰质像蝴蝶，白质围在外侧。箭头在灰质角内部时写 horn，在周缘白质区写 funiculus；两者即使同为 anterior，也不能互换。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-35" >
       <summary>脑干前、后两面看哪些大结构</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/35-full.webp" data-detail="assets/walkthrough/35-detail.webp" data-full-caption="原 PDF 第 53 页，图 10.3–10.4" data-detail-caption="脑桥鼓起、延髓锥体和脑神经出脑处">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/35-full.webp" loading="lazy" alt="脑干前、后两面看哪些大结构，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="35">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/35-full.webp" loading="lazy" alt="脑干前、后两面看哪些大结构，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 53 页，图 10.3–10.4</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>前面从上到下</dt><dd>先认鼓出的 <strong>pons</strong>，其下逐渐变窄的 <strong>medulla oblongata</strong>，其上是中脑。延髓前方近中线的纵条为锥体，外面另有橄榄隆起。近脑桥外侧较粗的神经束常可见三叉神经，靠脑桥与延髓交界处可再找展、面、前庭蜗神经的相对位置。</dd><dt>后面找脑室和四叠体</dt><dd>翻到背面，四叠体上两丘是 superior colliculi、下两丘是 inferior colliculi。第四脑室底在脑桥与延髓上部的背面，前后两图定位相连。临时记不住全部颅神经时，先答准题目指的是脑实质特征还是出脑的束。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-36" >
       <summary>中央沟不靠死记位置，用两条脑回来夹</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/36-full.webp" data-detail="assets/walkthrough/36-detail.webp" data-full-caption="原 PDF 第 57 页，图 10.14" data-detail-caption="大脑外侧面的中央沟与邻近脑回">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/36-full.webp" loading="lazy" alt="中央沟不靠死记位置，用两条脑回来夹，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="36">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/36-full.webp" loading="lazy" alt="中央沟不靠死记位置，用两条脑回来夹，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 57 页，图 10.14</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先定哪个叶在前</dt><dd>小脑在后下方，额极在前，枕极在后；外侧沟把颞叶上缘显出来。在中上部找从近半球上缘向前下方延伸的一条主沟，先用全图验证它的前后和下端的位置。</dd><dt>再分三条名词</dt><dd>中央沟写 <strong>central sulcus</strong>。沟前的条形隆起写 <strong>precentral gyrus</strong>，沟后的隆起写 <strong>postcentral gyrus</strong>。在这两条隆起外边还有中央前沟、中央后沟。先看指在凹陷还是隆起，再决定词尾 sulcus 还是 gyrus。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-37" >
       <summary>内囊前肢和后肢要靠旁边的两个核团</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/37-full.webp" data-detail="assets/walkthrough/37-detail.webp" data-full-caption="原 PDF 第 59 页，图 10.18" data-detail-caption="以内囊外侧豆状核与内侧核团判位置">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/37-full.webp" loading="lazy" alt="内囊前肢和后肢要靠旁边的两个核团，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="37">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/37-full.webp" loading="lazy" alt="内囊前肢和后肢要靠旁边的两个核团，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 59 页，图 10.18</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先抓豆状核</dt><dd>在水平切面看到白色弯带时，外侧是豆状核，内侧要分前后的不同灰质团。<strong>Anterior limb</strong> 内侧邻尾状核头，<strong>posterior limb</strong> 内侧邻丘脑，外侧都邻豆状核。两个分支交会的折角叫内囊膝。</dd><dt>别与胼胝体膝混</dt><dd><strong>Genu of internal capsule</strong> 在一侧内囊的拐弯处。<strong>Genu of corpus callosum</strong> 更居中前方，与联系两侧半球的胼胝体相连。题图拿掉标签后，先检查它是近中线的整体，还是单侧深部白质带。</dd>
         </dl>
       </div>
     </details>
 
-    <details class="walk-card" >
+    <details class="walk-card" id="figure-38" >
       <summary>脑脊液的“室、孔、管”沿一条连续路径</summary>
       <div class="walk-content">
         <div class="walk-switch stack" role="group" aria-label="标本视图">
           <button class="walk-toggle" type="button" data-view="full" aria-pressed="true">全图与标注</button>
           <button class="walk-toggle" type="button" data-view="detail" aria-pressed="false">看局部</button>
+          <button class="walk-toggle walk-overview" type="button">放大整图</button>
         </div>
         <figure class="walk-figure" data-full="assets/walkthrough/38-full.webp" data-detail="assets/walkthrough/38-detail.webp" data-full-caption="原 PDF 第 61 页，图 10.23" data-detail-caption="第三脑室到第四脑室附近的通道">
-          <button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/walkthrough/38-full.webp" loading="lazy" alt="脑脊液的“室、孔、管”沿一条连续路径，整图和标注"></button>
+          <div class="arrow-stage" data-arrow-group="38">
+            <button type="button" class="figure-zoom" aria-label="放大标本整图"><img src="assets/walkthrough/38-full.webp" loading="lazy" alt="脑脊液的“室、孔、管”沿一条连续路径，整图和标注"></button>
+            <div class="arrow-layer" aria-hidden="true"></div>
+          </div>
           <figcaption>原 PDF 第 61 页，图 10.23</figcaption>
         </figure>
+        <details class="arrow-directory">
+          <summary>按结构选箭头 <span></span></summary>
+          <div class="arrow-choices"></div>
+        </details>
         <dl class="walk-steps">
           <dt>先用矢状面认层次</dt><dd>半球内为侧脑室，经室间孔到第三脑室；再经狭窄的 <strong>cerebral aqueduct</strong> 过中脑到第四脑室。第四脑室在脑桥、延髓的背面和小脑前方之间。</dd><dt>看箭头是腔还是连通口</dt><dd>指向第四脑室较宽的空间写 <strong>fourth ventricle</strong>。指两腔之间细管写 <strong>cerebral aqueduct</strong>。正中孔和外侧孔再把第四脑室联系到蛛网膜下隙。沿图上连续的通路走一遍，再用自己画的线分出哪段该写 ventricle、foramen 或 aqueduct。</dd>
         </dl>
@@ -1181,7 +1511,7 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
 
   <p>大脑外侧先找横向的<strong>lateral sulcus</strong>把颞叶和上方区域分开，再找从近上缘向外侧下行的<strong>central sulcus</strong>分额叶与顶叶；沟前为<strong>precentral gyrus</strong>，沟后为<strong>postcentral gyrus</strong>。先看额极在前，枕极在后，小脑在后下方，才能按侧面方向判断左右。正中面再辨距状沟、楔叶与舌回。</p>
 
-  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/10-57-2.webp" loading="lazy" alt="图10.14 · 把第1号中央沟与两侧中央前、后回一起认，PDF 第57页"></button><figcaption>图10.14 · 把第1号中央沟与两侧中央前、后回一起认　·　PDF 第 57 页</figcaption></figure>
+  <figure><button type="button" class="figure-zoom" aria-label="放大这张标本图"><img src="assets/lesson/10-57-2.webp" loading="lazy" alt="图10.14 · 把第1号中央沟与两侧中央前、后回一起认，PDF 第57页"></button><figcaption>图10.14 · 把第1号中央沟与两侧中央前、后回一起认　<a href="#figure-36">点图上的箭头逐个学</a></figcaption></figure>
 
 
 
@@ -1273,7 +1603,34 @@ dialog{border:0;margin:auto;background:#152b29;color:#f6faf5;width:min(1100px,96
     <p class="zoom-caption" id="zoom-caption" aria-live="polite"></p>
   </div>
 </dialog>
+<dialog id="arrow-study" aria-labelledby="arrow-name">
+  <header class="arrow-header">
+    <div><p id="arrow-position"></p><h2 id="arrow-name"></h2></div>
+    <button id="arrow-close" type="button" class="action ghost" autofocus>返回图上</button>
+  </header>
+  <div class="arrow-main">
+    <figure id="arrow-local">
+      <div id="arrow-frame">
+        <canvas id="arrow-crop" role="img"></canvas>
+        <p id="arrow-loading" aria-live="polite">正在加载局部图…</p>
+      </div>
+      <figcaption><span>圈内是这次点中的位置</span><button type="button" id="arrow-zoom" class="action ghost" aria-pressed="false">再放大</button></figcaption>
+    </figure>
+    <div class="arrow-explain">
+      <dl><dt>怎么找</dt><dd id="arrow-find"></dd><dt>怎么区分</dt><dd id="arrow-compare"></dd><dt>左右怎么写</dt><dd id="arrow-side"></dd></dl>
+      <div class="arrow-spelling">
+        <div class="arrow-spelling-head"><strong>英文拼写</strong><button type="button" id="arrow-answer-toggle" class="action ghost" aria-pressed="false">遮住答案</button></div>
+        <div id="arrow-answer"><p lang="en" id="arrow-english"></p><p id="arrow-aliases"></p></div>
+        <form id="arrow-spelling-form"><label for="arrow-input" class="arrow-visually-hidden">默写英文</label><input type="text" id="arrow-input" placeholder="默写英文" lang="en" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="done" required><button class="action" type="submit">检查</button></form>
+        <p id="arrow-result" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <footer class="arrow-footer"><button id="arrow-prev" type="button" class="action ghost">← 上一个</button><button id="arrow-next" type="button" class="action ghost">下一个 →</button></footer>
+</dialog>
 <script src="assets/archive.js"></script>
 <script src="assets/integrated.js"></script>
+<script src="assets/arrows-data.v1.js"></script>
+<script src="assets/arrows.v1.js"></script>
 </body>
 </html>
