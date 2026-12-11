@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ec">
-  <meta name="description" content="按部位复习 38 条血管和神经走行，看解剖定位示意，遮住图文关键词自测。">
+  <meta name="description" content="按部位复习 38 条血管和神经走行，查看二维图解和可旋转、分层的三维解剖模型，遮住图文关键词自测。">
   <title>血管与神经走行图解 · Anatomy Review</title>
   <link rel="stylesheet" href="../review.css?v=finals4">
   <link rel="stylesheet" href="routes.css">
-  <script defer src="routes.js"></script>
+  <link rel="stylesheet" href="atlas.css?v=1">
+  <script defer src="routes.js?v=3d1"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到图解</a>
@@ -28,7 +29,11 @@
     <label><span>部位</span><select class="form-select" data-region></select></label>
     <label><span>路线</span><select class="form-select" data-route></select></label>
   </div>
-  <div class="viz-row"><button type="button" class="button" data-test aria-pressed="false">遮住图文关键词</button></div>
+  <div class="atlas-mode" aria-label="学习模式">
+    <button type="button" class="button secondary" data-route-mode="2d" aria-pressed="true">二维图解</button>
+    <button type="button" class="button secondary" data-route-mode="3d" aria-pressed="false">三维模型</button>
+    <button type="button" class="button" data-test aria-pressed="false">遮住图文关键词</button>
+  </div>
   <section class="route-output" aria-live="polite" data-output>
     <div class="route-name">
       <h3 data-name>上肢动脉主干</h3>
@@ -42,6 +47,30 @@
           <div class="route-legend" data-diagram-legend></div>
         </figcaption>
       </figure>
+      <section class="atlas-panel" data-atlas-panel aria-label="三维模型" hidden>
+        <div class="atlas-viewport" data-atlas-canvas>
+          <p class="atlas-status" data-atlas-status role="status">正在加载三维模型…</p>
+          <div class="atlas-toolbar" data-atlas-toolbar role="group" aria-label="观察角度与缩放" hidden>
+            <button type="button" data-atlas-view="front">正面</button>
+            <button type="button" data-atlas-view="back">背面</button>
+            <button type="button" data-atlas-view="side">右侧</button>
+            <button type="button" data-atlas-view="reset">复位</button>
+            <button type="button" data-atlas-zoom="1.24" aria-label="放大">＋</button>
+            <button type="button" data-atlas-zoom="0.81" aria-label="缩小">－</button>
+          </div>
+        </div>
+        <p class="text-small atlas-orbit-help">拖动旋转，滚轮或双指缩放。点选模型或下方结构名称可高亮。</p>
+        <fieldset class="atlas-layers" data-atlas-layers hidden><legend>图层</legend></fieldset>
+        <details data-atlas-details open hidden>
+          <summary>本路线的结构</summary>
+          <div class="atlas-parts" data-atlas-parts></div>
+          <div class="atlas-selection">
+            <button type="button" data-atlas-isolate aria-pressed="false" disabled>仅看所选</button>
+            <span class="text-small" data-atlas-selection role="status"></span>
+          </div>
+        </details>
+        <p class="text-small atlas-limitation" data-atlas-limit hidden></p>
+      </section>
     <div class="route-output">
     <ol class="route-list" role="list" data-steps>
       <li>锁骨下动脉出胸，到第 1 肋外缘。</li>
@@ -56,7 +85,7 @@
     </div>
     <noscript><p>请启用 JavaScript 以切换路线和使用自测。</p></noscript>
     <footer class="footer routes-footer">
-      <p>图为简化定位示意。参阅 <a href="https://anatomy.ttuhscep.edu/schemes/axilla_ans.html">TTUHSC 腋窝解剖</a>、<a href="https://anatomy.ttuhscep.edu/schemes/lungs_ans.html">肺与纵隔</a>、<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways">OpenStax 循环通路</a>。</p>
+      <p>二维图为简化定位示意。<a href="model-attribution.html">三维模型来源与许可</a>。参阅 <a href="https://anatomy.ttuhscep.edu/schemes/axilla_ans.html">TTUHSC 腋窝解剖</a>、<a href="https://anatomy.ttuhscep.edu/schemes/lungs_ans.html">肺与纵隔</a>、<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways">OpenStax 循环通路</a>。</p>
     </footer>
   </main>
 </body>

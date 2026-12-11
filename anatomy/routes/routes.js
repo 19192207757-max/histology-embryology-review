@@ -58,6 +58,47 @@
       const cue = root.querySelector('[data-cue]');
       const test = root.querySelector('[data-test]');
       let hidden = false;
+      const atlasPanel = root.querySelector('[data-atlas-panel]');
+      const illustration = root.querySelector('.route-figure');
+      const modeButtons = root.querySelectorAll('[data-route-mode]');
+      let mode = location.hash === '#3d' ? '3d' : '2d';
+      let atlasPromise;
+
+      function applyMode() {
+        root.dataset.mode = mode;
+        illustration.hidden = mode === '3d';
+        atlasPanel.hidden = mode !== '3d';
+        for (const button of modeButtons) {
+          button.setAttribute('aria-pressed', String(button.dataset.routeMode === mode));
+        }
+      }
+
+      function updateAtlas() {
+        if (mode !== '3d') return;
+        atlasPromise ??= import('./atlas-view.js?v=1').then(({createAtlas}) => createAtlas(atlasPanel));
+        atlasPromise.then(atlas => {
+          if (mode === '3d') atlas.show(Number(regionSelect.value), name.textContent, hidden);
+        }).catch(() => {
+          atlasPromise = undefined;
+          atlasPanel.querySelector('[data-atlas-status]').textContent = '此浏览器目前无法开启三维视图。二维图解与自测仍可使用。';
+        });
+      }
+
+      for (const button of modeButtons) {
+        button.addEventListener('click', () => {
+          mode = button.dataset.routeMode;
+          history.replaceState(null, '', `${location.pathname}${location.search}${mode === '3d' ? '#3d' : ''}`);
+          applyMode();
+          updateAtlas();
+        });
+      }
+      window.addEventListener('hashchange', () => {
+        mode = location.hash === '#3d' ? '3d' : '2d';
+        applyMode();
+        updateAtlas();
+      });
+      applyMode();
+
 const diagrams = {
   '上肢动脉主干': ['arm', '右上肢前面', [
     ['a','M214 27Q178 26 154 39Q138 50 133 72Q126 101 126 133Q124 149 118 160L110 196'],
@@ -485,6 +526,7 @@ function drawRoute(title, quiz) {
         }
         test.textContent = hidden ? '显示答案' : '遮住图文关键词';
         test.setAttribute('aria-pressed', String(hidden));
+        updateAtlas();
       }
 
       const storageKey = 'anatomy-illustrated-routes-v1';
