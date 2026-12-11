@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="../review.css?v=finals4">
   <link rel="stylesheet" href="routes.css">
   <link rel="stylesheet" href="atlas.css?v=1">
-  <script defer src="routes.js?v=3d1"></script>
+  <link rel="stylesheet" href="atlas-flow.css?v=1">
+  <script defer src="routes.js?v=3d2"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到图解</a>
@@ -48,7 +49,18 @@
         </figcaption>
       </figure>
       <section class="atlas-panel" data-atlas-panel aria-label="三维模型" hidden>
+        <div class="route-flow" data-flow hidden>
+          <div class="route-flow-controls" data-flow-controls hidden>
+            <button class="button" type="button" data-flow-play>播放走行</button>
+            <button class="button secondary" type="button" data-flow-reset disabled>清除演示</button>
+            <input type="range" min="0" max="1000" value="0" step="1" data-flow-range aria-label="走行进度">
+          </div>
+          <p class="route-flow-status text-small" data-flow-status aria-live="polite"></p>
+          <ol class="route-flow-steps" data-flow-steps aria-label="关键位置"></ol>
+          <p class="route-flow-notice text-small" data-flow-notice hidden></p>
+        </div>
         <div class="atlas-viewport" data-atlas-canvas>
+          <div class="flow-viewport-markers" data-flow-markers aria-hidden="true"></div>
           <p class="atlas-status" data-atlas-status role="status">正在加载三维模型…</p>
           <div class="atlas-toolbar" data-atlas-toolbar role="group" aria-label="观察角度与缩放" hidden>
             <button type="button" data-atlas-view="front">正面</button>

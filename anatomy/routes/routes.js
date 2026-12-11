@@ -75,7 +75,7 @@
 
       function updateAtlas() {
         if (mode !== '3d') return;
-        atlasPromise ??= import('./atlas-view.js?v=1').then(({createAtlas}) => createAtlas(atlasPanel));
+        atlasPromise ??= import('./atlas-view.js?v=2').then(({createAtlas}) => createAtlas(atlasPanel));
         atlasPromise.then(atlas => {
           if (mode === '3d') atlas.show(Number(regionSelect.value), name.textContent, hidden);
         }).catch(() => {

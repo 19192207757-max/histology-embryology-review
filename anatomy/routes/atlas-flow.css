@@ -1,0 +1,64 @@
+.route-flow { display: grid; gap: .45rem; }
+.route-flow-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.route-flow-controls .button { min-height: 42px; }
+.route-flow-controls [data-flow-reset] { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.route-flow-controls input[type="range"] { flex: 1 1 9rem; min-width: 7rem; accent-color: var(--navy); }
+.route-flow-status { color: var(--ink); min-height: 1.4em; }
+.route-flow-steps { display: flex; flex-wrap: wrap; gap: .3rem; padding: 0; margin: 0; list-style: none; }
+.route-flow-steps button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: .08rem .3rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--navy);
+  font-size: .85rem;
+  font-weight: 650;
+}
+.route-flow-steps button[data-passed="true"] { border-color: var(--navy); }
+.route-flow-steps button[aria-current="step"] { background: var(--navy); color: white; }
+.route-flow-notice { color: var(--muted); }
+.flow-viewport-markers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.atlas-status, .atlas-toolbar { z-index: 2; }
+.flow-viewport-markers .flow-pin {
+  position: absolute;
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid var(--surface);
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: .71rem;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 5px #14274336;
+}
+.flow-viewport-markers .flow-pin[data-active="true"] { box-shadow: 0 0 0 3px #243f7859; }
+.flow-viewport-markers .flow-callout {
+  position: absolute;
+  max-width: min(59%, 246px);
+  width: max-content;
+  padding: .3rem .52rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 7px #1427432a;
+  text-align: start;
+  font-size: .82rem;
+  line-height: 1.35;
+}
+@media (pointer: coarse) {
+  .route-flow-controls .button, .route-flow-steps button { min-height: 44px; }
+  .route-flow-steps button { min-width: 44px; }
+}

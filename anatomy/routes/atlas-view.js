@@ -1,5 +1,6 @@
 import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
+import { createRouteFlow } from './atlas-flow.js?v=1';
 
 const regionKeys = ['upper', 'lower', 'thorax', 'abdomen', 'pelvis'];
 const layers = {
@@ -63,6 +64,7 @@ export function createAtlas(panel) {
   const enabled = new Set(Object.keys(layers));
   const inputs = new Map();
   const packs = new Map();
+  const flowPacks = new Map();
   const parts = new Map();
   const buttons = new Map();
   const focusBox = new THREE.Box3();
@@ -76,12 +78,43 @@ export function createAtlas(panel) {
   let frame = 0;
   let pointerDown;
   let activeView = 'front';
+  let followFlow = false;
+  const flow = createRouteFlow(panel, scene, viewport, camera, {
+    render,
+    start(keys, bounds) {
+      selected = undefined;
+      onlySelected = false;
+      followFlow = true;
+      for (const key of keys) {
+        const layer = parts.get(key).layer;
+        enabled.add(layer);
+        inputs.get(layer).checked = true;
+      }
+      focusBox.copy(bounds).expandByScalar(.018);
+      const center = focusBox.getCenter(new THREE.Vector3());
+      camera.position.add(center.clone().sub(controls.target));
+      controls.target.copy(center);
+      camera.zoom = 1;
+      controls.update();
+      updateFrustum();
+      updateMeshes();
+    },
+    end() {
+      followFlow = false;
+      setFocusBounds();
+      showView(activeView);
+      updateMeshes();
+    },
+  });
 
   function render() {
     if (frame || panel.hidden) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      if (!panel.hidden) renderer.render(scene, camera);
+      if (!panel.hidden) {
+        renderer.render(scene, camera);
+        flow.project();
+      }
     });
   }
 
@@ -168,11 +201,24 @@ export function createAtlas(panel) {
     return [atlas[key], buffer];
   }
 
+  function loadFlow(key) {
+    if (!flowPacks.has(key)) {
+      const next = plainFetch(`models/flow-${key}.json.gz?v=1`).then(response => {
+        return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+      }).catch(error => {
+        flowPacks.delete(key);
+        throw error;
+      });
+      flowPacks.set(key, next);
+    }
+    return flowPacks.get(key);
+  }
+
   function updateMeshes() {
     for (const [key, part] of parts) {
       const visible = enabled.has(part.layer) && (!onlySelected || selected === key);
-      const opaque = selected === key || (part.focus && !selected);
-      const opacity = opaque ? 1 : ['bone','muscle','organ'].includes(part.layer) ? 0.31 : 0.46;
+      const opaque = selected === key || (part.focus && !selected && !followFlow);
+      const opacity = opaque ? 1 : ['bone','muscle','organ'].includes(part.layer) ? 0.31 : followFlow ? 0.18 : 0.46;
       part.group.visible = visible;
       for (const mesh of part.group.children) {
         mesh.material.opacity = opacity;
@@ -190,6 +236,7 @@ export function createAtlas(panel) {
     isolate.disabled = !part;
     isolate.setAttribute('aria-pressed', String(onlySelected));
     isolate.textContent = onlySelected ? '显示其他结构' : '仅看所选';
+    flow.refresh();
     render();
   }
 
@@ -213,6 +260,7 @@ export function createAtlas(panel) {
   }
 
   function replaceParts(meta, buffer) {
+    followFlow = false;
     for (const part of parts.values()) {
       for (const mesh of part.group.children) {
         mesh.geometry.dispose();
@@ -226,7 +274,6 @@ export function createAtlas(panel) {
     inventory.replaceChildren();
     selected = undefined;
     onlySelected = false;
-    const allBounds = new THREE.Box3();
     for (const key of new Set([...route.focus, ...route.context])) {
       const entry = meta.parts[key];
       const color = layers[entry.layer].color;
@@ -236,9 +283,6 @@ export function createAtlas(panel) {
         const mesh = meshFrom(buffer, ranges, color);
         mesh.userData.partKey = key;
         group.add(mesh);
-        const box = mesh.geometry.boundingBox;
-        allBounds.union(box);
-        if (isFocus) focusBox.union(box);
       }
       const button = document.createElement('button');
       button.type = 'button';
@@ -253,7 +297,7 @@ export function createAtlas(panel) {
       parts.set(key, {...entry, focus: isFocus, group});
       model.add(group);
     }
-    if (focusBox.isEmpty()) focusBox.copy(allBounds);
+    setFocusBounds();
     for (const [layer, input] of inputs) {
       const available = [...parts.values()].some(part => part.layer === layer);
       input.disabled = !available;
@@ -268,11 +312,25 @@ export function createAtlas(panel) {
     showView(route.view);
   }
 
+  function setFocusBounds() {
+    const allBounds = new THREE.Box3();
+    focusBox.makeEmpty();
+    for (const part of parts.values()) {
+      for (const mesh of part.group.children) {
+        const bounds = mesh.geometry.boundingBox;
+        allBounds.union(bounds);
+        if (part.focus) focusBox.union(bounds);
+      }
+    }
+    if (focusBox.isEmpty()) focusBox.copy(allBounds);
+  }
+
   async function show(region, title, quiz) {
     hidden = quiz;
     const key = regionKeys[region];
     const routeKey = `${key}/${title}`;
     if (currentKey === routeKey && route) {
+      flow.setQuiz(quiz);
       updateLabels();
       updateFrustum();
       return;
@@ -280,6 +338,7 @@ export function createAtlas(panel) {
 
     const id = ++requestId;
     currentKey = '';
+    flow.clear();
     status.hidden = false;
     status.textContent = '正在加载三维模型…';
     model.visible = false;
@@ -288,6 +347,10 @@ export function createAtlas(panel) {
     details.hidden = true;
     limitation.hidden = true;
     render();
+    const relevantFlow = loadFlow(key).catch(error => {
+      console.warn(error);
+      return null;
+    });
     try {
       const [meta, buffer] = await load(key);
       if (id !== requestId) return;
@@ -298,6 +361,11 @@ export function createAtlas(panel) {
       model.visible = true;
       status.hidden = true;
       render();
+      const payload = await relevantFlow;
+      if (id === requestId) {
+        if (payload) flow.use(payload, title, parts, hidden);
+        else flow.unavailable('走行演示暂时无法加载。三维模型仍可旋转查看。');
+      }
     } catch (error) {
       if (id !== requestId) return;
       currentKey = '';
