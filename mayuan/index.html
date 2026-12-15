@@ -314,7 +314,15 @@ details[data-active="true"] .concept-body{padding-top:12px}
 .spine li a{font-weight:730}
 .spine li p{margin-top:3px}
 @media(max-width:680px){.spine{grid-template-columns:1fr}}
-</style>
+
+.focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.focus-tile p,.focus-caption{color:var(--muted);margin:8px 0}
+.focus-hero-list{padding-left:1.35em;color:#f5efff}
+.focus-hero-list li+li{margin-top:8px}
+.focus-hero-list a,.score-foot a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.focus-lines li+li{margin-top:8px}
+.mock-format{margin:0 0 14px}
+@media(max-width:740px){.focus-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <a class="skip" href="#content">跳到内容</a>
@@ -1083,13 +1091,104 @@ const mockPapers = [
     choice:[1,4,45,6,10,13,49,15,18,54,22,24,27,59,30,31,33,63,37,40],
     short:[20,28], materials:[5,6]}
 ];
+const surplusDrill = materials.push({
+  title:'剩余价值大题专项', type:'考前专项 · 原创练习',
+  description:'先写清新价值的来源，再比较两种剩余价值生产方法，最后解释人工智能的作用。',
+  excerpts:[
+    ['材料一 · 工时怎样变化','某厂原来每天工作 8 小时，其中必要劳动时间 4 小时，剩余劳动时间 4 小时。方案甲在劳动强度和必要劳动时间不变的情况下，把工作日延长到 10 小时。方案乙维持 8 小时工作日，假设生产工人生活资料的有关部门普遍提高了劳动生产率，使劳动力价值下降，必要劳动时间缩短到 3 小时。'],
+    ['材料二 · 产线使用人工智能','工厂又引入智能视觉质检和调度系统，减少了漏检和等待时间，合格产品产量上升。生产仍需要员工操作、维护、处理异常，智能设备在使用中也发生折耗。']
+  ],
+  prompts:[
+    ['说明剩余价值的来源，判断甲、乙各是哪一种方法，并计算变化后的剩余价值率。',[
+      '先写来源。劳动力商品的特殊使用价值在于，它在生产中能够创造超过自身价值的新价值。必要劳动创造相当于劳动力价值的部分，剩余劳动创造剩余价值。生产资料的原有价值随耗用转移。',
+      '再判方法。甲延长工作日，必要劳动时间仍为 4 小时，剩余劳动增至 6 小时，属于绝对剩余价值生产。乙总工日不变，必要劳动缩短至 3 小时，剩余劳动增至 5 小时，属于相对剩余价值生产。',
+      '最后计算。剩余价值率＝剩余价值 ÷ 可变资本＝剩余劳动时间 ÷ 必要劳动时间。原来为 4÷4＝100%，甲为 6÷4＝150%，乙为 5÷3≈166.7%。分母记必要劳动时间。'
+    ],'专题五 PDF 第 93–100 页'],
+    ['结合材料二，区分人工智能在财富生产、价值转移和新价值形成中的作用。',[
+      '财富生产看使用价值。减少漏检与等待可以提高效率，增加合格产品产出。',
+      '价值转移看设备折耗。按课件理论，人工智能设备作为劳动资料，其原有价值随耗用转移到产品中。新价值来自生产中的活劳动，剩余价值来自其中的剩余劳动。',
+      '如果题干只说一家工厂率先提高效率，可先分析它的竞争优势。若行业普遍提效，单位商品的社会必要劳动时间可能缩短。若提效发生在生产工人生活资料的相关部门并降低劳动力价值，才可按材料一的逻辑解释相对剩余价值。'
+    ],'专题五 PDF 第 24–31、93–106 页']
+  ]
+}) - 1;
+
+const philosophyDrill = materials.push({
+  title:'哲学第一章专项', type:'考前专项 · 原创练习',
+  description:'围绕物质与意识、尊重规律与发挥主观能动性、主要矛盾与量质关系作答。',
+  excerpts:[['材料 · 改进校园供水','某校用水高峰时一栋宿舍常出现水压偏低。调查发现，校区节水设备正常，主要瓶颈是这栋楼前的老管段口径偏小。施工团队先测定压力和需求，分段更换管线并逐次监测。改造达到足够规模后，该楼从高峰期持续欠压转为能够稳定供水。学校据此调整了其他楼的排查方案。']],
+  prompts:[
+    ['用物质与意识的关系，说明方案为何要先调查再改造。',[
+      '物质决定意识。制定方案应从水压、用水需求和管线条件等客观实际出发。',
+      '意识具有能动作用。团队根据调查形成方案，再通过施工和监测作用于客观现实。发挥主观能动性要以尊重客观规律为前提。'
+    ],'专题二 PDF 第 39–64 页'],
+    ['为什么要优先更换瓶颈管段？怎样用量变与质变说明改造结果？',[
+      '在多项可能因素中，老管段是材料给出的主要瓶颈。抓住主要矛盾，同时继续监测其他条件，体现两点论和重点论的结合。',
+      '分段更换是累积的量变。改造达到足够规模，供水由持续欠压转为稳定，体现量变积累到一定程度引起质变。'
+    ],'专题二 PDF 第 122–156 页']
+  ]
+}) - 1;
+
+const focusChapterRows = [
+  ['导论','马克思主义观','专题一',1],
+  ['第一章','世界的物质性及发展规律','专题二',2],
+  ['第二章','实践与认识及其发展规律','专题三',3],
+  ['第三章','人类社会及其发展规律','专题四',4],
+  ['第四章','资本主义的本质及规律','专题五 · 资本主义论（上）',5],
+  ['第五章','资本主义的发展及其趋势','专题六 · 资本主义论（下）',6]
+];
+const focusLinks = [
+  ['哲学第一章','先答物质与意识，再串联系、发展和三大规律。','#chapters/2','去看专题二'],
+  ['剩余价值大题','按「来源、两种生产方法、计算、联系材料」练完整作答。',`#practice/material/${surplusDrill}`,'练剩余价值专项'],
+  ['劳动价值论与人工智能','区分使用价值、旧价值转移、活劳动创造新价值。','#chapters/5/6','看人工智能易错点']
+];
+function focusTiles() {
+  return `<div class="focus-grid">${focusLinks.map(([title,copy,url,action]) => `<article class="paper focus-tile">
+    <h3>${title}</h3><p>${copy}</p><a class="inline-link" href="${url}">${action}</a>
+  </article>`).join('')}</div>`;
+}
+function examFormatComparison() {
+  return `<section id="exam-format" class="paper exam-item"><h2>题型与分值记录</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">题型</th><th scope="col">原课堂记录</th><th scope="col">12 月 14 日笔记</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">单选题</th><td>20 题 × 2 分＝40 分</td><td>10 题 × 2 分＝20 分</td></tr>
+        <tr><th scope="row">简答题</th><td>2 题 × 10 分＝20 分</td><td>2 题 × 10 分＝20 分，哲学与政治经济学各 1 题</td></tr>
+        <tr><th scope="row">材料题</th><td>2 题 × 20 分＝40 分</td><td>2 题 × 20 分＝40 分，每题下设 2 问</td></tr>
+        <tr><th scope="row">所列分值合计</th><td>100 分</td><td>80 分，笔记页首写卷面 100 分</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">单选题量和未列明的 20 分待核实。正式题型和配分以任课老师、班群或教务发布的通知为准。</p>
+    <p>原课堂记录还提到卷面与平时各占总成绩 50%，平时包括考勤、作业测评及课堂表现等。12 月 14 日笔记记录为闭卷。</p>
+  </section>`;
+}
+function focusView() {
+  return pageHead('不同老师的考前重点','根据补充的老师划重点记录整理。导论至第五章是复习主线，先抓哲学第一章、劳动价值论与剩余价值。') + `
+    ${focusTiles()}
+    <section class="paper block"><h2>先背会这三条答题主线</h2>
+      <ol class="focus-lines">
+        <li><strong>哲学第一章</strong>。物质决定意识，意识通过实践反作用于客观世界。联系和发展是总特征。三大规律分别回答发展的动力、状态和道路。<a class="inline-link" href="#practice/material/${philosophyDrill}">练哲学第一章专项</a></li>
+        <li><strong>剩余价值大题</strong>。先定义剩余价值，再用必要劳动和剩余劳动解释它的来源。甲若延长工作日，判绝对剩余价值。乙若工日不变且缩短必要劳动时间，判相对剩余价值。题目给出工时，就写剩余劳动时间 ÷ 必要劳动时间。</li>
+        <li><strong>人工智能易错点</strong>。效率提高能增加使用价值。设备原有价值随耗用转移。生产中的活劳动创造新价值。题干问单个企业还是整个行业时，分别判断个别劳动时间和社会必要劳动时间。</li>
+      </ol>
+      <div class="actions"><a class="btn secondary" href="#practice/short/2/summary">背哲学简答</a>
+        <a class="btn secondary" href="#practice/short/5/summary">背政治经济学简答</a></div>
+    </section>
+    <section class="paper block"><h2>教材章次与本站专题</h2>
+      <p class="focus-caption">按高教社 2023 年版目录对应。老师记录中的章次和教材标题一起看，尤其注意本站「专题六」仍讲资本主义。</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">章次</th><th scope="col">教材内容</th><th scope="col">本站入口</th></tr></thead>
+      <tbody>${focusChapterRows.map(([number,title,site,id]) => `<tr><th scope="row">${number}</th><td>${title}</td><td><a href="#chapters/${id}">${site}</a></td></tr>`).join('')}</tbody></table></div>
+      <p class="focus-caption">一份记录称教材第六、七章部分涉及。12 月 14 日记录使用「专题 6、7 不专门考查」的说法，并强调章节第一、二节的基本原理，称第三节的原理应用可能少量出现在选择题。按目前记录，先复习导论至教材第五章，再浏览本班老师点到的补充内容。</p>
+      <p><a href="https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=65564e7f74ce561611bd988f">高教社 2023 年版教材目录</a></p>
+    </section>
+    <div class="actions"><a class="btn secondary" href="#exam/format">对照两份题型记录</a></div>`;
+}
 const studyPlans = {
   20: {
     label:'20 分钟', name:'考前快速回忆',
     steps:[
-      [6,'先闭卷回忆','翻几张记忆卡，先说出口，再看答案。优先重刷标成「还不熟」的卡片。','#practice/flash'],
-      [8,'写一题简答','任选一题，把答案按点写完，再对照漏写的词。','#practice/short/0/summary'],
-      [6,'拆一问材料','选一个设问，只写“原理、材料依据、解释”三步提纲。','#practice/material/0']
+      [6,'先回忆哲学第一章','按物质与意识、联系发展和三大规律复述，优先回练不熟的卡片。','#practice/flash/2'],
+      [8,'写一题政治经济学简答','从商品、劳动价值论或两种剩余价值生产方法中选一题，写完核对用词。','#practice/short/5/summary'],
+      [6,'拆一问剩余价值材料','用具体工时解释方法，再做剩余价值率计算。','#practice/material/' + surplusDrill]
     ]
   },
   60: {
@@ -1104,7 +1203,7 @@ const studyPlans = {
   120: {
     label:'120 分钟', name:'整卷练习与订正',
     steps:[
-      [65,'做一套模拟卷','按 20 道单选、2 道简答、2 道材料练习完整作答。此处时间是练习建议。','#practice/mock'],
+      [65,'做一套模拟卷','用原课堂结构完整练习。各题型的正式题量以通知为准，此处时间是练习建议。','#practice/mock'],
       [30,'按失分原因订正','回看客观题解析，并给简答与材料题做自评。记录漏点、概念混淆和材料证据三类问题。','#practice/mock'],
       [25,'再回想一遍错过的概念','把相关记忆卡标为「还不熟」，用口头复述验证能否独立答出。','#practice/flash']
     ]
@@ -1522,12 +1621,6 @@ const practiceTabs = [
   ['flash','记忆卡'],
   ['mock','模拟卷']
 ];
-const types = [
-  { name:'单选题', count:20, each:2, score:40, advice:'考点较细，先做确定题，卡题跳过。' },
-  { name:'简答题', count:2, each:10, score:20, advice:'分点列关键词，写足要点即可。' },
-  { name:'材料分析题', count:2, each:20, score:40, advice:'原理、材料证据和解释都要写清。' }
-];
-
 function homeView() {
   const reviewed = chapters.filter((_,index) => state.reviewed[index + 1]).length;
   const answered = choices.filter((_,index) => answeredQuestion(state.attempts[index])).length;
@@ -1536,19 +1629,23 @@ function homeView() {
     <div>
       <p class="eyebrow">马克思主义基本原理</p>
       <h1 id="page-title" tabindex="-1">马原期末复习</h1>
-      <p class="hero-copy">跟着六个课堂专题梳理考点，再做选择题、背简答、练材料分析。</p>
-      <div class="actions"><a class="btn primary" href="#chapters/1">开始专题复习</a><a class="btn secondary" href="#practice/choice">开始刷题</a><a class="btn secondary" href="#plan/20">按时间复习</a></div>
+      <p class="hero-copy">考前先抓哲学第一章、劳动价值论和剩余价值大题，再过其他基本原理。</p>
+      <div class="actions"><a class="btn primary" href="#focus">看老师划的重点</a><a class="btn secondary" href="#chapters/2">开始专题复习</a><a class="btn secondary" href="#practice/choice">开始刷题</a></div>
     </div>
     <div class="score">
-      <div class="score-head"><h2>试卷分值</h2><span>卷面满分 100</span></div>
-      <div class="score-list">${types.map((type,index) => `<div class="score-row"><span>${type.name}</span><div class="track" aria-hidden="true"><span style="width:${type.score}%;background:${['#bfa5ff','#eaa9f7','#a8c2ff'][index]}"></span></div><strong>${type.score} 分</strong></div>`).join('')}</div>
-      <p class="score-foot">卷面占总成绩 50% · 平时成绩占 50%</p>
+      <div class="score-head"><h2>考前先练</h2></div>
+      <ul class="focus-hero-list">
+        <li><a href="#chapters/2">哲学第一章</a> · 物质与意识、联系发展、三大规律</li>
+        <li><a href="#practice/material/${surplusDrill}">剩余价值大题</a> · 来源、两种方法、计算与材料解释</li>
+        <li><a href="#chapters/5/6">人工智能易错点</a> · 使用价值、价值转移、新价值</li>
+      </ul>
+      <p class="score-foot"><a href="#exam/format">两份题型记录待核实</a></p>
     </div>
   </section>
   <section class="block study-entry" aria-label="专项复习入口">
     <a class="card practice-link" href="#plan/20"><h3>按时间复习</h3><p>20 分钟速过、60 分钟查漏、120 分钟整卷练习</p></a>
     <a class="card practice-link" href="#practice/flash"><h3>记忆卡</h3><p>${flashDeck.length} 张 · 先回忆后翻卡 · 可回练不熟的题</p></a>
-    <a class="card practice-link" href="#practice/mock/a"><h3>模拟卷</h3><p>两套 100 分卷 · 单选计分 · 主观题对照自评</p></a>
+    <a class="card practice-link" href="#practice/mock/a"><h3>模拟卷</h3><p>两套按原课堂记录编排的自测卷 · 主观题可自评</p></a>
   </section>
   <section class="block overview" aria-label="考前提醒和复习进度">
     <div class="card mini"><span class="icon gold" aria-hidden="true">考</span><div><h2>考试时间待教务通知</h2><p>第 16 周后留意教务系统与班群，确认时间后再订返程票。</p></div></div>
@@ -1647,7 +1744,7 @@ function materialView(id) {
   </div>`;
 }
 function practiceView(mode,value,summary) {
-  const titles = { choice:choices.length + ' 道单选自测，按专题或错题筛选。', multi:multiChoices.length + ' 道分章巩固题。按老师说明，期末卷面选择题为单选。', short:'按专题速记答题关键词，或闭卷写出要点。', material:'对照原理与材料，练习写出解释。', flash:'先自己复述，再翻卡核对。重点回练标成「还不熟」的题。', mock:'按本课卷面结构练习。两套卷的答案和草稿分别保存。' };
+  const titles = { choice:choices.length + ' 道单选自测，按专题或错题筛选。', multi:multiChoices.length + ' 道分章巩固题。按老师说明，期末卷面选择题为单选。', short:'按专题速记答题关键词，或闭卷写出要点。', material:'对照原理与材料，练习写出解释。', flash:'先自己复述，再翻卡核对。重点回练标成「还不熟」的题。', mock:'按原课堂记录编排。两套卷的答案和草稿分别保存。' };
   const tabNav = `<nav class="pills" aria-label="练习题型">${practiceTabs.map(([key,label]) => `<a href="#practice/${key}" ${key === mode ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
   const topic = chapterNumber(value);
   const views = {
@@ -1659,19 +1756,16 @@ function practiceView(mode,value,summary) {
     mock:() => mockView(value)
   };
   const heading = mode === 'flash' ? '记忆卡' : mode === 'mock' ? '模拟卷' : '练习';
-  return pageHead(heading,titles[mode]) + tabNav + views[mode]();
+  const mockNote = mode === 'mock' ? '<p class="note mock-format">本页模拟卷按原课堂记录的 20 道单选编排。12 月 14 日笔记记为 10 道，所列各题型只合计 80 分。<a href="#exam/format">查看分值对照</a></p>' : '';
+  return pageHead(heading,titles[mode]) + tabNav + mockNote + views[mode]();
 }
 
 function examView() {
-  return pageHead('考试说明','根据老师课堂说明整理。考试日期以教务通知为准。') + `
-    <section class="paper exam-item"><h2>题型与分值</h2>
-      <div class="table-wrap"><table><thead><tr><th scope="col">题型</th><th scope="col">题量</th><th scope="col">每题</th><th scope="col">卷面分</th><th scope="col">作答要求</th></tr></thead>
-      <tbody>${types.map(type => `<tr><th scope="row">${type.name}</th><td>${type.count} 题</td><td>${type.each} 分</td><td><strong>${type.score} 分</strong></td><td>${type.advice}</td></tr>`).join('')}</tbody></table></div>
-      <p>卷面满分 <strong>100 分</strong>，卷面和平时成绩各占总成绩 <strong>50%</strong>。老师提到平时分包括考勤 20 分、作业测评 30 分及课堂表现等。若有缺勤请假或作业提交问题，尽早找助教核对或补手续。</p>
-    </section>
+  return pageHead('考试说明','整理自课堂记录与不同老师的考前提示。考试安排以正式通知为准。') + examFormatComparison() + `
     <div class="exam-columns block">
       <section class="paper exam-item"><h2>复习资料与范围</h2><ul>
-        <li>老师预计第 14–16 周在班群发课件。课件覆盖考试考点，建议认真刷 2–3 遍。</li>
+        <li>多份记录均将导论至教材第五章列为复习主线，重点落在哲学和政治经济学。<a href="#focus">查看老师划的重点与章次对照</a></li>
+        <li>以本班课件为基础。原课堂记录建议认真刷课件 2–3 遍。</li>
         <li>复习《学习指导》书后的单选与多选，可拍照或扫描后刷题。有疑问可私信老师。</li>
         <li>按老师说明，教材不用带。本页的练习题用于自测，班群新发课件也应及时补看。</li>
       </ul></section>
@@ -1686,7 +1780,7 @@ function examView() {
       <li><strong>材料分析题</strong>留足时间，尽量写完。先点明原理，再扣住材料事实解释，逐问回应设问。</li>
     </ul><div class="actions"><a class="btn primary" href="#practice/material/0">练老师的材料样题</a><a class="btn secondary" href="#practice/short/0/summary">背简答要点</a></div></section>
     <section class="paper exam-item" id="exam-sources"><h2>资料来源</h2>
-      <p>考试信息、老师的简答示例和三道材料设问来自你提供的课堂记录。练习及答案依据六份课件编写，材料段落根据课堂记录的主题拟写。新增题参考公开资料的设问方式。</p>
+      <p>考试信息来自原课堂记录和 12 月补充的不同老师重点笔记。简答示例和三道材料设问来自原课堂记录。练习及答案依据六份课件编写，材料段落根据课堂记录的主题拟写。新增题参考公开资料的设问方式。</p>
       <ol>${chapters.map(chapter => `<li>${numberedTopic(chapters.indexOf(chapter) + 1)} · ${chapter.name}（PDF ${chapter.pages} 页）</li>`).join('')}</ol>
       <p class="source">复习页标注的是 PDF 阅读器从第 1 页起的页码。原课件保存在本地资料文件夹。</p>
       <h3 class="source-heading">公开题型参考</h3>
@@ -1701,10 +1795,10 @@ function examView() {
 function route() {
   const [tab,part,value,view] = location.hash.slice(1).split('/');
   if (tab === 'chapters') return { tab, topic:chapterNumber(part) || 1, concept:Number(value) || 0 };
-  if (tab === 'map') return { tab };
+  if (tab === 'map' || tab === 'focus') return { tab };
   if (tab === 'plan') return { tab, minutes:Number(part) || 20 };
   if (tab === 'practice') return { tab, mode:practiceTabs.some(([key]) => key === part) ? part : 'choice', value, topic:chapterNumber(value), summary:view === 'summary' };
-  if (tab === 'exam') return { tab, sources:part === 'sources', backup:part === 'backup' };
+  if (tab === 'exam') return { tab, sources:part === 'sources', backup:part === 'backup', format:part === 'format' };
   return { tab:'home' };
 }
 function render({ focus=false }={}) {
@@ -1713,10 +1807,11 @@ function render({ focus=false }={}) {
     if (link.dataset.tab === current.tab) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
-  const titles = {home:'马原期末复习',chapters:'专题复习',map:'思维导图',plan:'按时间复习',practice:'练习',exam:'考试说明'};
+  const titles = {home:'马原期末复习',chapters:'专题复习',map:'思维导图',focus:'不同老师的考前重点',plan:'按时间复习',practice:'练习',exam:'考试说明'};
   document.title = current.tab === 'home' ? titles.home : titles[current.tab] + ' · ' + titles.home;
   if (current.tab === 'chapters') main.innerHTML = chaptersView(current.topic);
   else if (current.tab === 'map') main.innerHTML = mapView();
+  else if (current.tab === 'focus') main.innerHTML = focusView();
   else if (current.tab === 'plan') main.innerHTML = planView(current.minutes);
   else if (current.tab === 'practice') main.innerHTML = practiceView(current.mode,current.value,current.summary);
   else if (current.tab === 'exam') main.innerHTML = examView();
@@ -1729,6 +1824,7 @@ function render({ focus=false }={}) {
     if (focus) activeConcept.querySelector('summary').focus({preventScroll:true});
   } else if (current.sources) document.querySelector('#exam-sources').scrollIntoView({behavior:'instant'});
   else if (current.backup) document.querySelector('#study-backup').scrollIntoView({behavior:'instant'});
+  else if (current.format) document.querySelector('#exam-format').scrollIntoView({behavior:'instant'});
   else if (focus) {
     window.scrollTo({top:0,behavior:'instant'});
     document.querySelector('#page-title').focus({preventScroll:true});
