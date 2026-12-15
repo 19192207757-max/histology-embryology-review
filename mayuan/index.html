@@ -333,7 +333,10 @@ details[data-active="true"] .concept-body{padding-top:12px}
 .cram-template dt{font-weight:700;margin:0 0 5px}
 .cram-template dd{margin:0 0 16px;color:var(--muted)}
 .cram-focus-actions{margin:0 0 16px}
-@media(max-width:740px){.cram-cards{grid-template-columns:1fr}}</style>
+@media(max-width:740px){.cram-cards{grid-template-columns:1fr}}
+.cram-subtitle{margin:18px 0 10px}
+.handwritten-note li+li{margin-top:7px}
+</style>
 </head>
 <body>
 <a class="skip" href="#content">跳到内容</a>
@@ -1168,7 +1171,7 @@ function examFormatComparison() {
         <tr><th scope="row">所列分值合计</th><td>100 分</td><td>80 分，笔记页首写卷面 100 分</td></tr>
       </tbody>
     </table></div>
-    <p class="note">单选题量和未列明的 20 分待核实。正式题型和配分以任课老师、班群或教务发布的通知为准。</p>
+    <p class="note">补充手写笔记也按单选、简答、材料题准备，但未给出单选题量和分值。两份记录的单选题量差异和未列明的 20 分仍待核实。正式题型与配分以通知为准。</p>
     <p>原课堂记录还提到卷面与平时各占总成绩 50%，平时包括考勤、作业测评及课堂表现等。12 月 14 日笔记记录为闭卷。</p>
   </section>`;
 }
@@ -1176,6 +1179,7 @@ function focusView() {
   return pageHead('不同老师的考前重点','根据补充的老师划重点记录整理。导论至第五章是复习主线，先抓哲学第一章、劳动价值论与剩余价值。') + `
     <div class="actions cram-focus-actions"><a class="btn primary" href="#cram">打开考前速背</a><a class="btn secondary" href="#cram/templates">看大题答题模板</a></div>
     ${focusTiles()}
+    <div class="block">${handwrittenNoteView()}</div>
     <section class="paper block"><h2>先背会这三条答题主线</h2>
       <ol class="focus-lines">
         <li><strong>哲学第一章</strong>。物质决定意识，意识通过实践反作用于客观世界。联系和发展是总特征。三大规律分别回答发展的动力、状态和道路。<a class="inline-link" href="#practice/material/${philosophyDrill}">练哲学第一章专项</a></li>
@@ -1193,6 +1197,80 @@ function focusView() {
       <p><a href="https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=65564e7f74ce561611bd988f">高教社 2023 年版教材目录</a></p>
     </section>
     <div class="actions"><a class="btn secondary" href="#exam/format">对照两份题型记录</a></div>`;
+}
+const cramEpistemology = [
+  ['实践对认识有哪些决定作用？','来源 · 动力 · 唯一标准 · 目的',[
+    '实践是认识的来源。',
+    '实践是认识发展的动力。',
+    '实践是检验认识真理性的唯一标准。',
+    '实践是认识的目的。'
+  ],'53–59'],
+  ['认识运动的两次飞跃是什么？','从实践到认识 · 从认识到实践',[
+    '第一次飞跃是在实践基础上，由感性认识上升到理性认识，透过现象把握事物的本质和规律。',
+    '第二次飞跃是由理性认识回到实践，用认识指导实践，并在实践中检验和发展认识。',
+    '实践、认识、再实践、再认识，循环往复，不断深化。'
+  ],'60–95'],
+  ['真理的客观性、绝对性和相对性各指什么？','内容客观 · 正确认识 · 有条件与限度',[
+    '真理是对客观事物及其规律的正确反映，其内容具有客观性。',
+    '真理的绝对性指真理中包含同客观对象相符合的内容，人类认识能够不断接近无限发展的物质世界。',
+    '真理的相对性指任何具体真理都受一定条件限制，在广度和深度上有一定限度。',
+    '绝对性和相对性是同一真理的两个方面，二者相互联系。'
+  ],'99–111'],
+  ['为什么实践是检验真理的唯一标准？','主观与客观对照 · 唯一 · 具体检验会发展',[
+    '认识是否具有真理性，要看它是否符合客观实际。',
+    '实践具有直接现实性，能把主观认识同客观实际联系起来，用客观结果检验认识。',
+    '实践是检验真理的唯一标准。具体实践受历史条件限制，检验还会随着实践发展而继续。'
+  ],'112–119']
+];
+const cramHistory = [
+  ['社会存在和社会意识的辩证关系是什么？','存在决定 · 相对独立 · 能动反作用',[
+    '社会存在决定社会意识，社会意识是社会存在的反映。',
+    '社会意识具有相对独立性，表现为与社会存在的发展不完全同步且不平衡，各种社会意识形式相互影响并有历史继承性。',
+    '社会意识能动地反作用于社会存在。先进的社会意识促进社会发展，落后的社会意识阻碍社会发展。'
+  ],'6–18'],
+  ['社会基本矛盾是哪两对？怎样推动社会发展？','两对矛盾 · 两个决定 · 两个反作用',[
+    '社会基本矛盾是生产力和生产关系、经济基础和上层建筑之间的矛盾。',
+    '生产力决定生产关系，生产关系反作用于生产力。生产关系适合生产力状况时起促进作用，反之起阻碍作用。',
+    '经济基础决定上层建筑，上层建筑反作用于经济基础。上层建筑要适合经济基础状况。',
+    '社会基本矛盾运动是社会发展的根本动力。'
+  ],'19–30、65–109']
+];
+
+function handwrittenNoteView() {
+  return `<section class="paper exam-item handwritten-note"><h2>补充手写笔记 · 按题型准备</h2>
+    <ul>
+      <li><strong>单选</strong>。导论至教材第五章为主，按笔记建议用《学习指导》练基础概念。六、七章放在最后扫常识，笔记提到至多可能有一道简单题。</li>
+      <li><strong>简答</strong>。哲学看教材第一至三章，政治经济学看第四、五章。笔记说可能各一题。作答分条写要点。</li>
+      <li><strong>材料题</strong>。按这份笔记，各练一道哲学和政治经济学。先写对应原理，再引用材料事实，解释事实怎样体现原理。</li>
+    </ul>
+    <p>主观题以课堂 PPT 为主，补看课件新增的表述。哲学先背物质与意识、联系发展和三大规律，再过实践与认识、真理、社会存在与社会意识、社会基本矛盾。政治经济学先背劳动价值论和剩余价值。</p>
+    <p class="source">来源为补充的手写课堂笔记。所列要点用于安排复习，具体考点与单选题量仍待正式通知。</p>
+    <div class="actions"><a class="btn secondary" href="#cram/backup">背第二、三章要点</a><a class="btn secondary" href="#cram/templates">按原理和材料练作答</a></div>
+  </section>`;
+}
+function cramBackupView() {
+  return `<section id="cram-backup" class="cram-section">
+    <div class="section-head"><div><h2>第二、三章补背</h2><p>第一章和剩余价值背熟后，再按这六道题覆盖手写笔记点到的认识论、真理和唯物史观。</p></div></div>
+    <h3 class="cram-subtitle">第二章 · 实践、认识与真理</h3>
+    ${cramCards(cramEpistemology,3)}
+    <h3 class="cram-subtitle">第三章 · 社会存在与社会基本矛盾</h3>
+    ${cramCards(cramHistory,4)}
+  </section>`;
+}
+function cramBackupTemplates() {
+  return `<article class="paper cram-template">
+    <h3>认识论材料题 · 试行、总结、再检验</h3>
+    <p>实践是认识的来源、动力、目的和检验认识真理性的唯一标准。［主体］先通过［调查或试行］获得感性材料，总结出［判断或方案］，体现由感性认识到理性认识的飞跃。随后把［新方案］用到［实际行动］中，依据［成效、失败或反馈］检验和修正认识，体现认识回到实践。若设问涉及旧经验能否照搬，应结合［变化了的条件］解释该认识的适用范围。</p>
+    <p class="source">专题三 PDF 第 53–119 页。<a href="#chapters/3/3">回看认识的两次飞跃</a></p>
+  </article>
+  <article class="paper cram-template">
+    <h3>唯物史观材料题 · 按题干选关系</h3>
+    <ol>
+      <li><strong>问观念为什么变</strong>。社会存在决定社会意识。［生产生活条件的新变化］使［相应观念］发生变化。社会意识有相对独立性，也能通过指导实践反作用于社会存在，材料可扣［观念如何引导行动］。</li>
+      <li><strong>问制度为什么要调整</strong>。先判断题干变的是［技术、劳动者与生产条件］，还是［经济关系、政策或法律］。技术变化若引出劳动组织方式调整，可用生产力和生产关系的矛盾分析。经济关系变化若要求政策或法律调整，可用经济基础和上层建筑的矛盾分析。点明调整适应了材料中的哪一项变化。</li>
+    </ol>
+    <p class="source">专题四 PDF 第 6–30、65–109 页。<a href="#chapters/4">回看唯物史观</a></p>
+  </article>`;
 }
 const cramFirst = [
   ['哲学基本问题的两个方面是什么？','谁第一性 · 能否认识',[
@@ -1279,7 +1357,7 @@ function cramView() {
   return pageHead('考前速背','第一章和剩余价值先背。每道简答先记关键词，再试着不看屏幕把各点说全。') + `
     <nav class="pills" aria-label="考前速背目录">
       <a href="#cram/first">第一章简答</a><a href="#cram/surplus">剩余价值简答</a>
-      <a href="#cram/templates">大题模板</a><a href="#cram/ai">AI 易错点</a>
+      <a href="#cram/templates">大题模板</a><a href="#cram/ai">AI 易错点</a><a href="#cram/backup">第二、三章补背</a>
     </nav>
     <section id="cram-first" class="cram-section">
       <div class="section-head"><div><h2>第一章可直接背的简答</h2><p>教材第一章对应本站专题二。先背物质与意识、矛盾分析、量变质变三组。</p></div></div>
@@ -1319,12 +1397,14 @@ function cramView() {
         <p>材料中的［智能设备］通过［减少等待、降低次品率等］提高劳动生产率，使［具体产品］的使用价值产出增加。设备折耗所体现的是把生产资料的原有价值转移到产品中。［材料中的实际劳动］创造新价值，其中超出劳动力价值的部分形成剩余价值。若设问涉及企业利润，再说明获得利润还要分析社会剩余价值的分配。</p>
         <p class="source">专题五 PDF 第 101–106 页。<a href="#chapters/5/6">回看课件原理</a></p>
       </article>
+      ${cramBackupTemplates()}
     </section>
     <section id="cram-ai" class="cram-section">
       <div class="section-head"><div><h2>人工智能易错点</h2><p>先辨认设问问的是产量、商品价值、剩余价值还是利润。</p></div></div>
       <div class="paper cram-template"><dl>${cramAiTraps.map(([prompt,fix]) => `<dt>${prompt}</dt><dd>${fix}</dd>`).join('')}</dl>
         <p class="source">参考专题五 PDF 第 24–31、93–106 页。</p></div>
     </section>
+    ${cramBackupView()}
     <div class="actions"><a class="btn secondary" href="#focus">回看不同老师的重点</a><a class="btn secondary" href="#practice/flash/2">翻第一章记忆卡</a></div>`;
 }
 const studyPlans = {
@@ -1910,6 +1990,7 @@ function examView() {
     <div class="exam-columns block">
       <section class="paper exam-item"><h2>复习资料与范围</h2><ul>
         <li>多份记录均将导论至教材第五章列为复习主线，重点落在哲学和政治经济学。<a href="#focus">查看老师划的重点与章次对照</a></li>
+        <li>补充手写笔记建议单选看《学习指导》，简答和材料以课堂 PPT 为主。<a href="#cram/backup">看认识论与唯物史观补背</a></li>
         <li>以本班课件为基础。原课堂记录建议认真刷课件 2–3 遍。</li>
         <li>复习《学习指导》书后的单选与多选，可拍照或扫描后刷题。有疑问可私信老师。</li>
         <li>按老师说明，教材不用带。本页的练习题用于自测，班群新发课件也应及时补看。</li>
@@ -1925,7 +2006,7 @@ function examView() {
       <li><strong>材料分析题</strong>留足时间，尽量写完。先点明原理，再扣住材料事实解释，逐问回应设问。</li>
     </ul><div class="actions"><a class="btn primary" href="#practice/material/0">练老师的材料样题</a><a class="btn secondary" href="#practice/short/0/summary">背简答要点</a></div></section>
     <section class="paper exam-item" id="exam-sources"><h2>资料来源</h2>
-      <p>考试信息来自原课堂记录和 12 月补充的不同老师重点笔记。简答示例和三道材料设问来自原课堂记录。练习及答案依据六份课件编写，材料段落根据课堂记录的主题拟写。新增题参考公开资料的设问方式。</p>
+      <p>考试信息来自原课堂记录、12 月补充的不同老师重点笔记和后续手写课堂笔记。简答示例和三道材料设问来自原课堂记录。练习及答案依据六份课件编写，材料段落根据课堂记录的主题拟写。新增题参考公开资料的设问方式。</p>
       <ol>${chapters.map(chapter => `<li>${numberedTopic(chapters.indexOf(chapter) + 1)} · ${chapter.name}（PDF ${chapter.pages} 页）</li>`).join('')}</ol>
       <p class="source">复习页标注的是 PDF 阅读器从第 1 页起的页码。原课件保存在本地资料文件夹。</p>
       <h3 class="source-heading">公开题型参考</h3>
@@ -1941,7 +2022,7 @@ function route() {
   const [tab,part,value,view] = location.hash.slice(1).split('/');
   if (tab === 'chapters') return { tab, topic:chapterNumber(part) || 1, concept:Number(value) || 0 };
   if (tab === 'map' || tab === 'focus') return { tab };
-  if (tab === 'cram') return { tab, cramSection:['first','surplus','templates','ai'].includes(part) ? part : '' };
+  if (tab === 'cram') return { tab, cramSection:['first','surplus','templates','ai','backup'].includes(part) ? part : '' };
   if (tab === 'plan') return { tab, minutes:Number(part) || 20 };
   if (tab === 'practice') return { tab, mode:practiceTabs.some(([key]) => key === part) ? part : 'choice', value, topic:chapterNumber(value), summary:view === 'summary' };
   if (tab === 'exam') return { tab, sources:part === 'sources', backup:part === 'backup', format:part === 'format' };
