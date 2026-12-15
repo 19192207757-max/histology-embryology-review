@@ -9,6 +9,9 @@ if 'id="public-courses"' in page:
     if 'href="../mayuan/#cram"' not in page:
         page = page.replace('<li><a href="../mayuan/#plan/20">复习路线</a></li>', '<li><a href="../mayuan/#cram">考前速背</a></li>' + '\n            '+'<li><a href="../mayuan/#plan/20">复习路线</a></li>', 1)
         index.write_bytes(page.encode('utf-8'))
+    if 'href="../mayuan/#practice/mock/chain"' not in page:
+        page = page.replace('<li><a href="../mayuan/#practice/mock/a">模拟卷</a></li>', '<li><a href="../mayuan/#practice/mock/chain">考前自测</a></li>' + '\n            '+'<li><a href="../mayuan/#practice/mock/a">模拟卷</a></li>', 1)
+        index.write_bytes(page.encode('utf-8'))
     raise SystemExit(0)
 
 newline = '\r\n' if '\r\n' in page else '\n'
@@ -25,6 +28,7 @@ entry = """
             <li><a href="../mayuan/#cram">考前速背</a></li>
             <li><a href="../mayuan/#plan/20">复习路线</a></li>
             <li><a href="../mayuan/#practice/short/0/summary">简答速记</a></li>
+            <li><a href="../mayuan/#practice/mock/chain">考前自测</a></li>
             <li><a href="../mayuan/#practice/mock/a">模拟卷</a></li>
           </ul>
         </article>

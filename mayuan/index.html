@@ -345,7 +345,10 @@ details[data-active="true"] .concept-body{padding-top:12px}
 .chain-steps li+li{margin-top:19px;padding-top:14px;border-top:1px solid var(--line)}
 .chain-bridge{color:var(--muted)}
 .chain-steps .inline-link{display:inline-block;margin-top:6px}
-@media(max-width:800px){.chain-grid{grid-template-columns:1fr}}</style>
+@media(max-width:800px){.chain-grid{grid-template-columns:1fr}}
+.chain-tag{display:inline-block;vertical-align:middle;background:var(--line);color:var(--muted);border-radius:5px;padding:2px 6px;font-weight:650;font-size:.83rem;white-space:nowrap}
+.chain-tag-core{background:#fbe4cc;color:#652e09}
+</style>
 </head>
 <body>
 <a class="skip" href="#content">跳到内容</a>
@@ -1419,6 +1422,7 @@ function cramView() {
 const reviewChains = [
   {
     id:'philosophy', title:'哲学线：从客观实际到社会历史', phrase:'实际 → 变化 → 认识 → 社会',
+    priorities:['第一章重点','第一章重点','补背','补背'],
     steps:[
       ['物质与意识','物质决定意识，意识通过实践能动地反作用于客观世界。要从实际出发，把尊重客观规律和发挥主观能动性结合起来。',
        '从客观实际出发以后，接着问事物之间怎样联系、事物怎样变化。','#cram/first'],
@@ -1432,6 +1436,7 @@ const reviewChains = [
   },
   {
     id:'economy', title:'政经线：从商品价值到剩余价值与 AI', phrase:'商品 → 价值 → 劳动力 → 剩余劳动 → AI',
+    priorities:['政经基础','大题重点','大题重点','AI 易错'],
     steps:[
       ['商品如何有价值','商品有使用价值和价值。具体劳动创造使用价值，抽象劳动形成商品价值，价值量由社会必要劳动时间决定。',
        '商品价值的来源讲清后，追问一种特殊商品：劳动力的使用能产生多少新价值？','#chapters/5/1'],
@@ -1461,11 +1466,12 @@ function reviewChainView() {
     <section class="paper chain-priority">
       <h2>考前怎么排顺序</h2>
       <p><strong>先背第一章的物质与意识、联系发展和三大规律，再练剩余价值的来源、两种方法和计算。</strong> 接着补实践与真理、社会基本矛盾和 AI 易错点。教材导论与第五章基础概念用单选过一遍，教材第六、七章最后扫常识。</p>
+    <div class="actions"><a class="btn primary" href="#practice/mock/chain">做逻辑链专项自测</a></div>
     </section>
-    <div class="chain-grid">${reviewChains.map(({id,title,phrase,steps}) => `
+    <div class="chain-grid">${reviewChains.map(({id,title,phrase,priorities,steps}) => `
       <section class="paper chain-section" id="chain-${id}"><h2>${title}</h2><p class="chain-phrase">${phrase}</p>
-      <ol class="chain-steps">${steps.map(([name,recite,bridge,href]) => `<li>
-        <h3>${name}</h3><p>${recite}</p><p class="chain-bridge">${bridge}</p><a href="${href}" class="inline-link">看对应讲解或练习</a>
+      <ol class="chain-steps">${steps.map(([name,recite,bridge,href],index) => `<li>
+        <h3>${name} <span class="chain-tag ${['第一章重点','大题重点','AI 易错'].includes(priorities[index]) ? 'chain-tag-core' : ''}">${priorities[index]}</span></h3><p>${recite}</p><p class="chain-bridge">${bridge}</p><a href="${href}" class="inline-link">看对应讲解或练习</a>
       </li>`).join('')}</ol></section>`).join('')}</div>
     <section class="cram-section" id="chain-answer">
       <div class="section-head"><div><h2>材料题看到什么，就往哪里找原理</h2>
@@ -1688,36 +1694,115 @@ function bindStudyControls() {
     }
   });
 }
+const chainMockBank = {
+  choices:[
+    [2,'团队先测图书馆温度，再制定降温方案并施工。这一过程最能说明什么？',['物质决定意识，意识通过实践反作用于客观世界','意识直接改变物质条件','客观规律由方案决定','实践只负责检验方案，无法改造客观世界'],0,'客观数据是形成方案的依据。方案通过施工才能影响现实。','39–64'],
+    [2,'同样的排热改造在朝向不同的两间阅览室效果不同。该材料突出体现了联系的哪个特点？',['普遍性','既定性','条件性','绝对性'],2,'朝向是联系产生效果所依赖的一个具体条件。题干比较条件不同导致的结果。','91–103'],
+    [2,'馆内过热有多个原因。测量表明西晒是总体改造的主要瓶颈，所以先做遮阳。这体现了什么？',['分清主要矛盾和次要矛盾','区分同一矛盾的两个方面','区分认识的两次飞跃','认识必然性和偶然性的转化'],0,'这里是在几个问题之间确定首先要解决的限制，考查主要矛盾。','134–144'],
+    [2,'一项改造分批进行，处理到足够规模后，由高峰期持续过热转为室内温度能够稳定达标。哪条原理最切题？',['同一性在任何条件下都可转化','量变积累到一定程度引起质变','认识指导下一次认识','偶然性决定一切发展结果'],1,'分批处理体现量的积累，由持续过热转为稳定达标体现状态发生质的变化。','145–156'],
+    [2,'图书馆换掉老的控制器，同时保留原有系统有效的安全程序并加以改进。哪一个概念最贴切？',['完全取消旧事物','原样维持旧事物','辩证否定的扬弃','把一段静止理解为绝对不变'],2,'扬弃既克服消极因素，也保留、改造积极因素。','157–172'],
+    [5,'同一包装生产过程中，操作具有具体技术形式，又可以作为一般人类劳动计量。哪一组对应正确？',['具体劳动形成价值，抽象劳动创造使用价值','具体劳动创造使用价值，抽象劳动形成价值','两种劳动都只形成使用价值','两种劳动都只转移机器的旧价值'],1,'具体劳动对应使用价值，抽象劳动对应商品价值。','10–31'],
+    [5,'资本家以劳动力价值购买劳动力后，为什么仍能获得剩余价值？',['买卖双方在流通中交换不等价是唯一原因','设备每次耗用都会形成等量的新价值','劳动力的使用能创造超过其自身价值的新价值','全部新增价值都用来补偿劳动力价值'],2,'劳动力商品的使用价值具有特殊性。工作日中的剩余劳动创造剩余价值。','93–98'],
+    [5,'工作日保持 8 小时，必要劳动由 4 小时缩短至 2 小时。新剩余价值率是多少？',['75%','200%','300%','400%'],2,'剩余劳动时间为 8－2＝6 小时。用剩余劳动除以必要劳动，6÷2＝300%。','93–100'],
+    [5,'某厂新装智能设备，设备在使用中发生折耗。按课件的劳动价值论，折耗对应什么？',['设备创造等量剩余价值','转移生产资料的原有价值','工资价值自动增加','单位商品的新价值一定增加'],1,'设备作为劳动资料，耗用的旧价值转入产品。新价值的形成仍要看活劳动。','101–106'],
+    [5,'仅知一家工厂率先用 AI 缩短个别劳动时间，行业平均条件与工资资料成本均未变化。最稳妥的判断是什么？',['行业的社会必要劳动时间已经减少','必然形成相对剩余价值','该厂可能获得超额剩余价值','剩余价值率必然等于零'],2,'单家企业的个别价值可能低于社会价值，可先分析超额剩余价值。相对剩余价值还要看必要劳动时间是否缩短。','24–31、99–106']
+  ],
+  shorts:[
+    [2,'简述物质与意识的辩证关系，并说明尊重客观规律与发挥主观能动性的关系。',[
+      '3 分｜物质决定意识。意识是人脑对客观存在的能动反映。',
+      '4 分｜意识能动地认识世界，并通过指导实践反作用于客观世界。写出「通过实践」。',
+      '3 分｜尊重客观规律是发挥主观能动性的前提。发挥主观能动性有助于认识、利用客观规律。'
+    ],'39–64'],
+    [5,'简述剩余价值的来源，并区分绝对剩余价值生产和相对剩余价值生产。',[
+      '3 分｜劳动力商品的特殊使用价值是能创造超过自身价值的新价值。',
+      '3 分｜必要劳动创造相当于劳动力价值的价值。剩余劳动创造被资本家无偿占有的剩余价值。',
+      '2 分｜绝对剩余价值：必要劳动时间不变，延长工作日。',
+      '2 分｜相对剩余价值：工作日不变，缩短必要劳动时间。'
+    ],'93–100']
+  ],
+  materials:[
+    {
+      title:'图书馆高温改造',
+      excerpts:[['材料','某校图书馆的两处阅览区在夏季午后持续过热。团队对比窗户朝向、场地温度与设备运行数据，确认西晒是首要瓶颈，设备调度仍有改善空间。团队先安装遮阳设施，同时调整设备调度。工程分区推进，保留原系统中仍有效的通风安排。遮阳覆盖到足够面积后，阅览区由午后持续超温转为温度稳定达标。']],
+      prompts:[
+        ['为什么要先测量、再优先处理西晒？选用物质与意识、主要矛盾的原理，结合事实说明。',[
+          '2 分｜写出物质决定意识，应从客观实际出发。',
+          '2 分｜扣住朝向、温度和设备运行数据，说明它们是形成方案的依据。',
+          '2 分｜写出意识通过实践反作用于现实，并把方案与安装遮阳或调整调度对应。',
+          '4 分｜说明多个问题中应抓主要矛盾。西晒是首要瓶颈，优先遮阳，同时兼顾设备调度。'
+        ],'专题二 PDF 第 39–64、134–144 页'],
+        ['用量变质变和辩证否定解释改造过程与结果。',[
+          '2 分｜写量变是质变的必要准备，积累到一定程度并具备条件，会引起质变。',
+          '3 分｜分区安装与遮阳覆盖面积增加是量的积累，由持续超温转为稳定达标是状态变化。写清变化条件。',
+          '2 分｜写辩证否定的实质是扬弃。',
+          '3 分｜说明改造克服了原来的过热问题，同时保留原系统有效的通风安排。'
+        ],'专题二 PDF 第 145–172 页']
+      ]
+    },
+    {
+      title:'工时变化与智能质检',
+      excerpts:[['材料一','某厂原工作日为 9 小时，必要劳动时间为 5 小时。甲方案把工作日延长到 11 小时，必要劳动时间与劳动强度不变。乙方案保持原来的 9 小时工作日。假定生产工人生活资料的有关部门普遍提高了生产率，使劳动力价值下降，必要劳动时间缩短为 4 小时。'],['材料二','工厂启用智能质检后漏检减少，同样工时内的合格品增加。质检设备会折耗，员工仍承担设备维护与异常处理。最初只有该厂率先使用，后来同类企业陆续采用。某采用智能系统的企业仍能取得利润。']],
+      prompts:[
+        ['判断甲、乙属于哪种剩余价值生产方法，计算原来和两种方案的剩余价值率。',[
+          '2 分｜甲为绝对剩余价值生产。必要劳动不变，工作日由 9 小时延长到 11 小时。',
+          '2 分｜乙为相对剩余价值生产。工作日不变，必要劳动由 5 小时缩至 4 小时。',
+          '2 分｜列出剩余价值率＝剩余劳动时间÷必要劳动时间×100%。',
+          '4 分｜原来（9－5）÷5＝80%，甲（11－5）÷5＝120%，乙（9－4）÷4＝125%。原结果 1 分，甲乙各 1.5 分。'
+        ],'专题五 PDF 第 93–100 页'],
+        ['区分材料二中的财富产出、旧价值转移与新价值形成，并分别分析率先采用、行业普及及企业获利。',[
+          '2 分｜漏检减少、合格品增加体现劳动生产率提高和使用价值产出增加。',
+          '2 分｜智能设备耗用时转移原有价值。联系维护或异常处理，说明生产中的活劳动才形成新价值。',
+          '2 分｜单厂率先提效，个别劳动时间可能低于社会必要劳动时间，可能获得超额剩余价值。',
+          '2 分｜若同类行业的普遍提效缩短社会必要劳动时间，单位商品价值量会下降。仅据本行业提效还不能判断必要劳动时间缩短。',
+          '2 分｜企业获得利润还涉及社会剩余价值的分配。按课件，平均利润来自对社会剩余价值的分配。'
+        ],'专题五 PDF 第 24–31、93–106 页']
+      ]
+    }
+  ]
+};
+const chainMockPaper = {
+  name:'逻辑链专项', theme:'第一章、剩余价值与 AI 易错点',
+  choice:[0,1,2,3,4,5,6,7,8,9], short:[0,1], materials:[0,1],
+  bank:chainMockBank, pointRubric:true
+};
 const mockRubrics = [
   ['short-0','简答第 1 题',10],['short-1','简答第 2 题',10],
   ['material-0','材料第 1 题',20],['material-1','材料第 2 题',20]
 ];
 
+const standardMockBank = {choices,shorts,materials};
+
+function mockPaper(id) {
+  return id === 'chain' ? chainMockPaper : mockPapers[id === 'b' ? 1 : 0];
+}
 function mockRecord(id) {
   const old = state.mockPapers[id];
   if (old && [old.answers,old.drafts,old.scores].every(value => value && typeof value === 'object')) return old;
   return (state.mockPapers[id] = {answers:{},drafts:{},scores:{},submitted:false});
 }
 function mockId(value) {
-  return value === 'b' ? 'b' : 'a';
+  return value === 'b' || value === 'chain' ? value : 'a';
 }
 function objectiveScore(paper,answers) {
-  return paper.choice.reduce((score,id) => score + (answers[id] === choices[id][3] ? 2 : 0),0);
+  const bank = paper.bank ?? standardMockBank;
+  return paper.choice.reduce((score,id) => score + (answers[id] === bank.choices[id][3] ? 2 : 0),0);
 }
 function mockStatus(paper,record) {
   if (!record.submitted) {
     const done = paper.choice.filter(id => Number.isInteger(record.answers[id])).length;
     const written = Object.values(record.drafts).filter(value => typeof value === 'string' && value.trim()).length;
-    return `<p id="mock-status" role="status">已选 ${done}/20 道单选 · 已写 ${written} 处主观题草稿</p>`;
+    return `<p id="mock-status" role="status">已选 ${done}/${paper.choice.length} 道单选 · 已写 ${written} 处主观题草稿</p>`;
   }
   const objective = objectiveScore(paper,record.answers);
   const marked = mockRubrics.filter(([key,,max]) => Number.isInteger(record.scores[key]) && record.scores[key] >= 0 && record.scores[key] <= max);
   const total = marked.reduce((sum,[key]) => sum + record.scores[key],objective);
-  const description = marked.length === mockRubrics.length ? '总自测分 ' + total + '/100' : '主观题自评 ' + marked.length + '/4 项';
-  return `<p id="mock-status" role="status"><strong>单选 ${objective}/40 分</strong> · ${description}</p>`;
+  const objectiveMax = paper.choice.length * 2;
+  const totalMax = objectiveMax + mockRubrics.reduce((sum,[,,max]) => sum + max,0);
+  const description = marked.length === mockRubrics.length ? '总自测分 ' + total + '/' + totalMax : '主观题自评 ' + marked.length + '/4 项';
+  return `<p id="mock-status" role="status"><strong>单选 ${objective}/${objectiveMax} 分</strong> · ${description}</p>`;
 }
-function mockChoiceRow(id,index,record) {
-  const [chapter,question,options,correct,reason,pages] = choices[id];
+function mockChoiceRow(entry,id,index,record) {
+  const [chapter,question,options,correct,reason,pages] = entry;
   const order = optionsOrder(id + 2000);
   return `<fieldset class="mock-choice">
     <legend>${index + 1}. ${question}</legend>
@@ -1733,24 +1818,23 @@ function mockTextarea(key,record,placeholder) {
   return `<label class="field-label" for="mock-${key}">作答草稿</label>
     <textarea id="mock-${key}" data-mock-draft="${key}" ${record.submitted ? 'readonly' : ''} placeholder="${placeholder}">${escapeHtml(record.drafts[key] ?? '')}</textarea>`;
 }
-function mockShortRow(id,index,record) {
-  const [chapter,question,points,pages] = shorts[id];
+function mockShortRow(entry,index,record,pointRubric) {
+  const [chapter,question,points,pages] = entry;
   const key = 'short-' + index;
   return `<article class="paper practice-item"><p class="eyebrow">简答第 ${index + 1} 题 · 10 分</p>
     <h3>${question}</h3>
     ${mockTextarea(key,record,'分条列关键点')}
-    ${record.submitted ? `<details class="answer"><summary>对照参考要点</summary>${shortPoints(points)}${sourceLine(chapter,pages)}</details>` : ''}
+    ${record.submitted ? `<details class="answer" ${pointRubric ? 'open' : ''}><summary>${pointRubric ? '对照得分点 · 10 分' : '对照参考要点'}</summary>${shortPoints(points)}${sourceLine(chapter,pages)}</details>` : ''}
   </article>`;
 }
-function mockMaterialRow(id,index,record) {
-  const sample = materials[id];
+function mockMaterialRow(sample,index,record,pointRubric) {
   return `<article class="paper practice-item"><p class="eyebrow">材料第 ${index + 1} 题 · 20 分</p>
     <h3>${sample.title}</h3>
     ${sample.excerpts.map(([title,body]) => `<div class="material-text"><h4>${title}</h4><p>${body}</p></div>`).join('')}
     ${sample.prompts.map(([question,points,source],part) => `<div class="mock-prompt">
-      <p><strong>第 ${part + 1} 问</strong> ${question}</p>
+      <p><strong>第 ${part + 1} 问${pointRubric ? ' · 10 分' : ''}</strong> ${question}</p>
       ${mockTextarea('material-' + index + '-' + part,record,'写出原理、材料依据和解释')}
-      ${record.submitted ? `<details class="answer"><summary>对照参考分析</summary>${shortPoints(points)}<p class="source">${source}</p></details>` : ''}
+      ${record.submitted ? `<details class="answer" ${pointRubric ? 'open' : ''}><summary>${pointRubric ? '对照得分点 · 10 分' : '对照参考分析'}</summary>${shortPoints(points)}<p class="source">${source}</p></details>` : ''}
     </div>`).join('')}
   </article>`;
 }
@@ -1761,15 +1845,17 @@ function mockScoreRows(record) {
 }
 function mockView(value) {
   const id = mockId(value);
-  const paper = mockPapers[id === 'a' ? 0 : 1];
+  const paper = mockPaper(id);
+  const bank = paper.bank ?? standardMockBank;
   const record = mockRecord(id);
   return `<nav class="pills" aria-label="选择模拟卷">
     <a href="#practice/mock/a" ${id === 'a' ? 'aria-current="page"':''}>A 卷</a>
     <a href="#practice/mock/b" ${id === 'b' ? 'aria-current="page"':''}>B 卷</a>
+    <a href="#practice/mock/chain" ${id === 'chain' ? 'aria-current="page"':''}>逻辑链专项</a>
   </nav>
   <section class="paper mock-header">
-    <p class="eyebrow">${paper.name} · 卷面 100 分</p><h2>${paper.theme}</h2>
-    <p>单选 20 题 × 2 分，简答 2 题 × 10 分，材料 2 题 × 20 分。</p>
+    <p class="eyebrow">${paper.name} · ${paper.choice.length * 2 + 60} 分</p><h2>${paper.theme}</h2>
+    <p>单选 ${paper.choice.length} 题 × 2 分，简答 2 题 × 10 分，材料 2 题 × 20 分。${paper.pointRubric ? '简答和材料的得分点在交卷后打开。' : ''}</p>
     ${mockStatus(paper,record)}
     <div class="actions">
       <button class="btn secondary" data-mock-jump="mock-single">跳到单选</button>
@@ -1780,15 +1866,15 @@ function mockView(value) {
   </section>
   <section class="block" id="mock-single" tabindex="-1">
     <div class="section-head"><div><h2>单项选择</h2><p>每题选一个最佳答案，交卷后显示解析。</p></div></div>
-    <div class="paper">${paper.choice.map((id,index) => mockChoiceRow(id,index,record)).join('')}</div>
+    <div class="paper">${paper.choice.map((id,index) => mockChoiceRow(bank.choices[id],id,index,record)).join('')}</div>
   </section>
   <section class="block" id="mock-short" tabindex="-1">
     <div class="section-head"><div><h2>简答题</h2><p>按要点分条作答。</p></div></div>
-    ${paper.short.map((id,index) => mockShortRow(id,index,record)).join('')}
+    ${paper.short.map((id,index) => mockShortRow(bank.shorts[id],index,record,paper.pointRubric)).join('')}
   </section>
   <section class="block" id="mock-material" tabindex="-1">
     <div class="section-head"><div><h2>材料分析题</h2><p>先点原理，从材料找证据，再解释这条证据怎样体现原理。</p></div></div>
-    ${paper.materials.map((id,index) => mockMaterialRow(id,index,record)).join('')}
+    ${paper.materials.map((id,index) => mockMaterialRow(bank.materials[id],index,record,paper.pointRubric)).join('')}
   </section>
   <section class="paper block" id="mock-end" tabindex="-1">
     <h2>${record.submitted ? '主观题自评' : '交卷'} </h2>
@@ -1801,7 +1887,7 @@ function mockView(value) {
 
 function currentMock() {
   const id = mockId(route().value);
-  return {id,paper:mockPapers[id === 'a' ? 0 : 1],record:mockRecord(id)};
+  return {id,paper:mockPaper(id),record:mockRecord(id)};
 }
 function updateMockStatus(paper,record) {
   document.querySelector('#mock-status').outerHTML = mockStatus(paper,record);
@@ -2038,7 +2124,7 @@ function materialView(id) {
   </div>`;
 }
 function practiceView(mode,value,summary) {
-  const titles = { choice:choices.length + ' 道单选自测，按专题或错题筛选。', multi:multiChoices.length + ' 道分章巩固题。按老师说明，期末卷面选择题为单选。', short:'按专题速记答题关键词，或闭卷写出要点。', material:'对照原理与材料，练习写出解释。', flash:'先自己复述，再翻卡核对。重点回练标成「还不熟」的题。', mock:'按原课堂记录编排。两套卷的答案和草稿分别保存。' };
+  const titles = { choice:choices.length + ' 道单选自测，按专题或错题筛选。', multi:multiChoices.length + ' 道分章巩固题。按老师说明，期末卷面选择题为单选。', short:'按专题速记答题关键词，或闭卷写出要点。', material:'对照原理与材料，练习写出解释。', flash:'先自己复述，再翻卡核对。重点回练标成「还不熟」的题。', mock:'可做原模拟卷或按逻辑链练专项，各卷独立保存作答。' };
   const tabNav = `<nav class="pills" aria-label="练习题型">${practiceTabs.map(([key,label]) => `<a href="#practice/${key}" ${key === mode ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
   const topic = chapterNumber(value);
   const views = {
@@ -2049,8 +2135,13 @@ function practiceView(mode,value,summary) {
     flash:() => flashView(topic),
     mock:() => mockView(value)
   };
-  const heading = mode === 'flash' ? '记忆卡' : mode === 'mock' ? '模拟卷' : '练习';
-  const mockNote = mode === 'mock' ? '<p class="note mock-format">本页模拟卷按原课堂记录的 20 道单选编排。12 月 14 日笔记记为 10 道，所列各题型只合计 80 分。<a href="#exam/format">查看分值对照</a></p>' : '';
+  const heading = mode === 'flash' ? '记忆卡' : mode === 'mock' ? (value === 'chain' ? '考前专项自测' : '模拟卷') : '练习';
+  let mockNote = '';
+  if (mode === 'mock') {
+    mockNote = value === 'chain'
+      ? '<p class="note mock-format">本卷 80 分是专项练习配分。主观题按得分点自评，正式考试题量另以老师通知为准。</p>'
+      : '<p class="note mock-format">A、B 卷按原课堂记录的 20 道单选编排。12 月 14 日笔记记为 10 道，所列各题型只合计 80 分。<a href="#exam/format">查看分值对照</a></p>';
+  }
   return pageHead(heading,titles[mode]) + tabNav + mockNote + views[mode]();
 }
 
