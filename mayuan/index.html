@@ -336,7 +336,16 @@ details[data-active="true"] .concept-body{padding-top:12px}
 @media(max-width:740px){.cram-cards{grid-template-columns:1fr}}
 .cram-subtitle{margin:18px 0 10px}
 .handwritten-note li+li{margin-top:7px}
-</style>
+
+.chain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.chain-section{min-width:0;scroll-margin-top:14px}
+.chain-priority p,.chain-clue p,.chain-steps p{margin-top:7px}
+.chain-phrase{color:var(--accent-dark);font-weight:700;margin-top:8px}
+.chain-steps{padding-left:1.3em;margin-top:16px}
+.chain-steps li+li{margin-top:19px;padding-top:14px;border-top:1px solid var(--line)}
+.chain-bridge{color:var(--muted)}
+.chain-steps .inline-link{display:inline-block;margin-top:6px}
+@media(max-width:800px){.chain-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <a class="skip" href="#content">跳到内容</a>
@@ -1177,7 +1186,7 @@ function examFormatComparison() {
 }
 function focusView() {
   return pageHead('不同老师的考前重点','根据补充的老师划重点记录整理。导论至第五章是复习主线，先抓哲学第一章、劳动价值论与剩余价值。') + `
-    <div class="actions cram-focus-actions"><a class="btn primary" href="#cram">打开考前速背</a><a class="btn secondary" href="#cram/templates">看大题答题模板</a></div>
+    <div class="actions cram-focus-actions"><a class="btn primary" href="#chain">看复习逻辑链</a><a class="btn secondary" href="#cram">打开考前速背</a><a class="btn secondary" href="#cram/templates">看大题答题模板</a></div>
     ${focusTiles()}
     <div class="block">${handwrittenNoteView()}</div>
     <section class="paper block"><h2>先背会这三条答题主线</h2>
@@ -1356,7 +1365,7 @@ function cramCards(cards, topic) {
 function cramView() {
   return pageHead('考前速背','第一章和剩余价值先背。每道简答先记关键词，再试着不看屏幕把各点说全。') + `
     <nav class="pills" aria-label="考前速背目录">
-      <a href="#cram/first">第一章简答</a><a href="#cram/surplus">剩余价值简答</a>
+      <a href="#chain">复习逻辑链</a><a href="#cram/first">第一章简答</a><a href="#cram/surplus">剩余价值简答</a>
       <a href="#cram/templates">大题模板</a><a href="#cram/ai">AI 易错点</a><a href="#cram/backup">第二、三章补背</a>
     </nav>
     <section id="cram-first" class="cram-section">
@@ -1406,6 +1415,66 @@ function cramView() {
     </section>
     ${cramBackupView()}
     <div class="actions"><a class="btn secondary" href="#focus">回看不同老师的重点</a><a class="btn secondary" href="#practice/flash/2">翻第一章记忆卡</a></div>`;
+}
+const reviewChains = [
+  {
+    id:'philosophy', title:'哲学线：从客观实际到社会历史', phrase:'实际 → 变化 → 认识 → 社会',
+    steps:[
+      ['物质与意识','物质决定意识，意识通过实践能动地反作用于客观世界。要从实际出发，把尊重客观规律和发挥主观能动性结合起来。',
+       '从客观实际出发以后，接着问事物之间怎样联系、事物怎样变化。','#cram/first'],
+      ['联系、发展与三大规律','联系抓客观性、普遍性、多样性、条件性。发展看新事物产生、旧事物灭亡。三大规律按“为什么变、怎样变、往哪变”背。',
+       '为什么变看矛盾。怎样变看量变与质变。往哪变看辩证否定和发展的前进性、曲折性。','#chapters/2/5'],
+      ['实践、认识与真理','实践是认识的来源、动力、目的，也是检验认识真理性的唯一标准。先从实践中的感性材料上升到理性认识，再回到实践检验和深化。真理有客观内容，也有具体的适用条件。',
+       '把从实际出发的方法用于社会历史，先看人们怎样生产和生活，再看相应观念与制度。','#cram/backup'],
+      ['社会存在与社会基本矛盾','社会存在决定社会意识，社会意识具有相对独立性并能动反作用于社会存在。两对基本矛盾是生产力与生产关系、经济基础与上层建筑，前者的运动会影响后者。',
+       '进入政经时，把视角缩到资本主义生产关系，问商品价值和资本增殖怎样形成。','#chapters/4']
+    ]
+  },
+  {
+    id:'economy', title:'政经线：从商品价值到剩余价值与 AI', phrase:'商品 → 价值 → 劳动力 → 剩余劳动 → AI',
+    steps:[
+      ['商品如何有价值','商品有使用价值和价值。具体劳动创造使用价值，抽象劳动形成商品价值，价值量由社会必要劳动时间决定。',
+       '商品价值的来源讲清后，追问一种特殊商品：劳动力的使用能产生多少新价值？','#chapters/5/1'],
+      ['劳动力如何使资本增殖','资本家购买劳动力。必要劳动创造相当于劳动力价值的价值，剩余劳动创造超过它的部分，这部分由资本家无偿占有。',
+       '要比较两种增加剩余价值的方法，先把工作日拆成“必要劳动时间＋剩余劳动时间”。','#chapters/5/5'],
+      ['绝对和相对剩余价值','必要劳动时间不变而延长工日，是绝对剩余价值生产。总工日不变而缩短必要劳动时间，是相对剩余价值生产。剩余价值率＝剩余劳动时间÷必要劳动时间。',
+       '题干说“上了 AI”时，先找工日、必要劳动时间、生产率中到底哪项变了。','#practice/material/' + surplusDrill],
+      ['AI 到底改变了什么','AI 能提高劳动生产率并增加使用价值产出。设备在使用中转移原有价值，活劳动创造新价值，剩余劳动创造剩余价值。利润取得还涉及社会剩余价值的分配。',
+       '本厂率先提效先看个别劳动时间和可能的超额剩余价值。行业普遍提效才看社会必要劳动时间。相对剩余价值还要看必要劳动时间是否缩短。','#cram/ai']
+    ]
+  }
+];
+
+const chainPrompts=[
+  ['调查数据、设计方案与实施','物质与意识','先写实际条件，再写主体怎样通过实践落实方案。'],
+  ['多处有问题、优先处理一项，随后由不稳变稳定','主要矛盾、量变与质变','指出最制约全局的因素，交代累积过程、达到的条件和性质变化。'],
+  ['试点、形成判断、推广、反馈','认识的两次飞跃','写实践怎样提供认识材料，再写新认识如何回到实践检验和修正。'],
+  ['生活条件改变、观念更新，或技术推动制度调整','社会存在与社会意识，或社会基本矛盾','观念题写决定与反作用。制度题先辨认生产力、生产关系、经济基础或上层建筑。'],
+  ['给出工日和必要劳动时间','剩余价值','先说来源，再算剩余劳动时间，判断绝对或相对，最后用剩余劳动时间除以必要劳动时间。'],
+  ['智能设备、产量、价值或利润','AI 与劳动价值论','区分使用价值产出、设备旧价值转移、活劳动创造新价值。涉及利润时再解释分配。']
+];
+function reviewChainView() {
+  return pageHead('马原复习逻辑链','先沿两条线复述，遇到材料题再按线索找原理。第一章和剩余价值优先。') + `
+    <nav class="pills" aria-label="复习逻辑链目录">
+      <a href="#chain/philosophy">哲学线</a><a href="#chain/economy">政经线</a><a href="#chain/answer">材料题定位</a>
+    </nav>
+    <section class="paper chain-priority">
+      <h2>考前怎么排顺序</h2>
+      <p><strong>先背第一章的物质与意识、联系发展和三大规律，再练剩余价值的来源、两种方法和计算。</strong> 接着补实践与真理、社会基本矛盾和 AI 易错点。教材导论与第五章基础概念用单选过一遍，教材第六、七章最后扫常识。</p>
+    </section>
+    <div class="chain-grid">${reviewChains.map(({id,title,phrase,steps}) => `
+      <section class="paper chain-section" id="chain-${id}"><h2>${title}</h2><p class="chain-phrase">${phrase}</p>
+      <ol class="chain-steps">${steps.map(([name,recite,bridge,href]) => `<li>
+        <h3>${name}</h3><p>${recite}</p><p class="chain-bridge">${bridge}</p><a href="${href}" class="inline-link">看对应讲解或练习</a>
+      </li>`).join('')}</ol></section>`).join('')}</div>
+    <section class="cram-section" id="chain-answer">
+      <div class="section-head"><div><h2>材料题看到什么，就往哪里找原理</h2>
+      <p>简答按题目分点写原理。材料题逐问写「原理 → 材料证据 → 解释」，把材料中的具体动作、条件或数字写进去。</p></div></div>
+      <div class="chain-grid">${chainPrompts.map(([clue,concept,approach]) => `<article class="paper chain-clue">
+        <h3>${clue}</h3><p class="chain-phrase">${concept}</p><p>${approach}</p>
+      </article>`).join('')}</div>
+      <div class="actions"><a class="btn primary" href="#cram/templates">看完整答题模板</a><a class="btn secondary" href="#cram">回考前速背</a></div>
+    </section>`;
 }
 const studyPlans = {
   20: {
@@ -1855,7 +1924,7 @@ function homeView() {
       <p class="eyebrow">马克思主义基本原理</p>
       <h1 id="page-title" tabindex="-1">马原期末复习</h1>
       <p class="hero-copy">考前先抓哲学第一章、劳动价值论和剩余价值大题，再过其他基本原理。</p>
-      <div class="actions"><a class="btn primary" href="#cram">考前速背</a><a class="btn secondary" href="#focus">看老师划的重点</a><a class="btn secondary" href="#chapters/2">开始专题复习</a><a class="btn secondary" href="#practice/choice">开始刷题</a></div>
+      <div class="actions"><a class="btn primary" href="#cram">考前速背</a><a class="btn secondary" href="#chain">复习逻辑链</a><a class="btn secondary" href="#focus">看老师划的重点</a><a class="btn secondary" href="#chapters/2">开始专题复习</a><a class="btn secondary" href="#practice/choice">开始刷题</a></div>
     </div>
     <div class="score">
       <div class="score-head"><h2>考前先练</h2></div>
@@ -2022,6 +2091,7 @@ function route() {
   const [tab,part,value,view] = location.hash.slice(1).split('/');
   if (tab === 'chapters') return { tab, topic:chapterNumber(part) || 1, concept:Number(value) || 0 };
   if (tab === 'map' || tab === 'focus') return { tab };
+  if (tab === 'chain') return { tab, chainSection:['philosophy','economy','answer'].includes(part) ? part : '' };
   if (tab === 'cram') return { tab, cramSection:['first','surplus','templates','ai','backup'].includes(part) ? part : '' };
   if (tab === 'plan') return { tab, minutes:Number(part) || 20 };
   if (tab === 'practice') return { tab, mode:practiceTabs.some(([key]) => key === part) ? part : 'choice', value, topic:chapterNumber(value), summary:view === 'summary' };
@@ -2034,12 +2104,13 @@ function render({ focus=false }={}) {
     if (link.dataset.tab === current.tab) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
-  const titles = {home:'马原期末复习',chapters:'专题复习',map:'思维导图',focus:'不同老师的考前重点',cram:'考前速背',plan:'按时间复习',practice:'练习',exam:'考试说明'};
+  const titles = {home:'马原期末复习',chapters:'专题复习',map:'思维导图',focus:'不同老师的考前重点',cram:'考前速背',chain:'马原复习逻辑链',plan:'按时间复习',practice:'练习',exam:'考试说明'};
   document.title = current.tab === 'home' ? titles.home : titles[current.tab] + ' · ' + titles.home;
   if (current.tab === 'chapters') main.innerHTML = chaptersView(current.topic);
   else if (current.tab === 'map') main.innerHTML = mapView();
   else if (current.tab === 'focus') main.innerHTML = focusView();
   else if (current.tab === 'cram') main.innerHTML = cramView();
+  else if (current.tab === 'chain') main.innerHTML = reviewChainView();
   else if (current.tab === 'plan') main.innerHTML = planView(current.minutes);
   else if (current.tab === 'practice') main.innerHTML = practiceView(current.mode,current.value,current.summary);
   else if (current.tab === 'exam') main.innerHTML = examView();
@@ -2054,6 +2125,7 @@ function render({ focus=false }={}) {
   else if (current.backup) document.querySelector('#study-backup').scrollIntoView({behavior:'instant'});
   else if (current.format) document.querySelector('#exam-format').scrollIntoView({behavior:'instant'});
   else if (current.cramSection) document.getElementById('cram-' + current.cramSection).scrollIntoView({behavior:'instant'});
+  else if (current.chainSection) document.getElementById('chain-' + current.chainSection).scrollIntoView({behavior:'instant'});
   else if (focus) {
     window.scrollTo({top:0,behavior:'instant'});
     document.querySelector('#page-title').focus({preventScroll:true});
