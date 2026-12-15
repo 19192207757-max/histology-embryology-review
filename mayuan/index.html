@@ -322,7 +322,18 @@ details[data-active="true"] .concept-body{padding-top:12px}
 .focus-hero-list a,.score-foot a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .focus-lines li+li{margin-top:8px}
 .mock-format{margin:0 0 14px}
-@media(max-width:740px){.focus-grid{grid-template-columns:1fr}}</style>
+@media(max-width:740px){.focus-grid{grid-template-columns:1fr}}
+.cram-section{margin-top:26px;scroll-margin-top:14px}
+.cram-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cram-card h3{margin-bottom:7px}
+.cram-cue{color:var(--accent-dark);font-weight:700;margin:0 0 5px}
+.cram-card li+li,.cram-template li+li{margin-top:6px}
+.cram-template+.cram-template{margin-top:14px}
+.cram-template h3+p{margin-top:10px}
+.cram-template dt{font-weight:700;margin:0 0 5px}
+.cram-template dd{margin:0 0 16px;color:var(--muted)}
+.cram-focus-actions{margin:0 0 16px}
+@media(max-width:740px){.cram-cards{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <a class="skip" href="#content">跳到内容</a>
@@ -1163,6 +1174,7 @@ function examFormatComparison() {
 }
 function focusView() {
   return pageHead('不同老师的考前重点','根据补充的老师划重点记录整理。导论至第五章是复习主线，先抓哲学第一章、劳动价值论与剩余价值。') + `
+    <div class="actions cram-focus-actions"><a class="btn primary" href="#cram">打开考前速背</a><a class="btn secondary" href="#cram/templates">看大题答题模板</a></div>
     ${focusTiles()}
     <section class="paper block"><h2>先背会这三条答题主线</h2>
       <ol class="focus-lines">
@@ -1181,6 +1193,139 @@ function focusView() {
       <p><a href="https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=65564e7f74ce561611bd988f">高教社 2023 年版教材目录</a></p>
     </section>
     <div class="actions"><a class="btn secondary" href="#exam/format">对照两份题型记录</a></div>`;
+}
+const cramFirst = [
+  ['哲学基本问题的两个方面是什么？','谁第一性 · 能否认识',[
+    '哲学的基本问题是思维和存在的关系问题。',
+    '第一方面是思维和存在何者为第一性，这是划分唯物主义和唯心主义的标准。',
+    '第二方面是思维能否正确认识存在，这是划分可知论和不可知论的标准。'
+  ],'4–13'],
+  ['怎样理解物质和意识的辩证关系？','物质决定 · 意识能动 · 实践是中介',[
+    '物质决定意识，意识是人脑对客观存在的能动反映。',
+    '意识具有能动作用，能认识世界，并通过指导实践改造世界。',
+    '尊重客观规律是发挥主观能动性的前提，发挥主观能动性有助于认识和利用客观规律。'
+  ],'39–64'],
+  ['世界为什么统一于物质？方法论要求是什么？','本原统一 · 多样发展 · 从实际出发',[
+    '世界是物质的世界，物质是世界的本原。自然界和人类社会具有客观物质性，意识统一于物质。',
+    '世界的物质统一性是多样性的统一，是运动、变化和发展中的统一。',
+    '坚持一切从实际出发、实事求是，在尊重客观规律的基础上开展实践。'
+  ],'55–64'],
+  ['怎样理解联系与发展？','联系四性 · 发展的实质 · 判断新事物',[
+    '联系是事物内部各要素之间和事物之间的相互影响、相互制约、相互作用，具有客观性、普遍性、多样性和条件性。',
+    '发展是前进的、上升的运动，其实质是新事物的产生和旧事物的灭亡。',
+    '新事物符合客观规律并具有生命力和发展前途。要用联系和发展的观点看问题。'
+  ],'91–113'],
+  ['矛盾的同一性、斗争性是什么？','依存转化 · 排斥对立 · 共同推动发展',[
+    '同一性指矛盾双方相互依存、相互贯通，并在一定条件下相互转化。',
+    '斗争性指矛盾双方相互排斥、相互对立。',
+    '同一性和斗争性相互联结，共同推动事物运动和发展。'
+  ],'122–133'],
+  ['矛盾的普遍性与特殊性有什么关系？','共性 · 个性 · 具体分析',[
+    '矛盾具有普遍性，存在于一切事物及其发展过程之中。',
+    '矛盾具有特殊性，不同事物及同一事物的不同阶段，各有具体矛盾。',
+    '普遍性寓于特殊性之中，并通过特殊性表现出来。坚持把一般原理同具体实际结合，具体问题具体分析。'
+  ],'134–144'],
+  ['主要矛盾和矛盾的主要方面怎样区分？','多对矛盾找一对 · 一对矛盾辨双方',[
+    '主要矛盾在多种矛盾中居支配地位，对事物发展起决定作用。',
+    '矛盾的主要方面在一对矛盾的双方中居支配地位。事物的性质主要由主要矛盾的主要方面决定。',
+    '坚持两点论和重点论统一，既把握全局，也抓住重点。'
+  ],'134–144'],
+  ['量变和质变有什么关系？','量变准备 · 质变结果 · 新质再积累',[
+    '量变是事物数量或程度等方面的渐进变化，质变是事物根本性质的变化。',
+    '量变是质变的必要准备，量变积累到一定程度并具备条件，会引起质变。',
+    '质变体现量变积累的结果，并为新一轮量变开辟道路。实践中要重视积累、把握适度，并在条件成熟时促成变化。'
+  ],'145–156'],
+  ['辩证否定的实质是什么？','自我否定 · 联系与发展 · 扬弃',[
+    '辩证否定是事物的自我否定，其根源在于事物内部矛盾。',
+    '辩证否定是事物发展的环节，也是新旧事物联系的环节。',
+    '辩证否定的实质是扬弃，既克服消极因素，又保留和改造积极因素。'
+  ],'157–172']
+];
+const cramEconomy = [
+  ['劳动价值论的核心要点是什么？','商品二因素 · 劳动二重性 · 价值量',[
+    '商品具有使用价值和价值两种因素，使用价值是价值的物质承担者。',
+    '生产商品的劳动具有二重性，具体劳动创造使用价值，抽象劳动形成商品价值。',
+    '商品价值量由生产商品的社会必要劳动时间决定。其他条件不变，部门劳动生产率提高，单位商品价值量下降。'
+  ],'10–31'],
+  ['劳动力商品的特殊性和剩余价值的来源是什么？','买的是劳动力 · 新价值分两段 · 剩余劳动',[
+    '资本家购买的是劳动力。劳动力商品使用价值的特殊性在于，它在使用中能创造超过劳动力自身价值的新价值。',
+    '雇佣工人的工作日分为必要劳动时间和剩余劳动时间。必要劳动创造相当于劳动力价值的价值，剩余劳动创造剩余价值。',
+    '剩余价值是雇佣工人创造的、超过劳动力价值并被资本家无偿占有的价值。'
+  ],'93–98'],
+  ['绝对剩余价值和相对剩余价值怎样区别？','工作日变不变 · 必要劳动缩不缩',[
+    '绝对剩余价值生产是在必要劳动时间不变时，延长工作日，进而延长剩余劳动时间。',
+    '相对剩余价值生产是在工作日长度不变时，缩短必要劳动时间，相对延长剩余劳动时间。',
+    '相对剩余价值生产通常依靠社会劳动生产率提高，使劳动力价值下降。两种方法都通过延长剩余劳动时间提高剩余价值率。'
+  ],'99–100'],
+  ['人工智能在财富生产和价值创造中起什么作用？','增产 · 转旧 · 人创新',[
+    '人工智能作为劳动资料能提高劳动生产率，增加使用价值的产出，是社会生产力进步的表现。',
+    '设备在使用中只把耗用的原有价值转移到产品中。生产商品的活劳动创造新价值，剩余价值来自雇佣工人的剩余劳动。',
+    '如果题目问人工智能行业为什么可以获得利润，应结合剩余价值的分配和平均利润来解释。'
+  ],'101–106']
+];
+const cramAiTraps = [
+  ['产量涨了，单位商品价值也涨了？','增产说的是财富和使用价值。如果部门普遍提效并缩短社会必要劳动时间，单位商品价值量反而下降。'],
+  ['设备越贵，创造的新价值越多？','设备折旧进入产品价值，属于原有价值转移。生产中的活劳动才创造新价值。'],
+  ['本厂率先采用 AI，就是相对剩余价值？','本厂个别劳动时间先缩短，可先分析可能获得的超额剩余价值。相对剩余价值的典型条件是工作日不变，劳动力价值下降，必要劳动时间缩短。'],
+  ['观察不到一线工人，就能推出整个生产过程没有活劳动？','要看题干是否还有操作、维护等实际劳动。若设定整个生产过程确无活劳动，按课件框架只有生产资料旧价值的转移。'],
+  ['AI 企业赚到利润，所以机器创造了剩余价值？','利润取得涉及社会剩余价值的分配。按课件，相关行业可通过平均利润分得社会生产的剩余价值。']
+];
+function cramCards(cards, topic) {
+  return `<div class="cram-cards">${cards.map(([question,cue,points,pages]) => `
+    <article class="paper cram-card"><h3>${question}</h3><p class="cram-cue">${cue}</p>
+    <ol>${points.map(point => `<li>${point}</li>`).join('')}</ol>${sourceLine(topic,pages)}</article>`).join('')}</div>`;
+}
+function cramView() {
+  return pageHead('考前速背','第一章和剩余价值先背。每道简答先记关键词，再试着不看屏幕把各点说全。') + `
+    <nav class="pills" aria-label="考前速背目录">
+      <a href="#cram/first">第一章简答</a><a href="#cram/surplus">剩余价值简答</a>
+      <a href="#cram/templates">大题模板</a><a href="#cram/ai">AI 易错点</a>
+    </nav>
+    <section id="cram-first" class="cram-section">
+      <div class="section-head"><div><h2>第一章可直接背的简答</h2><p>教材第一章对应本站专题二。先背物质与意识、矛盾分析、量变质变三组。</p></div></div>
+      ${cramCards(cramFirst,2)}
+    </section>
+    <section id="cram-surplus" class="cram-section">
+      <div class="section-head"><div><h2>劳动价值论与剩余价值简答</h2><p>先回答价值从哪来，再回答为什么会有超过劳动力价值的部分。</p></div></div>
+      ${cramCards(cramEconomy,5)}
+    </section>
+    <section id="cram-templates" class="cram-section">
+      <div class="section-head"><div><h2>大题答题模板</h2><p>可先背句式，上卷时把方括号换成材料里的证据，按实际设问取用。</p></div></div>
+      <article class="paper cram-template">
+        <h3>第一章材料题 · 原理、证据、分析</h3>
+        <ol>
+          <li><strong>写原理</strong>。物质决定意识，意识能动地反作用于客观世界。发挥主观能动性必须以尊重客观规律为前提。</li>
+          <li><strong>扣材料</strong>。材料中存在的［具体条件或限制］是客观实际。［主体］先通过［调查］掌握条件，再制定［方案］，并通过［实践行动］改变现实。</li>
+          <li><strong>按问法收束</strong>。若问为何优先处理某项问题，指出［主矛盾］对全局的作用及要兼顾的其他因素。若问效果为何发生性质变化，指出［积累过程］、［达到的条件］和［性质变化］。</li>
+        </ol>
+        <details class="answer"><summary>看一段可照着写的示范</summary>
+          <p>物质决定意识，方案应以客观条件为依据。材料中老管段口径不足、宿舍高峰期欠压是实际情况，所以施工团队先测压力和用水需求，再制定方案。意识通过实践反作用于现实，分段更换管线和持续监测使改造方案落实。优先处理制约供水的老管段体现抓主要矛盾，改造积累到一定规模后由持续欠压转为稳定供水，体现量变达到一定程度引起质变。</p>
+        </details><p class="source">专题二 PDF 第 39–64、122–156 页。<a href="#practice/material/${philosophyDrill}">去做第一章材料专项</a></p>
+      </article>
+      <article class="paper cram-template">
+        <h3>剩余价值大题 · 定义、分段、判方法、列算式</h3>
+        <ol>
+          <li><strong>先给定义</strong>。剩余价值是雇佣工人创造的、超过劳动力价值并被资本家无偿占有的价值。</li>
+          <li><strong>解释产生</strong>。劳动力的使用能创造超过自身价值的新价值。工作日中，必要劳动创造相当于劳动力价值的价值，剩余劳动创造剩余价值。</li>
+          <li><strong>判材料</strong>。［甲］在必要劳动时间不变时延长了工作日，属于绝对剩余价值生产。［乙］在工作日不变时缩短了必要劳动时间，属于相对剩余价值生产。</li>
+          <li><strong>题目给数字就列式</strong>。剩余劳动时间＝工作日总时长－必要劳动时间。剩余价值率 m′＝m/v＝剩余劳动时间÷必要劳动时间，结果写为百分数。</li>
+        </ol>
+        <details class="answer"><summary>计算示范 · 8 小时变 10 小时，与 4 小时变 3 小时</summary>
+          <p>原来工作日 8 小时，必要劳动 4 小时，剩余价值率为（8－4）÷4＝100%。甲把工作日延长为 10 小时，必要劳动仍为 4 小时，剩余价值率为（10－4）÷4＝150%。乙保持 8 小时工作日，必要劳动降到 3 小时，剩余价值率为（8－3）÷3≈166.7%。</p>
+        </details><p class="source">专题五 PDF 第 93–100 页。<a href="#practice/material/${surplusDrill}">去做剩余价值大题专项</a></p>
+      </article>
+      <article class="paper cram-template">
+        <h3>AI 材料题 · 先写能做什么，再写价值从哪里来</h3>
+        <p>材料中的［智能设备］通过［减少等待、降低次品率等］提高劳动生产率，使［具体产品］的使用价值产出增加。设备折耗所体现的是把生产资料的原有价值转移到产品中。［材料中的实际劳动］创造新价值，其中超出劳动力价值的部分形成剩余价值。若设问涉及企业利润，再说明获得利润还要分析社会剩余价值的分配。</p>
+        <p class="source">专题五 PDF 第 101–106 页。<a href="#chapters/5/6">回看课件原理</a></p>
+      </article>
+    </section>
+    <section id="cram-ai" class="cram-section">
+      <div class="section-head"><div><h2>人工智能易错点</h2><p>先辨认设问问的是产量、商品价值、剩余价值还是利润。</p></div></div>
+      <div class="paper cram-template"><dl>${cramAiTraps.map(([prompt,fix]) => `<dt>${prompt}</dt><dd>${fix}</dd>`).join('')}</dl>
+        <p class="source">参考专题五 PDF 第 24–31、93–106 页。</p></div>
+    </section>
+    <div class="actions"><a class="btn secondary" href="#focus">回看不同老师的重点</a><a class="btn secondary" href="#practice/flash/2">翻第一章记忆卡</a></div>`;
 }
 const studyPlans = {
   20: {
@@ -1630,7 +1775,7 @@ function homeView() {
       <p class="eyebrow">马克思主义基本原理</p>
       <h1 id="page-title" tabindex="-1">马原期末复习</h1>
       <p class="hero-copy">考前先抓哲学第一章、劳动价值论和剩余价值大题，再过其他基本原理。</p>
-      <div class="actions"><a class="btn primary" href="#focus">看老师划的重点</a><a class="btn secondary" href="#chapters/2">开始专题复习</a><a class="btn secondary" href="#practice/choice">开始刷题</a></div>
+      <div class="actions"><a class="btn primary" href="#cram">考前速背</a><a class="btn secondary" href="#focus">看老师划的重点</a><a class="btn secondary" href="#chapters/2">开始专题复习</a><a class="btn secondary" href="#practice/choice">开始刷题</a></div>
     </div>
     <div class="score">
       <div class="score-head"><h2>考前先练</h2></div>
@@ -1796,6 +1941,7 @@ function route() {
   const [tab,part,value,view] = location.hash.slice(1).split('/');
   if (tab === 'chapters') return { tab, topic:chapterNumber(part) || 1, concept:Number(value) || 0 };
   if (tab === 'map' || tab === 'focus') return { tab };
+  if (tab === 'cram') return { tab, cramSection:['first','surplus','templates','ai'].includes(part) ? part : '' };
   if (tab === 'plan') return { tab, minutes:Number(part) || 20 };
   if (tab === 'practice') return { tab, mode:practiceTabs.some(([key]) => key === part) ? part : 'choice', value, topic:chapterNumber(value), summary:view === 'summary' };
   if (tab === 'exam') return { tab, sources:part === 'sources', backup:part === 'backup', format:part === 'format' };
@@ -1807,11 +1953,12 @@ function render({ focus=false }={}) {
     if (link.dataset.tab === current.tab) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
-  const titles = {home:'马原期末复习',chapters:'专题复习',map:'思维导图',focus:'不同老师的考前重点',plan:'按时间复习',practice:'练习',exam:'考试说明'};
+  const titles = {home:'马原期末复习',chapters:'专题复习',map:'思维导图',focus:'不同老师的考前重点',cram:'考前速背',plan:'按时间复习',practice:'练习',exam:'考试说明'};
   document.title = current.tab === 'home' ? titles.home : titles[current.tab] + ' · ' + titles.home;
   if (current.tab === 'chapters') main.innerHTML = chaptersView(current.topic);
   else if (current.tab === 'map') main.innerHTML = mapView();
   else if (current.tab === 'focus') main.innerHTML = focusView();
+  else if (current.tab === 'cram') main.innerHTML = cramView();
   else if (current.tab === 'plan') main.innerHTML = planView(current.minutes);
   else if (current.tab === 'practice') main.innerHTML = practiceView(current.mode,current.value,current.summary);
   else if (current.tab === 'exam') main.innerHTML = examView();
@@ -1825,6 +1972,7 @@ function render({ focus=false }={}) {
   } else if (current.sources) document.querySelector('#exam-sources').scrollIntoView({behavior:'instant'});
   else if (current.backup) document.querySelector('#study-backup').scrollIntoView({behavior:'instant'});
   else if (current.format) document.querySelector('#exam-format').scrollIntoView({behavior:'instant'});
+  else if (current.cramSection) document.getElementById('cram-' + current.cramSection).scrollIntoView({behavior:'instant'});
   else if (focus) {
     window.scrollTo({top:0,behavior:'instant'});
     document.querySelector('#page-title').focus({preventScroll:true});
