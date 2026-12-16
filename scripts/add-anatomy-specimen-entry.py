@@ -37,3 +37,6 @@ insert(site/'anatomy/review.js','href="specimen/"',anchor,card+'\n'+anchor)
 # Add the December study collection after assembling course links.
 import runpy
 runpy.run_path("review-dec15/install.py")
+
+# The new directory and shared navigation are additive.
+runpy.run_path("hub/assemble.py")
