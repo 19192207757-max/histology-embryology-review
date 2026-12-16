@@ -33,3 +33,7 @@ card = '''      '<section class="finals-entry"><div><h2>Specimen practice ' + zh
       zh("按章看整图与局部，练辨认、拼写和错词，也可做限时模拟。") +
       '</p></div><a class="button" href="specimen/">Open specimen practice ' + zh("打开标本实训") + '</a></section>' +'''
 insert(site/'anatomy/review.js','href="specimen/"',anchor,card+'\n'+anchor)
+
+# Add the December study collection after assembling course links.
+import runpy
+runpy.run_path("review-dec15/install.py")
