@@ -43,7 +43,7 @@ function home(){
  ${title?`<section class="line box resume"><div class="stretch"><small>上次学到</small><b>${esc(title.slice(0,45))}</b></div>${elink(external?url(bases[last.s]+last.hash):slug(a),'继续复习 →','')}</section>`:''}
  ${heart('选择课程','选一科，从第一章开始或接着学')}
  <div class="courses">${sids.map(s=>`<a class="course" href="${courseLink(s)}"><i class="ico" style="--bg:${colors[s][0]};--color:${colors[s][1]}">${ico(s)}</i><span class="arrow">↗</span><b>${names[s]}</b><small>${captions[s]}</small></a>`).join('')}</div>
- ${heart('复习工具')}<div class="tools"><a href="#mine/history">最近看过</a><a href="#library">查原始资料</a><a href="../connections/">跨科联系</a><a href="https://19192207757-max.github.io/qwerty-medical-english/">医学英语打字 ↗</a><a href="#all">原版完整目录 →</a></div>`
+ ${heart('复习工具')}<div class="tools"><a href="../atlas/">组胚识图全册 · 逐图词根</a><a href="#mine/history">最近看过</a><a href="#library">查原始资料</a><a href="../connections/">跨科联系</a><a href="https://19192207757-max.github.io/qwerty-medical-english/">医学英语打字 ↗</a><a href="#all">原版完整目录 →</a></div>`
 }
 const groups=['讲解','图解','练习','资料']
 const classOf=k=>['自测','原题','识图'].includes(k)?'练习':['课件','资料'].includes(k)?'资料':k==='图解'?'图解':'讲解'
