@@ -156,7 +156,7 @@ function exportData(){
  if(nativeApp)return MedlexNative.exportProgress(data);
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='medlex-atlas-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
-function render(){lab.leave();
+function render(){leaveReader();lab.leave();
  document.body.classList.remove('typing');closeModal();window.scrollTo(0,0);$('toast').hidden=true;
  [route,...params]=location.hash.slice(1).split('/');
  if(route==='learn'&&!params[0])return navigate(bookmark(),true);
@@ -186,11 +186,9 @@ document.addEventListener('click',e=>{
   case 'notebook':return navigate('book');
   case 'star':return star(arg,action);
   case 'pin':toggle('pins',arg);if(route==='book')return render();action.textContent=active(st.pins,arg)?'★':'☆';return;
-  case 'prev':return turn(-1);
-  case 'next':return turn(1);
+  case 'fullPrev':case 'prev':return turn(-1);
+  case 'fullNext':case 'next':return turn(1);
   case 'plus':case 'minus':case 'reset':case 'expand':case 'retryImg':return zoomControl(act);
-  case 'cover':st.cover=!st.cover;save();$('expl').open=!st.cover;
-   Array.from($('choose').options).forEach((o,j)=>o.textContent=(j+1)+' · '+o.value+(st.cover?'':'  '+rowMap[o.value][3]));action.textContent=st.cover?'默认先想':'默认展开';return toast(st.cover?'以后先看图，再手动展开答案':'以后看图时自动展开讲解');
   case 'compare':return compare(arg);
   case 'scheme':{
    const key=Object.keys(schemes).find(x=>x.split(' ').includes(arg));
@@ -220,6 +218,7 @@ document.addEventListener('keydown',e=>{
  if(!$('overlay').hidden){if(e.key==='Escape')closeModal();return}
  if(e.key==='Escape'&&$('frame')&&$('frame').classList.contains('max'))zoomControl('expand');
  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.isComposing)return;
+ if(route==='learn'&&e.code==='Space'&&!e.repeat&&e.target.tagName!=='BUTTON'&&$('flip32')){e.preventDefault();$('flip32').click();return}
  if(route==='learn'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}
 });
 window.addEventListener('hashchange',render);

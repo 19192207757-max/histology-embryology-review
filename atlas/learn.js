@@ -286,7 +286,8 @@ function launchChapter(c,filter='all'){
  if(!list.length){toast('此范围暂无图片，请选择其他来源');return}
  navigate('learn/'+list[0][1]+'/'+filter,true)
 }
-let turn=()=>{};
+let stayFull=false;
+let leaveReader=()=>{},turn=()=>{};
 function compare(k){
  const r=rowMap[k],c=r[0],group=pages(c);
  const match={L38:'T39',L39:'T39',T39:'L39',T40:'T41',T41:'T40',L40:'L42',L41:'A34',L42:'L40',A33:'A34',A34:'A33',A32:'T40',T44:'T45',A28:'T99',L37:'T39',L13:'T20',A31:'A32',A38:'T43',B33:'T43',B14:'B15',A46:'A45',B26:'A45',M4:'T85',F4:'T88',F5:'T88',F7:'T89',F9:'T89',F10:'T90',F11:'T107',L55:'T61',B4:'T106',B6:'T106',B5:'B3',T81:'T106',T82:'T106',T106:'T82',L7:'T82',L10:'B17',L17:'A15',L34:'L36',L35:'L36',L36:'L34',A21:'A22',A22:'A21',A23:'A24',A24:'A23',L45:'L48',L46:'L48',L48:'L45',L52:'L59',L59:'L52',A40:'A43',A43:'A40'};
@@ -307,42 +308,129 @@ function study(){
  const list=pages(c,f), n=list.indexOf(r);
  st.bookmark={k,f,at:Date.now()};st.seen[k]=Date.now();save();
  turn=delta=>{
-  if(!list[n+delta])return navigate('lex/'+c);
+  if(!list[n+delta])return;
+  stayFull=$('frame').classList.contains('max');
   navigate('learn/'+list[n+delta][1]+'/'+f,true);
  };
  let options={};list.forEach((x,i)=>options[x[1]]=(i+1)+' · '+x[1]+(st.cover?'':'  '+x[3]));
- el.innerHTML=`<section class="toolbar line">
- ${select('chap',chapterMap,c,'章节') }${select('source',labels,f,'图源') }${select('choose',options,k,'选图')}
- ${btn('star:'+k,active(st.stars,k)?'★ 已标记':'☆ 标记','star')}${link('lex/'+c,'章末词表','soft')}
- </section>
- ${(rev.review30.includes(k)||f==="audit"||f==="partial"||f==="pending")?atlasFeedback.entry(k):""}
- <div class="studygrid">
- <div class="left">
- ${stageHTML(k)}
- <div class="pager line">${btn('prev','← 上一张','lite',n?'':'disabled')}<div><b>${n+1} / ${list.length}</b><small>${info[k[0]]} · ${k}</small></div>${btn('next',n===list.length-1?'章末词表 →':'下一张 →','primary')}</div>
- <div class="progress"><i style="width:${100*(n+1)/list.length}%"></i></div>
- <div class="line under">${btn('compare:'+k,'双图对照','bare')}<small>双击放大</small>${btn('cover',st.cover?'默认先想':'默认展开','bare')}</div>
+const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
+ const [,obs,,focus]=rev.data[id];
+ const warning=pending.includes(k)?'待核 · 仅供观察':rev.localCheck[k]?'局部待核 · '+rev.localCheck[k]:'';
+ const question=r[6]||'先定位，再说出结构、依据和英文名。';
+ const feedback=rev.review30.includes(k)||['audit','partial','pending'].includes(f)?atlasFeedback.entry(k):'';
+ const detail=()=>`${feedback}<div class="line">${valid(r)?btn('this:'+k,'自测这张图','soft'):link('practice/'+(c+1),'本章自测','soft')}${link('lex/'+c,'章末词表','bare')}</div><h3>${enc(question)}</h3>${explain(r)}`;
+ el.innerHTML=`<div class="reader32${bookPage?' paper32':''}">
+ <section class="toolbar">${select('chap',chapterMap,c,'章节')}${select('source',labels,f,'图源')}${select('choose',options,k,'选图')}
+ ${btn('star:'+k,active(st.stars,k)?'★ 已标记':'☆ 标记',active(st.stars,k)?'star marked32':'star')}${link('lex/'+c,'词表','soft')}</section>
+ <div class="spread32">
+ <div class="left">${stageHTML(k)}</div>
+ ${bookPage?'':`<article class="panel answer">
+ <div class="line readHead"><b id="readTitle"></b><button id="deep32" class="soft">完整讲解</button></div>
+ <div id="recall32"></div>
+ <details id="expl" ${st.cover?'':'open'}><summary>讲解</summary><div id="detail32"></div></details>
+ <div class="line step32"><span id="count32"></span><div>${btn('cover',st.cover?'每张先遮住':'每张先展开','bare')}<button id="batch32" class="soft">换组</button></div></div>
+ </article>`}
  </div>
- <article class="panel answer">
- <div class="line"><span class="tag">${pending.includes(k)?'待核':rev.localCheck[k]?'局部待核':rev.audit[k]?(rev.audit[k].status==='已核'?'已核图示':rev.audit[k].status):checkedKeys.includes(k)?'已核题干':'主题参考'}</span>
- ${valid(r)?btn('this:'+k,risky[k]?'单图练习 · 图内有提示':'自测这张图 →','bare'):link('practice/'+(c+1),'本章自测 →','bare')}</div>
- <h3>${enc(r[6]||'先定位，再说出结构、依据和英文名。')}</h3>
- <details id="expl" ${st.cover?'':'open'}><summary>查看答案与鉴别</summary>${explain(r)}</details>
- <div class="line">${link('practice/'+(c+1),'本章盲测','primary') }${link('lex/'+c,'看词表','soft')}</div>
- </article></div>`;
+ <div class="progress"><i style="width:${100*(n+1)/list.length}%"></i></div>
+ <div class="dock32">
+ ${btn('prev','← 上一张','lite',n?'':'disabled')}
+ <b>${n+1} / ${list.length}</b>
+ <button class="soft" id="flip32"></button>
+ ${btn('compare:'+k,'对照','bare')}
+ ${btn('next',last?'已到末张':'下一张 →','primary',last?'disabled':'')}
+ </div></div>`;
+ let revealed=!st.cover,deep=false,group=0,batches=[],sheet=$('recall32');
+ const flip=$('flip32'),wrap=el.firstElementChild;
+ const original=checkedKeys.includes(k)&&!pending.includes(k)?r[7].slice(0,r[8]):[];
+ const cards32=[],seen=new Set();
+ function add32(z,en,label){
+  if(!label&&seen.has(en.toLowerCase()))return;
+  seen.add(en.toLowerCase());
+  cards32.push(`<div class="item32"><b>${label?'<em>'+enc(label)+'</em> ':''}${enc(z)}</b><span lang="en">${enc(en)}</span></div>`)
+ }
+ if(!bookPage){
+  original.forEach(([label,z,en])=>add32(z,en,label||'原题'));
+  focus.forEach(w=>add32(wordMap[w][0],wordMap[w][1],''));
+  if(!cards32.length)add32(r[3],r[4]||'','');
+ }
+ function paint32(){
+  if(bookPage){flip.textContent='查看讲解';return}
+  flip.textContent=revealed?'遮住答案':'看答案';
+  $('deep32').textContent=deep?'返回速背':'完整讲解';
+  $('readTitle').textContent=!revealed?'看图回忆':deep?'逐图精读':r[3];
+  $('readTitle').title=$('readTitle').textContent;
+  $('expl').hidden=!deep;$('expl').open=revealed;
+  sheet.hidden=deep;
+  $('batch32').hidden=deep||!revealed||batches.length<2;
+  $('count32').textContent=deep?k:!revealed?'先想英文':(warning?'待核 · ':'')+(batches.length>1?'第 '+(group+1)+' / '+batches.length+' 组':'本图考点');
+  if(deep){
+   if(!$('detail32').childElementCount)$('detail32').innerHTML=detail();
+   $('expl').scrollTop=0;
+  }else sheet.innerHTML=revealed?(batches[group]||''):`<p>${enc(question)}</p>`;
+  Array.from($('choose').options).forEach((o,j)=>o.textContent=(j+1)+' · '+o.value+(!revealed||st.cover?'':'  '+rowMap[o.value][3]));
+ }
+ function fit32(){
+  if(bookPage||!sheet.isConnected||deep||!revealed)return;
+  const chunks=cards32.slice();
+  if(warning)chunks.unshift('<p class="warn">'+enc(warning)+'</p>');
+  if(obs)chunks.push('<p><b>看图定位</b>　'+enc(obs)+'</p>');
+  sheet.innerHTML='';batches=[];
+  for(const line of chunks){
+   sheet.insertAdjacentHTML('beforeend',line);
+   if(sheet.lastElementChild.tagName==='P'&&sheet.lastElementChild.offsetHeight>sheet.clientHeight&&sheet.clientHeight>=60){
+    const text=sheet.lastElementChild.textContent;sheet.lastElementChild.remove();
+    if(sheet.childElementCount){batches.push(sheet.innerHTML);sheet.innerHTML=''}
+    const part=document.createElement('p');sheet.appendChild(part);
+    for(const char of text){
+     const prev=part.textContent;part.textContent+=char;
+     if(prev&&part.offsetHeight>sheet.clientHeight){batches.push('<p>'+enc(prev)+'</p>');part.textContent=char}
+    }
+   }
+   if(sheet.children.length>1&&sheet.scrollHeight>sheet.clientHeight+1){
+    const tail=sheet.lastElementChild;tail.remove();batches.push(sheet.innerHTML);sheet.innerHTML='';sheet.appendChild(tail)
+   }
+  }
+  if(sheet.childElementCount)batches.push(sheet.innerHTML);
+  group=Math.min(group,batches.length-1);paint32();sheet.scrollTop=0
+ }
+ flip.onclick=()=>{
+  if(bookPage)return modal(detail());
+  revealed=!revealed;deep=false;group=0;paint32();fit32()
+ };
+ if(!bookPage){
+  $('batch32').onclick=()=>{group=(group+1)%batches.length;paint32();sheet.scrollTop=0};
+  $('deep32').onclick=()=>{deep=!deep;revealed=true;paint32();fit32()};
+ }
+ wrap.querySelectorAll('[data-do="cover"]').forEach(b=>{
+  b.onclick=e=>{e.stopPropagation();st.cover=!st.cover;save();b.textContent=st.cover?'每张先遮住':'每张先展开';revealed=!st.cover;deep=false;group=0;paint32();fit32()}
+ });
+ paint32();
+ const size32=()=>{
+  if(!wrap.isConnected)return;
+  const tabs=$('tabs'),bottom=getComputedStyle(tabs).position==='fixed'?tabs.getBoundingClientRect().height:0;
+  wrap.style.height=Math.max(220,window.innerHeight-wrap.getBoundingClientRect().top-bottom-6)+'px';
+  fit32()
+ };
+ size32();requestAnimationFrame(size32);
+ window.addEventListener('resize',size32);
+ leaveReader=()=>{window.removeEventListener('resize',size32);leaveReader=()=>{}};
+
  $('chap').onchange=e=>launchChapter(+e.target.value);
  $('source').onchange=e=>{launchChapter(c,e.target.value);e.target.value=f};
  $('choose').onchange=e=>navigate('learn/'+e.target.value+'/'+f,true);
  setupStage();
+ const frame=$('frame');
+ frame.insertAdjacentHTML('beforeend',`<div class="fullTurn">${btn('fullPrev','←','bare',n?'aria-label="上一张"':'disabled')}<span>${n+1} / ${list.length}</span>${btn('fullNext','→','bare',last?'disabled':'aria-label="下一张"')}</div>`);
+ if(stayFull){stayFull=false;zoomControl('expand')}
  if(list[n+1]&&!(navigator.connection&&navigator.connection.saveData)){
   const shown=$('micro'),later=()=>{if(shown.isConnected){let next=new Image();next.fetchPriority='low';next.decoding='async';next.src=list[n+1][1]+'.jpg'}};
   if(shown.complete)later();else shown.addEventListener('load',later,{once:true})
  }
 }
 function star(k,node){
- toggle('stars',k);node.textContent=active(st.stars,k)?'★ 已标记':'☆ 标记';
+ toggle('stars',k);node.classList.toggle('marked32',active(st.stars,k));node.textContent=active(st.stars,k)?'★ 已标记':'☆ 标记';
  if(route==='learn'&&params[1]==='star'&&!active(st.stars,k)){
-  let r=pages(0,'star')[0];navigate(r?'learn/'+r[1]+'/star':'book',true)
+  toast('已取消标记，保留当前图片')
  }
  if(route==='book')render()
 }
