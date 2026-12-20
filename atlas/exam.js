@@ -12,7 +12,11 @@ const select=(id,label,list,sel=0)=>`<label>${label}<select id="x${id}">${list.m
 const modeName=a=>a.kind==='真题变式'?'AI Generated Practice · 真题变式':a.kind
 const jump=(id,text,cls='soft')=>`<button class="${cls}" data-ex="${id}">${enc(text)}</button>`
 const entry=()=>link('exam',state.open?'继续识图考试 →':'开始考试 →','primary examEntry')
-function setup(){
+function rememberScreen(screen,r){
+ if(route==='exam')history.replaceState({atlasExam:screen,at:r&&r.at,index:r&&r.i},'',location.href)
+}
+function setup(restoreOptions=true){
+ rememberScreen('setup')
  const errors=db.filter(bad)
  el.innerHTML=`<section class="paperX panel"><div class="line"><h1>组胚识图考试</h1>${link('today','返回复习','bare')}</div>
  <p class="muted">英文作答 · 交卷后看解析。原题保留卷面标记，变式和模拟题另行标明。</p>
@@ -32,7 +36,13 @@ function setup(){
  <div class="line">${jump('start','开始考试','primary')}${jump('wrong','错题本 · '+errors.length)}</div>
  <div id="xhistory"></div></section>`
  $('xmode').onchange=()=>{}
- for(const e of el.querySelectorAll('select,input'))e.oninput=refresh
+ const fields=Array.from(el.querySelectorAll('select,input'));
+ const prefsKey='examOptions:'+ (params[0]||'normal');
+ const prefs=restoreOptions&&trail.get(prefsKey);
+ for(const e of fields){
+  if(prefs&&prefs[e.id]!=null)e.value=prefs[e.id];
+  e.oninput=()=>{const options={};for(const f of fields)options[f.id]=f.value;trail.put(prefsKey,options);refresh()}
+ }
  refresh()
  $('xhistory').innerHTML='<h3>最近试卷</h3>'+state.papers.map((r,i)=>jump('report:'+i,new Date(r.at).toLocaleString()+' · '+r.score+' 分','chip')).join('')
 }
@@ -124,7 +134,7 @@ function tick(){
  if($('xclock'))$('xclock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 }
 function show(r=state.open,graded=false){
- clearInterval(clock);live=r
+ clearInterval(clock);live=r;rememberScreen(graded?'graded':'open',r)
  let part=r.paper[r.i],a=by[part[0]]
  el.innerHTML=`<div class="line quizhead"><b>${graded?'解析':'识图考试'}　${r.i+1} / ${r.paper.length}</b><b id="xclock">${graded?r.score+' 分':r.end?'':'不限时'}</b>${jump(graded?'summary':'pause',graded?'成绩报告':'离开 · 计时继续','bare')}</div>
  <div class="studygrid"><div class="left" id="xpic"></div><div class="panel paperX"><small>${modeName(a)} · ${a.image_type}</small>
@@ -160,6 +170,7 @@ function finish(){
  state.papers.unshift(r);state.papers.length=Math.min(15,state.papers.length);delete state.open;save();report(r)
 }
 function report(r){
+ rememberScreen('report',r)
  live=r;let rows=[].concat(...r.paper).map(id=>by[id]),wrong=rows.filter(a=>!exact(a,r.answers[a.question_id]||''))
  function breakdown(key){
   const names=[...new Set(rows.map(key))]
@@ -185,6 +196,7 @@ function report(r){
  <h3>疑似拼写错误 · 仍按错答计</h3><p>${near.map(a=>enc(r.answers[a.question_id]+' → '+a.target_name_en)).join('、')||'暂无'}</p><h3>错答与英文拼写核对</h3>${wrong.map(a=>jump('go:'+r.paper.findIndex(p=>p.includes(a.question_id)),(r.answers[a.question_id]||'未答')+' → '+a.target_name_en,'chip')).join('')||'全部正确'}</article>`;window.scrollTo(0,0)
 }
 function book(){
+ rememberScreen('wrong')
  el.innerHTML=`<div class="panel paperX"><h1>识图考试错题本</h1><p>按章节、术语或题源筛选重做，答对后移出。</p>${jump('retry','只考错题','primary')} ${jump('pause','组卷设置')}
  ${db.filter(bad).map(a=>`<p>${enc(names[a.chapter])} · ${enc(a.target_name_cn)} · ${enc(a.target_name_en)} ×${state.log[a.question_id].miss} ${jump('focus:'+a.question_id,'练同类','chip')}</p>`).join('')||'<p>暂无错题</p>'}</div>`
 }
@@ -195,7 +207,7 @@ document.addEventListener('click',e=>{
  if(act==='resume')show()
  if(act==='wrong')book()
  if(act==='pause'||act==='retry'||act==='focus'){clearInterval(clock);
-  setup()
+  setup(act==='pause')
   if(act==='retry')$('xmode').value='7'
   if(act==='focus')$('xfocus').value=by[x].target_name_en
   refresh();window.scrollTo(0,0)
@@ -206,5 +218,10 @@ document.addEventListener('click',e=>{
  if(act==='submit')modal('<h2>确认交卷？</h2><p>还有 '+[].concat(...state.open.paper).filter(id=>!(state.open.answers[id]||'').trim()).length+' 个小问未填。交卷后显示答案。</p>'+jump('finish','确认交卷','primary'))
  if(act==='finish')finish()
 })
-return {entry,page(){if((state.open||{}).end&&state.open.end<=Date.now())return finish();params[0]==='wrong'?book():setup()},leave(){clearInterval(clock)},exact,make,show}
+return {entry,page(){if((state.open||{}).end&&state.open.end<=Date.now())return finish();const h=history.state||{},paper=state.papers.find(p=>p.at===h.at);
+ if(h.atlasExam==='open'&&state.open)return show();
+ if(paper&&h.atlasExam==='graded'&&paper.paper[h.index]){paper.i=h.index;return show(paper,true)}
+ if(paper&&h.atlasExam==='report')return report(paper);
+ if(h.atlasExam==='wrong'||!h.atlasExam&&params[0]==='wrong')return book();
+ setup()},leave(){clearInterval(clock)},exact,make,show}
 })();

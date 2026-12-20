@@ -37,21 +37,93 @@ function save(){
 }
 function toast(t){clearTimeout(timer);$('toast').textContent=t;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2800)}
 function toggle(group,k){st[group][k]={on:!active(st[group],k),at:Date.now()};save()}
+// View positions are independent of the graded history and backup schema.
+const trail=(()=>{
+ const key='hx-atlas-views.v1',read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}};
+ let views=read(),current='',snapshot=null;
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ function put(id,value){
+  views=read();delete views[id];views[id]=value;
+  const pages=Object.keys(views).filter(k=>k.startsWith('page:'));
+  while(pages.length>100)delete views[pages.shift()];
+  try{localStorage.setItem(key,JSON.stringify(views))}catch{}
+ }
+ function capture(){
+  if(!current)return;
+  const v={y:window.scrollY};
+  if(snapshot)Object.assign(v,snapshot());
+  if(route==='lex'&&$('find')){
+   v.query=$('find').value;v.main=$('mainOnly').checked;v.mask=$('results').classList.contains('masked');
+   v.open=Array.from(el.querySelectorAll('.revealed'),e=>e.closest('.wordrow').dataset.word);
+  }
+  if(route==='book')v.open=Array.from(el.querySelectorAll('.mistake details[open]'),e=>e.closest('.mistake').dataset.card);
+  if(route==='practice'&&$('types')){
+   v.type=$('types').querySelector('.selected').dataset.do.split(':')[1];
+   v.ch=Array.from(el.querySelectorAll('#chaplist input:checked'),e=>e.value);v.n=$('quantity').value;
+  }
+  if(route==='quiz')v.round=st.round&&st.round.at+'-'+st.round.i;
+  if(route==='exam'&&!$('xmode'))return;
+  put('page:'+current,v)
+ }
+ function enter(){
+  const origin=lookupOrigin();
+  if(origin&&(current===origin||current.endsWith('/via/'+origin)&&current.startsWith('learn/'))){
+   history.replaceState({atlasSource:origin},'',location.href)
+  }
+  current=[route,...params].join('/');snapshot=null;
+  if(route==='lex'&&/^(lex)(\/(all|\d+)(\/w\d+_\d+)?)?$/.test(current))put('lexTab',current);
+  if(route==='learn'&&!lookupOrigin()&&rowMap[params[0]]&&labels[params[1]||'all']&&params.length<=2){
+   const c=rowMap[params[0]][0],f=params[1]||'all';
+   if(!['star','audit','partial','replies','pending'].includes(f)){
+    put('chapter:'+c,current);put('source:'+c+':'+f,params[0])
+   }
+  }
+ }
+ const view=()=>views['page:'+current]||{};
+ function restore(){
+  const v=view();if(v.y==null)return;
+  if(route==='lex'&&$('find')){
+   $('find').value=v.query||'';$('mainOnly').checked=!!v.main;$('find').oninput();
+   if(v.mask){$('results').classList.add('masked');$('hide').textContent='显示英文'}
+   for(const row of el.querySelectorAll('.wordrow'))if((v.open||[]).includes(row.dataset.word))row.querySelector('.meaning').classList.add('revealed')
+  }
+  if(route==='book')for(const item of el.querySelectorAll('.mistake'))if((v.open||[]).includes(item.dataset.card))item.querySelector('details').open=true;
+  if(route==='practice'&&v.type&&$('types')){
+   for(const input of el.querySelectorAll('#chaplist input'))input.checked=v.ch.includes(input.value);
+   $('quantity').value=v.n;const t=Array.from($('types').children).find(t=>t.dataset.do==='form:'+v.type);if(t)t.click()
+  }
+  if(route==='learn'||route==='exam'&&!$('xmode')||route==='quiz'&&v.round!==(st.round&&st.round.at+'-'+st.round.i))return;
+  window.scrollTo(0,v.y)
+ }
+ window.addEventListener('pagehide',capture);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)capture()});
+ return {capture,enter,view,restore,put,get:id=>views[id],bind:fn=>snapshot=fn}
+})();
+
 function navigate(hash,replace=false){
  if(location.hash==='#'+hash)return render();
  if(replace){location.replace('#'+hash)}else location.hash=hash
 }
+let layerBack=false;
 function modal(html){
+ if(route==='learn'&&$('overlay').hidden){
+  history.pushState({atlasOverlay:true},'',location.href);layerBack=true
+ }
  overlayFocus=document.activeElement;
  $('overlay').innerHTML=`<div class="pane"><div class="end">${btn('close',icon('close'),'bare','aria-label="关闭"')}</div>${html}</div>`;
  $('overlay').hidden=false;document.body.classList.add('locked');
  $('overlay').querySelector('button').focus()
 }
-function closeModal(){
+function closeModal(navigating=false){
+ if(layerBack&&!navigating&&history.state&&history.state.atlasOverlay)history.back();
+ layerBack=false;
  $('overlay').hidden=true;$('overlay').innerHTML='';document.body.classList.remove('locked');
- if(overlayFocus&&document.contains(overlayFocus))overlayFocus.focus();
+ if(overlayFocus&&document.contains(overlayFocus))overlayFocus.focus({preventScroll:true});
  overlayFocus=null;
 }
+window.addEventListener('popstate',()=>{
+ if(layerBack&&!(history.state&&history.state.atlasOverlay))closeModal(true)
+});
 function say(text){
  try{
   if(nativeApp)return MedlexNative.speak(text);
@@ -214,7 +286,7 @@ function stageHTML(k,blind=false){
  return `<div id="frame"><div id="stage"><img decoding="async" fetchpriority="high" id="micro" alt="${blind?'待辨认的原图':'图源 '+k}" src="${k}.jpg" draggable="false"></div><div class="glass">${btn('minus','−','','aria-label="缩小"')}${btn('reset','100%','','id="factor" aria-label="复位"')}${btn('plus','＋','','aria-label="放大"')}${btn('expand',icon('zoom'),'','aria-label="全屏看图"')}</div><button hidden id="retryImg" data-do="retryImg">图片未载入，点此重试</button></div>`
 }
 let zoomControl=()=>{};
-function setupStage(){
+function setupStage(saved){
  const img=$('micro'),stg=$('stage');
  if(!img)return;
  let scale=1,x=0,y=0,pts=new Map(),last,travel=0,tap=0;
@@ -246,6 +318,10 @@ function setupStage(){
   let [u,v]=Array.from(pts.values());if(!u)return null;
   return !v?[u[0],u[1],0]:[(u[0]+v[0])/2,(u[1]+v[1])/2,Math.hypot(u[0]-v[0],u[1]-v[1])];
  }
+ const position=()=>({scale,x:x/stg.clientWidth,y:y/stg.clientHeight});
+ if(saved&&saved.scale>=1&&saved.scale<=8){
+  scale=saved.scale;x=saved.x*stg.clientWidth;y=saved.y*stg.clientHeight;draw()
+ }
  stg.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.16:1/1.16,...point(e))};
  stg.onpointerdown=e=>{stg.setPointerCapture(e.pointerId);pts.set(e.pointerId,point(e));last=pos();travel=pts.size>1?100:0};
  stg.onpointermove=e=>{
@@ -258,6 +334,7 @@ function setupStage(){
   pts.delete(e.pointerId);last=pos();
  };
  stg.onpointercancel=stg.onlostpointercapture=e=>{pts.delete(e.pointerId);last=pos()};
+ return position;
 }
 function pages(c,f='all'){
  return rows.filter(r=>{
@@ -275,16 +352,31 @@ function bookmark(c){
  const item=st.bookmark, r=rowMap[item.k];
  if(r&&(c===undefined||c===r[0]))return 'learn/'+item.k+'/'+item.f;
  if(c!==undefined){
+  const previous=trail.get('chapter:'+c);
+  if(previous){
+   const [,k,f]=previous.split('/');
+   if(rowMap[k]&&labels[f]&&pages(c,f).includes(rowMap[k]))return previous
+  }
   const latest=rows.filter(x=>x[0]===c&&st.seen[x[1]]).sort((a,b)=>st.seen[b[1]]-st.seen[a[1]])[0];
   if(latest)return 'learn/'+latest[1]+'/'+(duplicates[latest[1]]?'full':'all')
  }
  return 'learn/'+chapterFirst(c===undefined?defaultC():c)+'/all'
 }
-const libraryLink=(k,title,cl)=>link('learn/'+k+'/'+(duplicates[k]?'full':'all'),title,cl);
+function lookupOrigin(){
+ if(route!=='learn'||params[2]!=='via')return '';
+ const from=params.slice(3).join('/');
+ return /^(book|lex(\/(all|\d+)(\/w\d+_\d+)?)?|quiz|exam(\/wrong)?)$/.test(from)?from:''
+}
+function libraryLink(k,title,cl){
+ const from=['lex','book','quiz','exam'].includes(route)?[route,...params].join('/'):lookupOrigin();
+ return link('learn/'+k+'/'+(duplicates[k]?'full':'all')+(from?'/via/'+enc(from):''),title,cl)
+}
 function launchChapter(c,filter='all'){
  let list=pages(c,filter);
  if(!list.length){toast('此范围暂无图片，请选择其他来源');return}
- navigate('learn/'+list[0][1]+'/'+filter,true)
+ const old=trail.get('source:'+c+':'+filter);
+ const target=list.find(r=>r[1]===old)||list.find(r=>r[1]===params[0])||list[0];
+ navigate('learn/'+target[1]+'/'+filter)
 }
 let stayFull=false;
 let leaveReader=()=>{},turn=()=>{};
@@ -306,11 +398,13 @@ function study(){
  let f=labels[params[1]]?params[1]:'all';
  if(!pages(c,f).includes(r))f=duplicates[k]?'full':'all';
  const list=pages(c,f), n=list.indexOf(r);
- st.bookmark={k,f,at:Date.now()};st.seen[k]=Date.now();save();
+ const from=lookupOrigin(),suffix=from?'/via/'+from:'';
+ if(!from||!st.bookmark.k)st.bookmark={k,f,at:Date.now()};
+ st.seen[k]=Date.now();save();
  turn=delta=>{
   if(!list[n+delta])return;
   stayFull=$('frame').classList.contains('max');
-  navigate('learn/'+list[n+delta][1]+'/'+f,true);
+  navigate('learn/'+list[n+delta][1]+'/'+f+suffix,true);
  };
  let options={};list.forEach((x,i)=>options[x[1]]=(i+1)+' · '+x[1]+(st.cover?'':'  '+x[3]));
 const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
@@ -339,7 +433,8 @@ const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
  ${btn('compare:'+k,'对照','bare')}
  ${btn('next',last?'已到末张':'下一张 →','primary',last?'disabled':'')}
  </div></div>`;
- let revealed=!st.cover,deep=false,group=0,batches=[],sheet=$('recall32');
+ const remembered=trail.view(),sameCover=typeof remembered.revealed==='boolean'&&remembered.cover===!!st.cover;
+ let revealed=sameCover?remembered.revealed:!st.cover,deep=!bookPage&&sameCover&&remembered.deep,group=sameCover?remembered.group||0:0,batches=[],sheet=$('recall32');
  const flip=$('flip32'),wrap=el.firstElementChild;
  const original=checkedKeys.includes(k)&&!pending.includes(k)?r[7].slice(0,r[8]):[];
  const cards32=[],seen=new Set();
@@ -415,10 +510,12 @@ const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
  window.addEventListener('resize',size32);
  leaveReader=()=>{window.removeEventListener('resize',size32);leaveReader=()=>{}};
 
- $('chap').onchange=e=>launchChapter(+e.target.value);
+ $('chap').onchange=e=>navigate(bookmark(+e.target.value));
  $('source').onchange=e=>{launchChapter(c,e.target.value);e.target.value=f};
- $('choose').onchange=e=>navigate('learn/'+e.target.value+'/'+f,true);
- setupStage();
+ $('choose').onchange=e=>navigate('learn/'+e.target.value+'/'+f+suffix,true);
+ const position=setupStage(remembered.zoom);
+ if(deep)$('expl').scrollTop=remembered.offset||0;
+ trail.bind(()=>({cover:!!st.cover,revealed,deep,group,zoom:position(),offset:deep?$('expl').scrollTop:0}));
  const frame=$('frame');
  frame.insertAdjacentHTML('beforeend',`<div class="fullTurn">${btn('fullPrev','←','bare',n?'aria-label="上一张"':'disabled')}<span>${n+1} / ${list.length}</span>${btn('fullNext','→','bare',last?'disabled':'aria-label="下一张"')}</div>`);
  if(stayFull){stayFull=false;zoomControl('expand')}
@@ -448,7 +545,7 @@ function lexicon(){
   $('count').textContent=ids.length+' 项 · '+ids.filter(id=>wordMap[id][4]).length+' 项主要答案';
   $('results').innerHTML=ids.map(id=>{
    let [zh,en,alt,refs,main,root]=wordMap[id];
-   return `<div class="wordrow"><div><b>${enc(zh)}</b><small>${main?'主要答案 · ':''}${revStatus(id)}</small></div>
+   return `<div class="wordrow" data-word="${id}"><div><b>${enc(zh)}</b><small>${main?'主要答案 · ':''}${revStatus(id)}</small></div>
    <div class="meaning">${btn('reveal','点此核对','mask')}<div><strong class="english">${enc(en)}</strong>${voice(en)}<small>别名或缩写　${enc(alt||'—')}</small><small>构词　${enc(root)}</small></div></div>
    <div class="refs">${refs.filter(k=>rowMap[k]).map(k=>libraryLink(k,((rev.marks[id]||[]).includes(k)?'✓ ':'')+k,'chip')).join('')}${btn('pin:'+id,active(st.pins,id)?'★':'☆','bare','aria-label="收藏词条"')}</div></div>`
   }).join('')||'<p>没有匹配词条，试试换个词或切到全部章节。</p>';

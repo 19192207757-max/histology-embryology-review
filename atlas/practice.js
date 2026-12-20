@@ -191,13 +191,17 @@ function promptFor(card){
  if(['L38','L39'].includes(card.k))return '蓝箭头指向哪种胶质细胞？本问只写大类。';
  return enc(shortPrompts[card.k]||card.r[6]||'请辨认图中标记，写出英文。')
 }
+function roundReturn(r,label){
+ const from=/^#(learn|lex|practice|today|book)(\/|$)/.test(r.from)?r.from.slice(1):'today';
+ return link(from,label,'bare')
+}
 function quiz(){
  const r=st.round;
  if(!r)return practice();
  if(r.kind==='mock')return mockPage();
  if(r.i>=r.ids.length)return summary();
  const id=r.ids[r.i],card=cards[id],feedback=r.answers[r.i];
- el.innerHTML=`<div class="line quizhead">${link('today','← 暂停','bare')}<b>${enc(r.title)}　${r.i+1} / ${r.ids.length}</b><span>${card.k?'看图写英文':'写英文'}</span></div>
+ el.innerHTML=`<div class="line quizhead">${roundReturn(r,'← 暂停返回')}<b>${enc(r.title)}　${r.i+1} / ${r.ids.length}</b><span>${card.k?'看图写英文':'写英文'}</span></div>
  <div class="progress"><i style="width:${100*(r.i+(feedback?1:0))/r.ids.length}%"></i></div>
  <div class="${card.k?'studygrid':'solo'}">
  ${card.k?'<div class="left">'+stageHTML(card.k,true)+'</div>':''}
@@ -267,6 +271,6 @@ function summary(){
  const r=st.round,missed=r.answers.filter(f=>f.reason!=='right');
  el.innerHTML=`<div class="solo"><article class="panel"><small>${enc(r.title)} · 本组结果（含自评）</small><h1>${r.i-missed.length} / ${r.i} 答对</h1>
  <p>${missed.length?`${missed.filter(f=>f.reason==='shape').length} 处识图、${missed.filter(f=>f.reason==='spell').length} 处拼写、${missed.filter(f=>f.reason==='again').length} 处主动加练。已放入错题本。`:'这一组已经完成。'}</p>
- <div class="chips">${link('today','返回今日计划','primary')}${missed.length?btn('redo','再练错题','soft'):link('practice','换一组','soft')}</div>
+ <div class="chips">${roundReturn(r,'← 回到练习前')+link('today','今日计划','primary')}${missed.length?btn('redo','再练错题','soft'):link('practice','换一组','soft')}</div>
  ${r.answers.map(f=>`<div class="line shelf"><div>${enc(cards[f.id].zh)}<small>${enc(cards[f.id].en)}</small></div><b>${reasons[f.reason]}</b></div>`).join('')}</article></div>`;
 }

@@ -7,10 +7,18 @@ const mainTabs=['today','learn','lex','practice','book'],tabNames=['今日','看
 
 const bannerPics=['L2','L11','L19','L21','L36','L37','L45','L52'];
 function nav(){
- const places=['today',bookmark(),'lex/'+currentC(),'practice','book'];
+ const source=lookupOrigin(),target={lex:'词表',book:'错题本',quiz:'自测',exam:'考试'}[source.split('/')[0]];
+ const lastLex=trail.get('lexTab');
+ const places=['today',bookmark(),lastLex&&/^lex(\/(all|\d+)(\/w\d+_\d+)?)?$/.test(lastLex)?lastLex:'lex/'+currentC(),'practice','book'];
  const activeTab=route==='confirm'?'learn':['quiz','exam'].includes(route)?'practice':route;
- $('bar').innerHTML=`<div class="wrap line"><a class="brand" href="#today"><span>${icon('scope')}</span>组胚识图全册</a>
+ $('bar').innerHTML=`<div class="wrap line"><a class="brand" href="#${source||'today'}"><span>${icon(source?'back':'scope')}</span>${source?'返回'+target:'组胚识图全册'}</a>
  <a class="back" href="${parentUrl}">${icon('back')} ${local?'返回医词':'五科复习室'}</a></div>`;
+ if(source&&history.state&&history.state.atlasSource===source){
+  $('bar').querySelector('.brand').onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();history.back()
+  }
+ }
  $('tabs').innerHTML=mainTabs.map((k,i)=>link(places[i],icon(k)+tabNames[i]+(k==='book'&&due().length?'<i></i>':''),k===activeTab?'on':'')).join('');
  document.title=(tabNames[mainTabs.indexOf(activeTab)]||'组胚')+' · 组胚识图全册';
 }
@@ -100,7 +108,7 @@ function book(){
  const ids=waiting(),d=due(),favorites=rows.filter(r=>active(st.stars,r[1])),pins=Object.keys(st.pins).filter(id=>active(st.pins,id));
  const item=id=>{
   const card=cards[id],s=st.log[id];
-  return `<div class="mistake"><div><small>${card.k?card.k+' · ':''}${names[card.c]}　·　${reasons[s.issue]}　·　${when(s.due)}</small><b>${card.label||''} ${enc(card.zh)}</b>
+  return `<div class="mistake" data-card="${id}"><div><small>${card.k?card.k+' · ':''}${names[card.c]}　·　${reasons[s.issue]}　·　${when(s.due)}</small><b>${card.label||''} ${enc(card.zh)}</b>
   <details><summary>核对英文</summary>${termCard([card.label,card.zh,card.en,card.alt],card.c)}
   ${(card.k?[card.k]:card.refs).filter(k=>rowMap[k]).map(k=>libraryLink(k,'原图 '+k,'chip')).join('')}</details></div>
   ${btn('single:'+id,'再练','soft')}</div>`
@@ -156,13 +164,13 @@ function exportData(){
  if(nativeApp)return MedlexNative.exportProgress(data);
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='medlex-atlas-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
-function render(){leaveReader();lab.leave();
- document.body.classList.remove('typing');closeModal();window.scrollTo(0,0);$('toast').hidden=true;
+function render(){trail.capture();leaveReader();lab.leave();
+ document.body.classList.remove('typing');closeModal(true);window.scrollTo(0,0);$('toast').hidden=true;
  [route,...params]=location.hash.slice(1).split('/');
  if(route==='learn'&&!params[0])return navigate(bookmark(),true);
  if(!mainTabs.concat('quiz','confirm','exam').includes(route))route='today';
- turn=()=>{};document.body.dataset.view=route;
- ({exam:lab.page,confirm:atlasFeedback.page,today:home,learn:study,lex:lexicon,practice,book,quiz})[route]();nav()
+ turn=()=>{};document.body.dataset.view=route;trail.enter();
+ ({exam:lab.page,confirm:atlasFeedback.page,today:home,learn:study,lex:lexicon,practice,book,quiz})[route]();nav();trail.restore()
 }
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-do]');
@@ -223,7 +231,11 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('hashchange',render);
 window.addEventListener('pageshow',e=>{if(e.persisted){st=readState();render()}});
-window.addEventListener('storage',e=>{if(e.key===key||e.key==='histoStars'){st=readState();render()}});
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!=='histoStars')return;
+ st=readState();
+ if(route==='today'||route==='book')render()
+});
 let fieldTimer;
 function keepInputVisible(){
  const input=document.activeElement;
