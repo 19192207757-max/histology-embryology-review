@@ -425,3 +425,9 @@ body[data-view=plates] #screen{max-width:1500px;padding:8px 12px 0}
  .reader32 .readHead b{font-size:14px}
  .reader32 .answer .readHead button{font-size:13px;padding:3px 5px}
 }
+
+.reader32,.reader32 .answer,.reader32 .spread32 .left,#copy34{grid-template-columns:minmax(0,1fr)}
+.reader32 .readHead,.reader32 .readHead b,.reader32 .step32,.reader32 .spread32{min-width:0}
+.reader32 .readHead button{white-space:nowrap;flex:none}
+.reader32 .step32>div{display:flex;flex-shrink:0}
+.reader32 .answer .step32{gap:2px}

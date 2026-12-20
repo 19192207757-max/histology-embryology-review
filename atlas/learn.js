@@ -318,7 +318,7 @@ function explain(r,delta){
  const pendingHere=pending.includes(k),ok=checkedKeys.includes(k)&&!pendingHere, scheme=Object.keys(schemes).find(s=>s.split(' ').includes(id));
  const step=(n,z,s)=>{
   const block=`<section class="revstep"><h3><span>0${n}</span>${z}</h3>${s}</section>`;
-  return delta&&delta.same&&[1,2,5].includes(n)?`<details class="same34"><summary>${z} · 与 ${delta.ref} 相同</summary>${block}</details>`:block
+  return delta&&delta.same&&[1,2,5].includes(n)?`<details data-follow="same${n}" class="same34"><summary>${z} · 与 ${delta.ref} 相同</summary>${block}</details>`:block
  };
  const shown={};
  const txt=(s,b)=>revText(s,m,true,b?null:shown);
@@ -363,9 +363,9 @@ function explain(r,delta){
  ${list(2,'基础与鉴别用词 · 不一定在图中可见')}
  ${scheme?btn('scheme:'+id,'看原有对照示意图 '+icon('zoom'),'light wide'):''}
  ${sameRefs.length&&!audit?'<div class="refs revrefs">原图对照 '+revLinks(sameRefs.join(' '))+'</div>':''}
- ${legacy||guide||audioNotes[t]?`<details><summary>原课笔记与老师提示 ${enc(t)}</summary>${legacy?'<p class="desc">'+enc(desc)+'</p>':''}${guide?'<p>'+enc(guide[0])+'</p><small>'+enc(guide[2])+'</small>':''}
+ ${legacy||guide||audioNotes[t]?`<details data-follow="course"><summary>原课笔记与老师提示 ${enc(t)}</summary>${legacy?'<p class="desc">'+enc(desc)+'</p>':''}${guide?'<p>'+enc(guide[0])+'</p><small>'+enc(guide[2])+'</small>':''}
  ${audioNotes[t]?'<h3>课堂转写 · '+enc(t)+'</h3><small>机器转写可能有同音错误，时间对应相关话题。</small><p>'+enc(audioNotes[t])+'</p>':''}</details>`:''}
- <details><summary>${names[c]} · 基础回顾</summary><p>${enc(foundations[c])}</p></details>
+ <details data-follow="foundation"><summary>${names[c]} · 基础回顾</summary><p>${enc(foundations[c])}</p></details>
  ${link('lex/'+c,'去本章词表 · '+words[c].length+' 项 →','chip')}
  </article>`
 }
@@ -600,7 +600,14 @@ const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
   $('batch32').hidden=deep||!revealed||batches.length<2;
   $('count32').textContent=deep?k:!revealed?'先想英文':(warning?'待核 · ':'')+(batches.length>1?'第 '+(group+1)+' / '+batches.length+' 组':'本图考点');
   if(deep){
-   if(!$('detail32').childElementCount)$('detail32').innerHTML=detail();
+   if(!$('detail32').childElementCount){
+    $('detail32').innerHTML=detail();
+    for(const section of $('detail32').querySelectorAll('details[data-follow]')){
+     const pref='open34:'+section.dataset.follow;
+     section.open=!!trail.get(pref);
+     section.addEventListener('toggle',()=>{if(section.isConnected)trail.put(pref,section.open)})
+    }
+   }
    $('expl').scrollTop=0;
   }else sheet.innerHTML=revealed?(batches[group]||''):`<p>${enc(question)}</p>`;
   Array.from($('choose').options).forEach((o,j)=>o.textContent=(j+1)+' · '+o.value+(!revealed||st.cover?'':'  '+rowMap[o.value][3]));
@@ -663,7 +670,7 @@ const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
  $('choose').onchange=e=>{readerTurn=true;navigate('learn/'+e.target.value+'/'+f+suffix,true)};
  const position=setupStage(remembered.zoom);
  if(deep&&!writing&&!turning){
-  for(const i of remembered.shared34||[]){const d=$('expl').querySelectorAll('.same34')[i];if(d)d.open=true}
+  for(const i of remembered.shared34||[]){const d=$('expl').querySelectorAll('.same34')[i];if(d&&!d.dataset.follow)d.open=true}
   $('expl').scrollTop=remembered.offset||0
  }
  trail.bind(()=>({...(paper?paper.snapshot():{}),shared34:deep&&!writing?Array.from($('expl').querySelectorAll('.same34'),(d,i)=>d.open?i:-1).filter(n=>n>=0):[],cover:!!st.cover,revealed,deep,group,zoom:position(),offset:deep?$('expl').scrollTop:0}));
