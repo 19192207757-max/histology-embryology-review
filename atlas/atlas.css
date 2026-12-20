@@ -363,3 +363,65 @@ body[data-view=learn] #screen{padding:8px 18px 0;max-width:1600px}
  .reader32 .glass button{min-width:32px;padding:3px}
  .reader32 .fullTurn button{min-width:28px;padding:4px}
 }
+
+.reader32 .answer{grid-template-rows:auto auto minmax(0,1fr) auto;row-gap:3px}
+.reader32 .answer .readHead{grid-row:1;gap:6px}
+#delta34{grid-row:2;display:block;text-align:left;background:#f2f6ed;color:#235745;padding:3px 8px;line-height:1.3;border-radius:8px;border:none}
+.reader32 #recall32,.reader32 #expl,#copy34{grid-row:3}
+.reader32 .step32{grid-row:4}
+.item32 i{display:inline-block;font-size:12px;padding:0 4px;font-style:normal;border-radius:5px;margin-right:4px}
+.added i{background:#d3f4e6;color:#14523d}
+.changed i{background:#ffebce;color:#884517}
+.common i{background:#edf0ef;color:#526a63}
+.same34 summary{font-size:14px;color:var(--teal)}
+.delta34{border-top:1px solid var(--line);padding:14px 0;margin-top:14px}
+.deltaList{margin:9px 0}
+.deltaList span{color:var(--teal)}
+.deltaList small{display:block}
+.writing34 .step32{display:none}
+#copy34{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;min-height:0}
+#copySheet{overflow:auto;overscroll-behavior:contain}
+.copyHead{font-size:13px;color:var(--sub)}
+.copyItem{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.55fr);gap:6px;overflow-wrap:anywhere}
+.copyItem i{color:var(--sub);font:12px monospace;padding:0}
+.copyItem span{font-weight:600;letter-spacing:.2px}
+.paperMask .copyItem span{color:transparent;user-select:none;border-bottom:1px dashed #95aea5}
+.copyBtns{border-top:1px solid var(--line);padding-top:4px}
+.copyBtns button:disabled{opacity:.5}
+.copyEnd{font-size:14px;padding:4px}
+.reader32 .answer #delta34{min-height:24px;font-size:13px;padding:3px 7px}
+@media(max-width:880px){
+ .reader32 .answer .readHead button{padding:3px 7px}
+ .copyItem{font-size:15px}
+ .reader32 .answer .copyHead button{min-height:24px;padding:0 5px}
+}
+@media(max-height:700px) and (orientation:portrait){
+ .reader32:not(.paper32) .spread32{grid-template-rows:minmax(0,1fr) minmax(0,1.35fr)}
+ .reader32 .answer .step32 button{padding:2px 4px;font-size:13px}
+}
+
+
+.studyStarts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px}
+.studyStarts .examEntry{margin:0}
+.studyStarts a{font-size:15px;padding:8px 4px}
+.source34{padding:10px 12px;background:#f0f6f4;border-radius:12px;margin:10px 0;font-size:15px}
+.source34 p{margin:0 0 6px}
+.source34 .chips{margin-top:5px}
+body[data-view=plates] #screen{max-width:1500px;padding:8px 12px 0}
+.plate34{grid-template-rows:auto minmax(0,1fr) auto auto}
+.plateTop{display:grid;grid-template-columns:1fr 1.6fr auto;gap:7px}
+.plateTop select,.plateTop button,.plateNote button{min-height:36px;height:36px;font-size:14px;padding:3px 6px}
+.plate34 #stage canvas{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.plateNote{font-size:14px;color:var(--sub)}
+.plate34 #frame{background:#eeeae2}
+.plateKeys{margin:10px 0}
+.plateKeys i{background:#e6f3f0}
+@media(max-width:365px){.plateNote{font-size:12px}.studyStarts a{font-size:13px}}
+
+.reader32.plate34 #frame:not(.max){background:#ebece6}
+.reader32 #delta34{overflow-wrap:anywhere}
+@media(max-width:365px){
+ .reader32 .answer #delta34{font-size:12px;padding:2px}
+ .reader32 .readHead b{font-size:14px}
+ .reader32 .answer .readHead button{font-size:13px;padding:3px 5px}
+}

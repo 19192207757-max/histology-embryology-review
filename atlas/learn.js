@@ -92,7 +92,7 @@ const trail=(()=>{
    for(const input of el.querySelectorAll('#chaplist input'))input.checked=v.ch.includes(input.value);
    $('quantity').value=v.n;const t=Array.from($('types').children).find(t=>t.dataset.do==='form:'+v.type);if(t)t.click()
   }
-  if(route==='learn'||route==='exam'&&!$('xmode')||route==='quiz'&&v.round!==(st.round&&st.round.at+'-'+st.round.i))return;
+  if(route==='learn'||route==='exam'&&!$('xmode')||route==='plates'||route==='quiz'&&v.round!==(st.round&&st.round.at+'-'+st.round.i))return;
   window.scrollTo(0,v.y)
  }
  window.addEventListener('pagehide',capture);
@@ -106,7 +106,7 @@ function navigate(hash,replace=false){
 }
 let layerBack=false;
 function modal(html){
- if(route==='learn'&&$('overlay').hidden){
+ if(['learn','plates'].includes(route)&&$('overlay').hidden){
   history.pushState({atlasOverlay:true},'',location.href);layerBack=true
  }
  overlayFocus=document.activeElement;
@@ -194,13 +194,132 @@ function revBrain(id){
  });
  return html+'</details>'
 }
-function explain(r){
+// Compare the teaching data, never infer an arrow from similar pixels.
+function imageTerms(r){
+ const k=r[1],id=duplicates[k]||k,terms=new Map();
+ function add(z,en,mark){
+  const key=en.trim().toLowerCase().replace(/\s+/g,' ');
+  if(!terms.has(key))terms.set(key,{z,en,key,marks:[]});
+  const a=terms.get(key);
+  if(mark&&!a.marks.includes(mark))a.marks.push(mark)
+ }
+ if(checkedKeys.includes(k)&&!pending.includes(k))r[7].slice(0,r[8]).forEach(([mark,z,en])=>add(z,en,mark||'原题'));
+ rev.data[id][3].forEach(w=>add(wordMap[w][0],wordMap[w][1]));
+ return Array.from(terms.values())
+}
+function difference(r,other){
+ const data=x=>rev.data[duplicates[x[1]]||x[1]];
+ const items=imageTerms(r),old=other?imageTerms(other):[],ref=other&&other[1];
+ const groups={added:[],changed:[],common:[],removed:old.filter(a=>!items.some(b=>b.key===a.key))};
+ for(const a of items){
+  const before=old.find(b=>a.key===b.key);
+  const kind=!before?'added':before.z!==a.z||before.marks.join('、')!==a.marks.join('、')?'changed':'common';
+  groups[kind].push({...a,kind,before})
+ }
+ const {added,changed,common,removed}=groups;
+ const same=other&&data(r)[0]===data(other)[0];
+ const brief=[];
+ if(added.length)brief.push('新 '+added.length);
+ if(changed.length)brief.push('变 '+changed.length);
+ if(removed.length)brief.push('仅前图 '+removed.length);
+ if(common.length)brief.push('同 '+common.length);
+ const summary=brief.length===1&&common.length?'考词相同，看图示差别':brief.join(' · ');
+ const hint=(a)=>a.marks.join('、')||'关联词';
+ const list=(label,arr)=>arr.length?`<div class="deltaList"><b>${label}</b>${arr.map(a=>`<div>${enc(a.z)} <span lang="en">${enc(a.en)}</span>${a.kind==='changed'?'<small>'+enc((a.before.z!==a.z?a.before.z+' · ':'')+hint(a.before)+' → '+hint(a))+'</small>':''}</div>`).join('')}</div>`:'';
+ function html(){
+  if(!other)return '';
+  const obs=data(r)[1],prior=data(other)[1];
+  return `<div class="delta34"><b>${ref} → ${r[1]}　${summary}</b>
+   <p><strong>${r[1]}</strong>　${enc(obs)}</p>
+   ${obs===prior?'<small>两页共用观察说明，请按各图标记辨认。</small>':'<p><strong>'+ref+'</strong>　'+enc(prior)+'</p>'}
+   ${list('这张新增',added)}${list('同一英文，标注或考法有变',changed)}${list('仅 '+ref+' 列出',removed)}
+   ${common.length?'<details><summary>相同词条 · '+common.length+'</summary>'+list('',common)+'</details>':''}
+   <small>比较的是配文与题目标注。未列入本页考词，不代表图中没有该结构。</small></div>`
+ }
+ return {ref,summary,html,items,same,groups,ordered:other?[...added,...changed,...common]:items}
+}
+
+// Paper practice is self-reported and does not award quiz points.
+function paperPractice(r,delta,remembered,warning){
+ const c=r[0],k=r[1],host=$('copy34'),flip=$('flip32');
+ const dict=new Map(),doneKey='copied:'+c;
+ for(const x of canonical.filter(x=>x[0]===c&&x[1][0]!=='T').concat([r])){
+  for(const a of imageTerms(x))if(!dict.has(a.key))dict.set(a.key,{...a,no:dict.size+1,source:x[1]})
+ }
+ let log=trail.get(doneKey)||{},all=!!remembered.all34,hide=!!trail.get('copyMask34');
+ let page=0,batches=[],anchor=remembered.anchor34,undo=null;
+ const has=a=>Object.prototype.hasOwnProperty.call(log,a.key);
+ const count=()=>delta.items.filter(has).length;
+ host.innerHTML=`<div class="line copyHead"><b id="copyCount"></b><button id="copyAll" class="bare"></button></div>
+ <div id="copySheet"></div><div class="line copyBtns"><button id="copyUndo" class="bare">撤销</button><button id="copyDone" class="primary">本组抄完</button><button class="soft" id="copyNext">换组</button></div>`;
+ const sheet=$('copySheet');
+ function row(a){
+  const num=dict.get(a.key).no;
+  return `<div class="item32 copyItem"><i>${has(a)?'✓ ':''}${pad(c+1)}-${String(num).padStart(3,'0')}</i><b>${enc(a.z)}</b><span lang="en">${enc(a.en)}</span></div>`
+ }
+ function show(){
+  const batch=batches[page]||[],rest=delta.items.length-count();
+  anchor=batch[0]&&batch[0].key;
+  $('copyCount').textContent=(warning?'待核 · ':'')+'本图剩 '+rest+' / '+delta.items.length+(batches.length>1?'　'+(page+1)+'/'+batches.length+' 组':'');
+  $('copyAll').textContent=all?'只看未抄':'全部词';
+  $('copyNext').hidden=batches.length<2;
+  $('copyUndo').disabled=!undo;
+  $('copyDone').disabled=!batch.some(a=>!has(a));
+  $('copyDone').textContent=!batch.length?'本图已抄完':$('copyDone').disabled?'本组已抄':'本组抄完';
+  flip.textContent=hide?'核对英文':'遮英文';
+  sheet.classList.toggle('paperMask',hide);
+  sheet.innerHTML=batch.map(row).join('')||`<div class="copyEnd"><b>这张没有漏抄的词</b><p>本章已抄 ${Array.from(dict.values()).filter(has).length} / ${dict.size} 词。点「全部词」可重默。</p></div>`;
+  sheet.scrollTop=0
+ }
+ function fit(){
+  if(host.hidden||!host.isConnected)return;
+  log=trail.get(doneKey)||{};
+  const rows=delta.ordered.filter(a=>all||!has(a));
+  sheet.innerHTML='';batches=[];let part=[];
+  for(const a of rows){
+   sheet.insertAdjacentHTML('beforeend',row(a));
+   if(part.length&&sheet.scrollHeight>sheet.clientHeight+1){
+    batches.push(part);part=[];sheet.innerHTML=row(a)
+   }
+   part.push(a)
+  }
+  if(part.length)batches.push(part);
+  const i=batches.findIndex(b=>b.some(a=>a.key===anchor));
+  page=i>=0?i:Math.max(0,Math.min(page,batches.length-1));show()
+ }
+ $('copyNext').onclick=()=>{page=(page+1)%batches.length;show()};
+ $('copyAll').onclick=()=>{all=!all;page=0;anchor=null;fit()};
+ $('copyDone').onclick=()=>{
+  const fresh=batches[page].filter(a=>!has(a));if(!fresh.length)return;
+  undo=fresh.map(a=>a.key);
+  for(const a of fresh)log[a.key]=k;
+  trail.put(doneKey,log);anchor=null;if(all&&page+1<batches.length)page++;fit()
+ };
+ $('copyUndo').onclick=()=>{
+  if(!undo)return;anchor=undo[0];for(const id of undo)delete log[id];undo=null;trail.put(doneKey,log);fit()
+ };
+ return {fit,mask(){hide=!hide;trail.put('copyMask34',hide);show()},snapshot:()=>({all34:all,hide34:hide,anchor34:anchor})}
+}
+
+function sources34(k,topic){
+ const orig=same34[k]||[],text=extra34[k],no=diagramByTopic[topic];
+ if(!orig.length&&!text&&!no)return '';
+ return `<section class="source34">
+  ${text?'<p>'+enc(text)+'</p>':''}
+  ${orig.length?'<b>图谱同一视野 · 局部对照</b><div class="chips">'+orig.map(([t,where])=>libraryLink(t,t+' · '+where,'chip')).join('')+'</div>':''}
+  ${no?link('plates/'+no,'相关示意图填空 · 图 '+plateData[no-1].fig,'chip'):''}
+ </section>`
+}
+function explain(r,delta){
  const [c,k,t,cn,en,desc,q,pairs,count]=r,id=duplicates[k]||k;
  const [index,obs,m,focus]=rev.data[id], [title,base,rel,em,diff,answer]=rev.topics[index];
  const audit=rev.audit[k];
  const auditLines=s=>(s.match(/[^。]+。?/g)||[]).filter(Boolean).map(line=>'<span class="auditLine">'+txt(line,true)+'</span>').join('');
  const pendingHere=pending.includes(k),ok=checkedKeys.includes(k)&&!pendingHere, scheme=Object.keys(schemes).find(s=>s.split(' ').includes(id));
- const step=(n,z,s)=>`<section class="revstep"><h3><span>0${n}</span>${z}</h3>${s}</section>`;
+ const step=(n,z,s)=>{
+  const block=`<section class="revstep"><h3><span>0${n}</span>${z}</h3>${s}</section>`;
+  return delta&&delta.same&&[1,2,5].includes(n)?`<details class="same34"><summary>${z} · 与 ${delta.ref} 相同</summary>${block}</details>`:block
+ };
  const shown={};
  const txt=(s,b)=>revText(s,m,true,b?null:shown);
  const same=rev.data, refs=Object.keys(same).filter(x=>x!==id&&same[x][0]===index);
@@ -230,7 +349,7 @@ function explain(r){
  <div class="revshort"><button type="button" data-revjump="4">本图考词 ↓</button><button type="button" data-revjump="6">箭头怎么答 ↓</button></div>
  ${step(1,'基础知识','<p>'+txt(base)+'</p>')}
  ${step(2,'结构关系','<p>'+txt(rel)+'</p><div class="revmicro"><b>放大对照</b> '+txt(em)+'</div>')}
- ${step(3,'图片观察 · '+k,(k!==id?'<small>与 '+id+' 同源，按本页实际标记位置读图。</small>':'')+'<p class="revobs">'+txt(obs,true)+'</p>'+
+ ${step(3,'图片观察 · '+k,(k!==id?'<small>与 '+id+' 同源，按本页实际标记位置读图。</small>':'')+'<p class="revobs">'+txt(obs,true)+'</p>'+sources34(k,index)+
  (audit?'<div class="auditSource"><b>核对依据</b> '+enc(audit.source)+'<div class="refs">对照原图 '+revLinks(audit.refs)+'</div></div>':''))}
  ${step(4,'中英文对应',list(0,'原题指认')+list(1,pendingHere?'同类图辨认 · 本页待核':'本图与换位识别')+'<small>换位词用于辨认其他可能的指向，具体落点以原图为准。</small>')}
  ${step(5,'识图鉴别','<p>'+txt(diff,true)+'</p>')}
@@ -365,10 +484,10 @@ function bookmark(c){
 function lookupOrigin(){
  if(route!=='learn'||params[2]!=='via')return '';
  const from=params.slice(3).join('/');
- return /^(book|lex(\/(all|\d+)(\/w\d+_\d+)?)?|quiz|exam(\/wrong)?)$/.test(from)?from:''
+ return /^(book|lex(\/(all|\d+)(\/w\d+_\d+)?)?|quiz|plates(\/\d+)?|exam(\/wrong)?)$/.test(from)?from:''
 }
 function libraryLink(k,title,cl){
- const from=['lex','book','quiz','exam'].includes(route)?[route,...params].join('/'):lookupOrigin();
+ const from=['lex','book','quiz','exam','plates'].includes(route)?[route,...params].join('/'):lookupOrigin();
  return link('learn/'+k+'/'+(duplicates[k]?'full':'all')+(from?'/via/'+enc(from):''),title,cl)
 }
 function launchChapter(c,filter='all'){
@@ -378,20 +497,23 @@ function launchChapter(c,filter='all'){
  const target=list.find(r=>r[1]===old)||list.find(r=>r[1]===params[0])||list[0];
  navigate('learn/'+target[1]+'/'+filter)
 }
-let stayFull=false;
+let stayFull=false,readerTurn=false;
 let leaveReader=()=>{},turn=()=>{};
-function compare(k){
+function compare(k,reference){
  const r=rowMap[k],c=r[0],group=pages(c);
  const match={L38:'T39',L39:'T39',T39:'L39',T40:'T41',T41:'T40',L40:'L42',L41:'A34',L42:'L40',A33:'A34',A34:'A33',A32:'T40',T44:'T45',A28:'T99',L37:'T39',L13:'T20',A31:'A32',A38:'T43',B33:'T43',B14:'B15',A46:'A45',B26:'A45',M4:'T85',F4:'T88',F5:'T88',F7:'T89',F9:'T89',F10:'T90',F11:'T107',L55:'T61',B4:'T106',B6:'T106',B5:'B3',T81:'T106',T82:'T106',T106:'T82',L7:'T82',L10:'B17',L17:'A15',L34:'L36',L35:'L36',L36:'L34',A21:'A22',A22:'A21',A23:'A24',A24:'A23',L45:'L48',L46:'L48',L48:'L45',L52:'L59',L59:'L52',A40:'A43',A43:'A40'};
- const other=match[k]||(group.find(x=>x[1]!==k&&x[1]!==duplicates[k])||group[0])[1];
+ const other=reference||match[k]||(group.find(x=>x[1]!==k&&x[1]!==duplicates[k])||group[0])[1];
  const pane=(side,r)=>`<div><small>${names[r[0]]} · ${r[1]}</small>
  <img decoding="async" loading="lazy" src="${r[1]}.jpg" alt="${r[1]} 原图"><details><summary>看名称与鉴别</summary>${explain(r)}</details></div>`;
  const opts={};group.concat(canonical.filter(x=>x[0]!==c)).forEach(x=>{if(x[1]!==k)opts[x[1]]=x[1]+' · '+x[3]});
  modal(`<h2>双图对照</h2><p class="muted">先找共同点，再各说出一个能区分它们的特征。</p>
  <label>对照图　${select('against',opts,other,'选择对照图')}</label>
- <div class="compare">${pane('left',r)}<section id="rightPhoto">${pane('right',rowMap[other])}</section></div>`);
+ <div class="compare">${pane('left',r)}<section id="rightPhoto">${pane('right',rowMap[other])}</section></div><section id="diff34">${difference(r,rowMap[other]).html()}</section>`);
  $('overlay').firstElementChild.classList.add('large');
- $('against').onchange=e=>$('rightPhoto').innerHTML=pane('right',rowMap[e.target.value])
+ $('against').onchange=e=>{
+  const target=rowMap[e.target.value];
+  $('rightPhoto').innerHTML=pane('right',target);$('diff34').innerHTML=difference(r,target).html()
+ }
 }
 function study(){
  const r=rowMap[params[0]]||rowMap[chapterFirst(defaultC())], c=r[0],k=r[1];
@@ -403,24 +525,27 @@ function study(){
  st.seen[k]=Date.now();save();
  turn=delta=>{
   if(!list[n+delta])return;
-  stayFull=$('frame').classList.contains('max');
+  readerTurn=true;stayFull=$('frame').classList.contains('max');
   navigate('learn/'+list[n+delta][1]+'/'+f+suffix,true);
  };
  let options={};list.forEach((x,i)=>options[x[1]]=(i+1)+' · '+x[1]+(st.cover?'':'  '+x[3]));
 const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
- const [,obs,,focus]=rev.data[id];
+ const [topic,obs]=rev.data[id];
+ const previous=list.slice(0,n).reverse().find(x=>x[0]===c&&(x[1][0]==='T')===bookPage&&rev.data[duplicates[x[1]]||x[1]][0]===topic);
+ const delta=difference(r,previous);
  const warning=pending.includes(k)?'待核 · 仅供观察':rev.localCheck[k]?'局部待核 · '+rev.localCheck[k]:'';
  const question=r[6]||'先定位，再说出结构、依据和英文名。';
  const feedback=rev.review30.includes(k)||['audit','partial','pending'].includes(f)?atlasFeedback.entry(k):'';
- const detail=()=>`${feedback}<div class="line">${valid(r)?btn('this:'+k,'自测这张图','soft'):link('practice/'+(c+1),'本章自测','soft')}${link('lex/'+c,'章末词表','bare')}</div><h3>${enc(question)}</h3>${explain(r)}`;
+ const detail=()=>`${feedback}<div class="line">${valid(r)?btn('this:'+k,'自测这张图','soft'):link('practice/'+(c+1),'本章自测','soft')}${link('lex/'+c,'章末词表','bare')}</div><h3>${enc(question)}</h3>${delta.ref?'<details class="same34"><summary>与 '+delta.ref+' 的差别</summary>'+delta.html()+'</details>':''}${explain(r,delta)}`;
  el.innerHTML=`<div class="reader32${bookPage?' paper32':''}">
  <section class="toolbar">${select('chap',chapterMap,c,'章节')}${select('source',labels,f,'图源')}${select('choose',options,k,'选图')}
  ${btn('star:'+k,active(st.stars,k)?'★ 已标记':'☆ 标记',active(st.stars,k)?'star marked32':'star')}${link('lex/'+c,'词表','soft')}</section>
  <div class="spread32">
  <div class="left">${stageHTML(k)}</div>
  ${bookPage?'':`<article class="panel answer">
- <div class="line readHead"><b id="readTitle"></b><button id="deep32" class="soft">完整讲解</button></div>
- <div id="recall32"></div>
+ <div class="line readHead"><b id="readTitle"></b><button id="paper34" class="soft">抄写</button><button id="deep32" class="soft">完整讲解</button></div>
+ <button hidden id="delta34" type="button"></button>
+ <div id="copy34" hidden></div><div id="recall32"></div>
  <details id="expl" ${st.cover?'':'open'}><summary>讲解</summary><div id="detail32"></div></details>
  <div class="line step32"><span id="count32"></span><div>${btn('cover',st.cover?'每张先遮住':'每张先展开','bare')}<button id="batch32" class="soft">换组</button></div></div>
  </article>`}
@@ -433,27 +558,43 @@ const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
  ${btn('compare:'+k,'对照','bare')}
  ${btn('next',last?'已到末张':'下一张 →','primary',last?'disabled':'')}
  </div></div>`;
- const remembered=trail.view(),sameCover=typeof remembered.revealed==='boolean'&&remembered.cover===!!st.cover;
+ const remembered=trail.view(),turning=readerTurn,mode=trail.get('readerMode34');
+ readerTurn=false;
+ const sameCover=typeof remembered.revealed==='boolean'&&remembered.cover===!!st.cover;
  let revealed=sameCover?remembered.revealed:!st.cover,deep=!bookPage&&sameCover&&remembered.deep,group=sameCover?remembered.group||0:0,batches=[],sheet=$('recall32');
- const flip=$('flip32'),wrap=el.firstElementChild;
- const original=checkedKeys.includes(k)&&!pending.includes(k)?r[7].slice(0,r[8]):[];
- const cards32=[],seen=new Set();
- function add32(z,en,label){
-  if(!label&&seen.has(en.toLowerCase()))return;
-  seen.add(en.toLowerCase());
-  cards32.push(`<div class="item32"><b>${label?'<em>'+enc(label)+'</em> ':''}${enc(z)}</b><span lang="en">${enc(en)}</span></div>`)
+ if(!bookPage&&mode&&(turning||!sameCover)){
+  deep=mode==='deep';revealed=mode!=='hidden';
+  if(!sameCover)group=0
  }
+ const rememberMode=()=>trail.put('readerMode34',deep?'deep':revealed?'open':'hidden');
+ const flip=$('flip32'),wrap=el.firstElementChild;
+ let writing=!bookPage&&!!trail.get('paper34'),paper;
+ const cards32=delta.ordered.map(a=>{
+  const label=a.marks.join('、'),flag=!previous?'':{added:'新',changed:'变',common:'同'}[a.kind];
+  return `<div class="item32 ${flag?a.kind:''}"><b>${flag?'<i>'+flag+'</i>':''}${label?'<em>'+enc(label)+'</em> ':''}${enc(a.z)}</b><span lang="en">${enc(a.en)}</span></div>`
+ });
  if(!bookPage){
-  original.forEach(([label,z,en])=>add32(z,en,label||'原题'));
-  focus.forEach(w=>add32(wordMap[w][0],wordMap[w][1],''));
-  if(!cards32.length)add32(r[3],r[4]||'','');
+  $('delta34').textContent=previous?'比 '+delta.ref+'　'+delta.summary+'　›':'';
+  $('delta34').onclick=()=>compare(k,delta.ref);
+  $('paper34').onclick=()=>{writing=!writing;trail.put('paper34',writing);paint32();fit32()};
  }
  function paint32(){
   if(bookPage){flip.textContent='查看讲解';return}
+  wrap.classList.toggle('writing34',writing);
+  $('copy34').hidden=!writing;$('paper34').textContent=writing?'退出抄写':'抄写';
+  $('delta34').hidden=!previous||!revealed||deep||writing;
+  $('deep32').hidden=writing;
+  if(writing){
+   if(!paper)paper=paperPractice(r,delta,remembered,warning);
+   $('readTitle').textContent=k+' · 纸上抄写';sheet.hidden=true;$('expl').hidden=true;
+   paper.fit();return
+  }
   flip.textContent=revealed?'遮住答案':'看答案';
   $('deep32').textContent=deep?'返回速背':'完整讲解';
   $('readTitle').textContent=!revealed?'看图回忆':deep?'逐图精读':r[3];
   $('readTitle').title=$('readTitle').textContent;
+  const pref=wrap.querySelector('[data-do="cover"]');
+  pref.textContent=st.cover?'默认先遮':'默认展开';
   $('expl').hidden=!deep;$('expl').open=revealed;
   sheet.hidden=deep;
   $('batch32').hidden=deep||!revealed||batches.length<2;
@@ -465,10 +606,16 @@ const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
   Array.from($('choose').options).forEach((o,j)=>o.textContent=(j+1)+' · '+o.value+(!revealed||st.cover?'':'  '+rowMap[o.value][3]));
  }
  function fit32(){
+  if(writing)return paper.fit();
   if(bookPage||!sheet.isConnected||deep||!revealed)return;
   const chunks=cards32.slice();
+  const note=obs?'<p><b>看图定位</b>　'+enc(obs)+'</p>':'';
+  if(note){
+   const index=delta.groups.added.length+delta.groups.changed.length;
+   if(previous)chunks.splice(index,0,note);else chunks.push(note)
+  }
   if(warning)chunks.unshift('<p class="warn">'+enc(warning)+'</p>');
-  if(obs)chunks.push('<p><b>看图定位</b>　'+enc(obs)+'</p>');
+
   sheet.innerHTML='';batches=[];
   for(const line of chunks){
    sheet.insertAdjacentHTML('beforeend',line);
@@ -490,14 +637,15 @@ const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
  }
  flip.onclick=()=>{
   if(bookPage)return modal(detail());
-  revealed=!revealed;deep=false;group=0;paint32();fit32()
+  if(writing)return paper.mask();
+  revealed=!revealed;deep=false;group=0;rememberMode();paint32();fit32()
  };
  if(!bookPage){
   $('batch32').onclick=()=>{group=(group+1)%batches.length;paint32();sheet.scrollTop=0};
-  $('deep32').onclick=()=>{deep=!deep;revealed=true;paint32();fit32()};
+  $('deep32').onclick=()=>{deep=!deep;revealed=true;rememberMode();paint32();fit32()};
  }
  wrap.querySelectorAll('[data-do="cover"]').forEach(b=>{
-  b.onclick=e=>{e.stopPropagation();st.cover=!st.cover;save();b.textContent=st.cover?'每张先遮住':'每张先展开';revealed=!st.cover;deep=false;group=0;paint32();fit32()}
+  b.onclick=e=>{e.stopPropagation();st.cover=!st.cover;save();b.textContent=st.cover?'每张先遮住':'每张先展开';revealed=!st.cover;deep=false;group=0;rememberMode();paint32();fit32()}
  });
  paint32();
  const size32=()=>{
@@ -512,10 +660,13 @@ const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
 
  $('chap').onchange=e=>navigate(bookmark(+e.target.value));
  $('source').onchange=e=>{launchChapter(c,e.target.value);e.target.value=f};
- $('choose').onchange=e=>navigate('learn/'+e.target.value+'/'+f+suffix,true);
+ $('choose').onchange=e=>{readerTurn=true;navigate('learn/'+e.target.value+'/'+f+suffix,true)};
  const position=setupStage(remembered.zoom);
- if(deep)$('expl').scrollTop=remembered.offset||0;
- trail.bind(()=>({cover:!!st.cover,revealed,deep,group,zoom:position(),offset:deep?$('expl').scrollTop:0}));
+ if(deep&&!writing&&!turning){
+  for(const i of remembered.shared34||[]){const d=$('expl').querySelectorAll('.same34')[i];if(d)d.open=true}
+  $('expl').scrollTop=remembered.offset||0
+ }
+ trail.bind(()=>({...(paper?paper.snapshot():{}),shared34:deep&&!writing?Array.from($('expl').querySelectorAll('.same34'),(d,i)=>d.open?i:-1).filter(n=>n>=0):[],cover:!!st.cover,revealed,deep,group,zoom:position(),offset:deep?$('expl').scrollTop:0}));
  const frame=$('frame');
  frame.insertAdjacentHTML('beforeend',`<div class="fullTurn">${btn('fullPrev','←','bare',n?'aria-label="上一张"':'disabled')}<span>${n+1} / ${list.length}</span>${btn('fullNext','→','bare',last?'disabled':'aria-label="下一张"')}</div>`);
  if(stayFull){stayFull=false;zoomControl('expand')}

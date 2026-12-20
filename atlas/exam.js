@@ -21,7 +21,7 @@ function setup(restoreOptions=true){
  el.innerHTML=`<section class="paperX panel"><div class="line"><h1>组胚识图考试</h1>${link('today','返回复习','bare')}</div>
  <p class="muted">英文作答 · 交卷后看解析。原题保留卷面标记，变式和模拟题另行标明。</p>
  ${state.open?'<div class="line">'+jump('resume','继续上次考试','primary')+'<small>交卷前保留当前试卷</small></div>':''}
- <div class="examOpts">
+ <div class="line">${link(plates.href(),'教材填图 · 纸上默写 →','soft')}</div><div class="examOpts">
  ${select('mode','组卷方式',modes,params[0]==='wrong'?7:0)}
  ${select('chapter','章节',['全部章节',...names])}
  ${select('scope','图像',['光镜＋电镜','仅光镜 LM','仅电镜 EM'])}
@@ -141,7 +141,7 @@ function show(r=state.open,graded=false){
  ${part.map((id,i)=>{
  const q=by[id]
  return `<section><b>${part.length>1?(i+1)+' · ':''}${q.question_type}</b><h3>${enc(q.question_text)}</h3>
- ${graded?explainQ(r,q):`<input aria-label="英文答案 ${i+1}" data-xid="${id}" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="English answer" value="${enc(r.answers[id]||'')}">`}</section>`
+ ${graded?explainQ(r,q,part.slice(0,i).findIndex(prev=>by[prev].topic===q.topic)):`<input aria-label="英文答案 ${i+1}" data-xid="${id}" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="English answer" value="${enc(r.answers[id]||'')}">`}</section>`
  }).join('')}
  <div class="line">${r.i?jump('go:'+(r.i-1),'上一题'):''}${r.i+1<r.paper.length?jump('go:'+(r.i+1),'下一题','primary'):''}${graded?jump('summary','返回报告'):jump('submit','交卷','lite')}</div>
  <div id="xnav" class="chips"></div></div></div>`
@@ -152,10 +152,13 @@ function show(r=state.open,graded=false){
  if(!graded&&r.end){clock=setInterval(tick,500);tick()}
  window.scrollTo(0,0)
 }
-function explainQ(r,a){
+function explainQ(r,a,prior=-1){
  const val=r.answers[a.question_id]||'',t=rev.topics[a.topic],right=exact(a,val)
  return `<p class="${right?'':'warn'}">${right?'✓':'×'} ${enc(val||'未作答')}</p><b>${enc(a.target_name_cn)} · ${enc(a.target_name_en)}</b><p>${enc(a.explanation_cn)}。${enc(a.explanation_en)}</p>
- <small>构词　${enc(a.root_breakdown)}</small><p>基础　${enc(t[1])}</p><p>鉴别　${enc(t[4])}</p><p>光镜与电镜　${enc(t[3])}</p>
+ <p><b>换个位置怎么答</b>　${enc(examNotes[a.target_name_cn])}</p>
+ <small>构词　${enc(a.root_breakdown)}</small>
+ ${prior>=0?'<small>基础、鉴别及图源同第 '+(prior+1)+' 问，重点看本问的指向。</small>':`${sources34(a.image_id,a.topic)}
+ <p>基础　${enc(t[1])}</p><p>结构关系　${enc(t[2])}</p><p>鉴别　${enc(t[4])}</p><p>光镜与电镜　${enc(t[3])}</p>`}
  <small>来源　${enc(a.image_source)}</small>${a.original?'<small>收录题干　'+enc(a.original[0])+'<br>资料答案　'+enc(a.original[2]+' · '+a.original[3])+'</small>':''}
  <div class="chips">${a.word?link('lex/'+a.chapter+'/'+a.word,'词表','chip'):''}${a.related_terms.map(k=>libraryLink(k,k,'chip')).join('')}${jump('focus:'+a.question_id,'同考点训练','chip')}</div>`
 }

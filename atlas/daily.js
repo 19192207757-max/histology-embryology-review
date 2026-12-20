@@ -7,10 +7,10 @@ const mainTabs=['today','learn','lex','practice','book'],tabNames=['今日','看
 
 const bannerPics=['L2','L11','L19','L21','L36','L37','L45','L52'];
 function nav(){
- const source=lookupOrigin(),target={lex:'词表',book:'错题本',quiz:'自测',exam:'考试'}[source.split('/')[0]];
+ const source=lookupOrigin(),target={lex:'词表',book:'错题本',quiz:'自测',exam:'考试',plates:'填图'}[source.split('/')[0]];
  const lastLex=trail.get('lexTab');
  const places=['today',bookmark(),lastLex&&/^lex(\/(all|\d+)(\/w\d+_\d+)?)?$/.test(lastLex)?lastLex:'lex/'+currentC(),'practice','book'];
- const activeTab=route==='confirm'?'learn':['quiz','exam'].includes(route)?'practice':route;
+ const activeTab=['confirm','plates'].includes(route)?'learn':['quiz','exam'].includes(route)?'practice':route;
  $('bar').innerHTML=`<div class="wrap line"><a class="brand" href="#${source||'today'}"><span>${icon(source?'back':'scope')}</span>${source?'返回'+target:'组胚识图全册'}</a>
  <a class="back" href="${parentUrl}">${icon('back')} ${local?'返回医词':'五科复习室'}</a></div>`;
  if(source&&history.state&&history.state.atlasSource===source){
@@ -29,7 +29,7 @@ function chapters(){
   const list=pages(c),seen=seenIn(c),photo=bannerPics[c]||list.find(r=>r[1].startsWith('T'))&&list.find(r=>r[1].startsWith('T'))[1]||list[0][1];
   return `<article class="unit"><a href="#${bookmark(c)}" class="unitmain"><img decoding="async" loading="lazy" fetchpriority="low" src="${photo}.jpg" alt=""><div><small>第 ${c+1} 章　·　已看 ${seen}/${list.length}</small><strong>${n}</strong>
   <div class="progress"><i style="width:${100*seen/list.length}%"></i></div></div></a><div class="line">
-  ${link('lex/'+c,words[c].length+' 个词','bare') }${link('practice/'+(c+1),'自测 →','bare')}</div></article>`
+  ${link('lex/'+c,words[c].length+' 个词','bare') }${link(plates.href(c),'填图','bare')}${link('practice/'+(c+1),'自测 →','bare')}</div></article>`
  }).join('')}</div></section>`
 }
 function tagDate(k){
@@ -47,7 +47,7 @@ function home(){
  const choice=st.bookmark.k?'上次看到 '+k:'第 '+(c+1)+' 章';
  el.innerHTML=`<div class="sectionhd datehd"><h1>${preview?'计划预览':'今日复习'}</h1><span>${tagDate(d)}</span></div>
  ${resumePanel()}
- ${lab.entry()}${atlasFeedback.entry()}
+ <div class="studyStarts">${lab.entry()}${link(plates.href(),'教材填图 · 16 张 →','soft')}</div>${atlasFeedback.entry()}
  <div class="dashboard">
  <div class="quick">
  <section class="hero">
@@ -168,9 +168,9 @@ function render(){trail.capture();leaveReader();lab.leave();
  document.body.classList.remove('typing');closeModal(true);window.scrollTo(0,0);$('toast').hidden=true;
  [route,...params]=location.hash.slice(1).split('/');
  if(route==='learn'&&!params[0])return navigate(bookmark(),true);
- if(!mainTabs.concat('quiz','confirm','exam').includes(route))route='today';
+ if(!mainTabs.concat('quiz','confirm','exam','plates').includes(route))route='today';
  turn=()=>{};document.body.dataset.view=route;trail.enter();
- ({exam:lab.page,confirm:atlasFeedback.page,today:home,learn:study,lex:lexicon,practice,book,quiz})[route]();nav();trail.restore()
+ ({plates:plates.page,exam:lab.page,confirm:atlasFeedback.page,today:home,learn:study,lex:lexicon,practice,book,quiz})[route]();nav();trail.restore()
 }
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-do]');
@@ -227,7 +227,8 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('frame')&&$('frame').classList.contains('max'))zoomControl('expand');
  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.isComposing)return;
  if(route==='learn'&&e.code==='Space'&&!e.repeat&&e.target.tagName!=='BUTTON'&&$('flip32')){e.preventDefault();$('flip32').click();return}
- if(route==='learn'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}
+ if(route==='plates'&&e.code==='Space'&&!e.repeat&&e.target.tagName!=='BUTTON'){e.preventDefault();$('unmask34').click();return}
+ if(['learn','plates'].includes(route)&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}
 });
 window.addEventListener('hashchange',render);
 window.addEventListener('pageshow',e=>{if(e.persisted){st=readState();render()}});
