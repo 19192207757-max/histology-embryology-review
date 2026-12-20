@@ -40,6 +40,7 @@ function home(){
  const a=dict.get(mem.last),last=read('hx-room-last'),external=last.time>(mem.history[mem.last]||0)&&Number.isInteger(last.s)&&last.s>=0&&last.s<5&&/^#[a-zA-Z0-9_/%.-]*$/.test(last.hash)
  let title=external?names[last.s]+' · '+(chap[last.s]?.find(r=>r.url.endsWith(last.hash))?.title||'课程学习'):a?short[a.s]+' · '+a.title:''
  return `<section class="hero">${art}<small>基础医学与公共课</small><h1>今天复习什么？</h1>${search()}<div class="example">试试搜 ${['气血屏障','MHC','糖酵解','剩余价值'].map(k=>'<a href="#find/'+enc(k)+'">'+k+'</a>').join('')}</div></section>
+ ${window.atlasLaunch?window.atlasLaunch('../atlas/'):''}
  ${title?`<section class="line box resume"><div class="stretch"><small>上次学到</small><b>${esc(title.slice(0,45))}</b></div>${elink(external?url(bases[last.s]+last.hash):slug(a),'继续复习 →','')}</section>`:''}
  ${heart('选择课程','选一科，从第一章开始或接着学')}
  <div class="courses">${sids.map(s=>`<a class="course" href="${courseLink(s)}"><i class="ico" style="--bg:${colors[s][0]};--color:${colors[s][1]}">${ico(s)}</i><span class="arrow">↗</span><b>${names[s]}</b><small>${captions[s]}</small></a>`).join('')}</div>
