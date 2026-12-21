@@ -65,7 +65,7 @@ const plates=(()=>{
   };
   $('key34').onclick=()=>modal(`<h2>${a.title}</h2><p>${a.note}</p>
    <small>《组织学与胚胎学》第4版 · 第 ${a.page} 页 · 图 ${a.fig} 局部。编号为练习添加，英文按常用术语整理。</small>
-   <div class="plateKeys">${a.labels.map((x,i)=>`<div class="item32"><b><i>${i+1}</i>${x[4]}</b><span>${x[5]}</span></div>`).join('')}</div>
+   <div class="plateKeys">${a.labels.map((x,i)=>`<div class="item32"><b><i>${i+1}</i>${x[4]}</b><span>${x[5]}</span>${rootLine36(rootFor36(x[5]))}</div>`).join('')}</div>
    ${libraryLink(a.k,'联系识图 · '+a.k,'soft')}`);
   el.querySelector('[data-do=plateDone]').onclick=e=>{
    progress[a.id]=!progress[a.id];trail.put('plateDone',progress);

@@ -195,16 +195,84 @@ function revBrain(id){
  return html+'</details>'
 }
 // Compare the teaching data, never infer an arrow from similar pixels.
+// Share the glossary with recall, handwriting, comparisons and plate keys.
+const rootIndex36=new Map();
+for(const w of terms)if(w[5]&&!rootIndex36.has(w[1].toLowerCase()))rootIndex36.set(w[1].toLowerCase(),w[5]);
+const plateRoots36={
+ "lymph node": "lymph 淋巴 + node 结",
+ "thymus": "thym- 胸腺",
+ "spermatozoa": "spermat(o)- 精子 + -zoa 动物（复数形式）",
+ "zymogen granule": "zymo- 酶 + -gen 前体 + granule 小颗粒",
+ "mucinogen": "mucin 黏蛋白 + -ogen 前体",
+ "microvillus": "micro- 微小 + villus 绒毛",
+ "hemidesmosome": "hemi- 半 + desmo- 连接 + -some 体",
+ "ground substance": "ground 基础 + substance 物质",
+ "periosteum": "peri- 周围 + oste- 骨",
+ "interstitial lamella": "interstitial 间隙的 + lamella 薄板",
+ "inner circumferential lamella": "inner 内 + circumferential 环周的 + lamella 薄板",
+ "endosteum": "end- 内 + oste- 骨",
+ "osteon lamella": "osteon 骨单位 + lamella 薄板",
+ "outer circumferential lamella": "outer 外 + circumferential 环周的 + lamella 薄板",
+ "perforating canal": "perforating 穿通的 + canal 管",
+ "h band": "H 取自德语 hell（亮） + band 带",
+ "thick myofilament": "thick 粗 + myo- 肌 + filament 丝",
+ "thin myofilament": "thin 细 + myo- 肌 + filament 丝",
+ "half i band": "half 一半 + I（isotropic 各向同性）+ band 带",
+ "t tubule": "T（transverse 横向）+ tubule 小管",
+ "reticular fibers": "reticul- 网 + -ar 的 + fibers 纤维",
+ "axodendritic synapse": "axo- 轴突 + dendritic 树突的 + synapse 突触",
+ "axosomatic synapse": "axo- 轴突 + somatic 胞体的 + synapse 突触",
+ "axoaxonic synapse": "axo- 轴突 + axonic 轴突的 + synapse 突触",
+ "microfilament": "micro- 微小 + filament 丝",
+ "vasa vasorum": "vasa 血管 + vasorum 血管的，即供应血管壁的血管",
+ "external elastic membrane": "external 外 + elastic 弹性的 + membrane 膜",
+ "nerve": "nerv- 神经",
+ "internal elastic membrane": "internal 内 + elastic 弹性的 + membrane 膜",
+ "subendothelial layer": "sub- 下 + endothelial 内皮的 + layer 层",
+ "process of epithelial cell": "process 突起 + epithelial 上皮的 + cell 细胞",
+ "epithelial basement membrane": "epithelial 上皮的 + basement 基底 + membrane 膜",
+ "endothelium and basal lamina": "endothelium 内皮 + basal 基底的 + lamina 薄层",
+ "median eminence": "median 正中的 + eminence 隆起",
+ "pars tuberalis": "pars 部 + tuberalis 结节的",
+ "capsule": "capsul- 囊、被膜",
+ "infundibular stalk": "infundibular 漏斗形的 + stalk 柄",
+ "hepatic sinusoids": "hepat- 肝 + -ic 的 + sinusoids 血窦",
+ "entrances of hepatic sinusoids": "entrances 入口 + hepatic 肝的 + sinusoids 血窦",
+ "hepatic cords": "hepat- 肝 + -ic 的 + cords 索",
+ "portal vein": "portal 门的 + vein 静脉",
+ "alveolar pore": "alveol- 小泡 + -ar 的 + pore 孔",
+ "extraglomerular mesangial cells": "extra- 外 + glomerular 肾小球的 + mesangial 系膜的 + cells 细胞",
+ "visceral layer of renal capsule": "visceral 脏侧的 + layer 层 + renal 肾的 + capsule 囊",
+ "glomerular capillary": "glomerul- 小球 + -ar 的 + capillary 毛细血管",
+ "capsular space": "capsul- 囊 + -ar 的 + space 间隙",
+ "parietal layer of renal capsule": "parietal 壁侧的 + layer 层 + renal 肾的 + capsule 囊",
+ "testicular lobule": "testicular 睾丸的 + lob- 叶 + -ule 小",
+ "tunica albuginea": "tunica 膜 + albuginea 白色的",
+ "tunica vaginalis": "tunica 膜 + vaginalis 鞘状的",
+ "interstitial tissue": "interstitial 间隙的 + tissue 组织",
+ "efferent duct": "ef- 向外 + fer- 携带 + duct 管",
+ "epididymis": "epi- 在…之上 + didymis 睾丸",
+ "ductus deferens": "ductus 管 + deferens 输送的",
+ "tubulus rectus": "tubulus 小管 + rectus 直的",
+ "primary follicles": "primary 初级的 + follicles 卵泡",
+ "ovulation": "ovul- 卵 + -ation 过程",
+ "mature corpus luteum": "mature 成熟的 + corpus 体 + luteum 黄色的"
+};
+function rootFor36(en){
+ const key=en.trim().toLowerCase();
+ return rootIndex36.get(key)||plateRoots36[key]||'原词记忆，不推断词源'
+}
+function rootLine36(root){return `<small class="root36">词根与构词　${enc(root)}</small>`}
 function imageTerms(r){
  const k=r[1],id=duplicates[k]||k,terms=new Map();
- function add(z,en,mark){
+ function add(z,en,mark,root){
   const key=en.trim().toLowerCase().replace(/\s+/g,' ');
-  if(!terms.has(key))terms.set(key,{z,en,key,marks:[]});
+  if(!terms.has(key))terms.set(key,{z,en,key,marks:[],root:root||rootFor36(en)});
   const a=terms.get(key);
   if(mark&&!a.marks.includes(mark))a.marks.push(mark)
  }
  if(checkedKeys.includes(k)&&!pending.includes(k))r[7].slice(0,r[8]).forEach(([mark,z,en])=>add(z,en,mark||'原题'));
- rev.data[id][3].forEach(w=>add(wordMap[w][0],wordMap[w][1]));
+ rev.data[id][3].forEach(w=>add(wordMap[w][0],wordMap[w][1],null,wordMap[w][5]));
  return Array.from(terms.values())
 }
 function difference(r,other){
@@ -225,7 +293,7 @@ function difference(r,other){
  if(common.length)brief.push('同 '+common.length);
  const summary=brief.length===1&&common.length?'考词相同，看图示差别':brief.join(' · ');
  const hint=(a)=>a.marks.join('、')||'关联词';
- const list=(label,arr)=>arr.length?`<div class="deltaList"><b>${label}</b>${arr.map(a=>`<div>${enc(a.z)} <span lang="en">${enc(a.en)}</span>${a.kind==='changed'?'<small>'+enc((a.before.z!==a.z?a.before.z+' · ':'')+hint(a.before)+' → '+hint(a))+'</small>':''}</div>`).join('')}</div>`:'';
+ const list=(label,arr)=>arr.length?`<div class="deltaList"><b>${label}</b>${arr.map(a=>`<div>${enc(a.z)} <span lang="en">${enc(a.en)}</span>${rootLine36(a.root)}${a.kind==='changed'?'<small>'+enc((a.before.z!==a.z?a.before.z+' · ':'')+hint(a.before)+' → '+hint(a))+'</small>':''}</div>`).join('')}</div>`:'';
  function html(){
   if(!other)return '';
   const obs=data(r)[1],prior=data(other)[1];
@@ -255,7 +323,7 @@ function paperPractice(r,delta,remembered,warning){
  const sheet=$('copySheet');
  function row(a){
   const num=dict.get(a.key).no;
-  return `<div class="item32 copyItem"><i>${has(a)?'✓ ':''}${pad(c+1)}-${String(num).padStart(3,'0')}</i><b>${enc(a.z)}</b><span lang="en">${enc(a.en)}</span></div>`
+  return `<div class="item32 copyItem"><i>${has(a)?'✓ ':''}${pad(c+1)}-${String(num).padStart(3,'0')}</i><b>${enc(a.z)}</b><span lang="en">${enc(a.en)}</span>${rootLine36(a.root)}</div>`
  }
  function show(){
   const batch=batches[page]||[],rest=delta.items.length-count();
@@ -571,7 +639,7 @@ const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
  let writing=!bookPage&&!!trail.get('paper34'),paper;
  const cards32=delta.ordered.map(a=>{
   const label=a.marks.join('、'),flag=!previous?'':{added:'新',changed:'变',common:'同'}[a.kind];
-  return `<div class="item32 ${flag?a.kind:''}"><b>${flag?'<i>'+flag+'</i>':''}${label?'<em>'+enc(label)+'</em> ':''}${enc(a.z)}</b><span lang="en">${enc(a.en)}</span></div>`
+  return `<div class="item32 ${flag?a.kind:''}"><b>${flag?'<i>'+flag+'</i>':''}${label?'<em>'+enc(label)+'</em> ':''}${enc(a.z)}</b><span lang="en">${enc(a.en)}</span>${rootLine36(a.root)}</div>`
  });
  if(!bookPage){
   $('delta34').textContent=previous?'比 '+delta.ref+'　'+delta.summary+'　›':'';

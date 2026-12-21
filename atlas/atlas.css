@@ -431,3 +431,12 @@ body[data-view=plates] #screen{max-width:1500px;padding:8px 12px 0}
 .reader32 .readHead button{white-space:nowrap;flex:none}
 .reader32 .step32>div{display:flex;flex-shrink:0}
 .reader32 .answer .step32{gap:2px}
+
+#recall32 .item32,.plateKeys .item32{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);column-gap:8px;overflow-wrap:anywhere}
+#recall32 .item32,.plateKeys .item32,.copyItem{row-gap:2px}
+.item32 .root36,.deltaList .root36{display:block;grid-column:1/-1;line-height:1.36;color:#48685f;font-size:13px;overflow-wrap:anywhere}
+.paperMask .copyItem .root36{visibility:hidden;user-select:none}
+@media(max-height:660px) and (orientation:portrait){
+ .reader32.writing34:not(.paper32) .spread32{grid-template-rows:minmax(0,1fr) minmax(0,2.18fr)}
+ .reader32 .copyItem{line-height:1.26}
+}
