@@ -571,10 +571,10 @@ function compare(k,reference){
  const r=rowMap[k],c=r[0],group=pages(c);
  const match={L38:'T39',L39:'T39',T39:'L39',T40:'T41',T41:'T40',L40:'L42',L41:'A34',L42:'L40',A33:'A34',A34:'A33',A32:'T40',T44:'T45',A28:'T99',L37:'T39',L13:'T20',A31:'A32',A38:'T43',B33:'T43',B14:'B15',A46:'A45',B26:'A45',M4:'T85',F4:'T88',F5:'T88',F7:'T89',F9:'T89',F10:'T90',F11:'T107',L55:'T61',B4:'T106',B6:'T106',B5:'B3',T81:'T106',T82:'T106',T106:'T82',L7:'T82',L10:'B17',L17:'A15',L34:'L36',L35:'L36',L36:'L34',A21:'A22',A22:'A21',A23:'A24',A24:'A23',L45:'L48',L46:'L48',L48:'L45',L52:'L59',L59:'L52',A40:'A43',A43:'A40'};
  const other=reference||match[k]||(group.find(x=>x[1]!==k&&x[1]!==duplicates[k])||group[0])[1];
- const pane=(side,r)=>`<div><small>${names[r[0]]} · ${r[1]}</small>
+ const pane=(side,r)=>`<div><small>${names[r[0]]} · ${r[1]}${r[1]==='B14'?' · 原始拍照版':r[1]==='B15'?' · 清晰完整版':''}</small>
  <img decoding="async" loading="lazy" src="${r[1]}.jpg" alt="${r[1]} 原图"><details><summary>看名称与鉴别</summary>${explain(r)}</details></div>`;
  const opts={};group.concat(canonical.filter(x=>x[0]!==c)).forEach(x=>{if(x[1]!==k)opts[x[1]]=x[1]+' · '+x[3]});
- modal(`<h2>双图对照</h2><p class="muted">先找共同点，再各说出一个能区分它们的特征。</p>
+ modal(`<h2>双图对照</h2><p class="muted">${k==='B14'?'B14 学习页采用 B15 清晰版。这里保留原拍照图，可用圆核和两颗黑星对齐。':'先找共同点，再各说出一个能区分它们的特征。'}</p>
  <label>对照图　${select('against',opts,other,'选择对照图')}</label>
  <div class="compare">${pane('left',r)}<section id="rightPhoto">${pane('right',rowMap[other])}</section></div><section id="diff34">${difference(r,rowMap[other]).html()}</section>`);
  $('overlay').firstElementChild.classList.add('large');
@@ -583,6 +583,8 @@ function compare(k,reference){
   $('rightPhoto').innerHTML=pane('right',target);$('diff34').innerHTML=difference(r,target).html()
  }
 }
+// B14 is a blurred crop of B15. Keep its own progress and original comparison scan.
+function studyImage(k){return k==='B14'?'B15':k}
 function study(){
  const r=rowMap[params[0]]||rowMap[chapterFirst(defaultC())], c=r[0],k=r[1];
  let f=labels[params[1]]?params[1]:'all';
@@ -609,7 +611,7 @@ const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
  <section class="toolbar">${select('chap',chapterMap,c,'章节')}${select('source',labels,f,'图源')}${select('choose',options,k,'选图')}
  ${btn('star:'+k,active(st.stars,k)?'★ 已标记':'☆ 标记',active(st.stars,k)?'star marked32':'star')}${link('lex/'+c,'词表','soft')}</section>
  <div class="spread32">
- <div class="left">${stageHTML(k)}</div>
+ <div class="left">${stageHTML(studyImage(k))}</div>
  ${bookPage?'':`<article class="panel answer">
  <div class="line readHead"><b id="readTitle"></b><button id="paper34" class="soft">抄写</button><button id="deep32" class="soft">完整讲解</button></div>
  <button hidden id="delta34" type="button"></button>
@@ -746,7 +748,7 @@ const bookPage=k[0]==='T', last=n===list.length-1, id=duplicates[k]||k;
  frame.insertAdjacentHTML('beforeend',`<div class="fullTurn">${btn('fullPrev','←','bare',n?'aria-label="上一张"':'disabled')}<span>${n+1} / ${list.length}</span>${btn('fullNext','→','bare',last?'disabled':'aria-label="下一张"')}</div>`);
  if(stayFull){stayFull=false;zoomControl('expand')}
  if(list[n+1]&&!(navigator.connection&&navigator.connection.saveData)){
-  const shown=$('micro'),later=()=>{if(shown.isConnected){let next=new Image();next.fetchPriority='low';next.decoding='async';next.src=list[n+1][1]+'.jpg'}};
+  const shown=$('micro'),later=()=>{if(shown.isConnected){let next=new Image();next.fetchPriority='low';next.decoding='async';next.src=studyImage(list[n+1][1])+'.jpg'}};
   if(shown.complete)later();else shown.addEventListener('load',later,{once:true})
  }
 }
