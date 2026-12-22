@@ -440,3 +440,60 @@ body[data-view=plates] #screen{max-width:1500px;padding:8px 12px 0}
  .reader32.writing34:not(.paper32) .spread32{grid-template-rows:minmax(0,1fr) minmax(0,2.18fr)}
  .reader32 .copyItem{line-height:1.26}
 }
+
+.rush38{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:9px;margin:16px 0}
+.rush38 button{display:grid;justify-items:start;gap:5px;text-align:left;padding:13px 16px;border:1px solid #cce4dc;border-radius:14px}
+.rush38 button:first-child,.rush38 button:nth-child(2),.rush38 button:nth-child(3){background:#125c53;color:white}
+.rush38 button:nth-child(-n+3) small{color:#d6eee7}
+.notes38{padding:10px 0;border-bottom:1px solid #dfebe6}
+.notes38 details{padding:10px}
+.notes38 summary{cursor:pointer;color:var(--teal);font-weight:600}
+.exam38 h3{line-height:1.35;margin:8px 0 12px}
+.exam38 .paperX{min-width:0;overflow-wrap:anywhere}
+.exam38 mark,.paperX mark{color:#8b2613;background:#ffe0ba;border-radius:3px;font-weight:700}
+.acts38{margin:12px 0}
+.words38{max-width:760px;margin:22px auto}
+.words38 h2{margin:24px 0;font-size:1.6rem}
+@media(max-width:720px){
+ .rush38{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .rush38 button{padding:10px 8px;font-size:14px}
+ .exam38 #frame:not(.max) #stage{height:34vh;height:34dvh;min-height:152px}
+ .exam38 .paperX{padding:12px}
+ .exam38 .acts38{gap:4px}
+ .exam38 .acts38 button{padding:7px 10px;min-height:36px}
+ .exam38 h3{font-size:17px}
+ .exam38 input{font-size:16px}
+}
+
+/* Keep the entire microscope field, including labels near the edge, unobstructed. */
+.exam38 #frame{display:flex;flex-direction:column}
+.exam38 #stage{flex:1 1 auto}
+.exam38 .glass{position:static;flex:none;justify-content:center;gap:8px;border-radius:0}
+.exam38 .max #stage{height:0;min-height:0}
+.exam38 .max .glass{padding-bottom:env(safe-area-inset-bottom)}
+.exam38 .paperX{margin:0;width:100%}
+.words38 .paperX{margin:auto}
+.exam38 .paperX section:has([data-xid]){display:grid;grid-template-columns:1fr;gap:3px}
+.exam38 .paperX section:has([data-xid]) .line{margin:0}
+.exam38 .paperX section:has([data-xid]) .bare{padding:3px 6px;min-height:28px;font-size:13px}
+@media(max-width:880px){
+ body:has(.exam38) #bar,body:has(.exam38) #tabs{display:none}
+ body:has(.exam38) main{padding-top:5px;padding-bottom:24px}
+ .exam38 .glass button{min-height:34px;padding:2px 10px}
+ .exam38 .paperX section{margin:3px 0}
+ .exam38 .paperX input{margin:1px 0 6px;padding:7px}
+ .exam38 .paperX .acts38{margin:5px 0}
+ .exam38 h3{margin:3px 0 6px}
+ .exam38.studygrid{gap:6px}
+ .exam38 .paperX:has([data-xid]){padding:8px 12px}
+ .exam38 .paperX:has([data-xid]) section:has([data-xid]):not(:has(h3)){grid-template-columns:auto 1fr;align-items:center}
+ .exam38 section:not(:has(h3)):has([data-xid]) .line{gap:3px}
+ .exam38 section:not(:has(h3)) .line .bare{font-size:0}
+ .exam38 section:not(:has(h3)) .line .bare::first-letter{font-size:17px}
+ .exam38 .paperX:has([data-xid]) .line .bare{margin:0}
+}
+@media(max-height:620px) and (max-width:720px){.exam38 #frame:not(.max) #stage{height:30dvh}}
+.duo38{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow-wrap:anywhere}
+.duo38 img{display:block;width:100%;height:clamp(132px,29vh,340px);background:#f3f6f3;object-fit:contain;margin-bottom:9px}
+.duo38 section{min-width:0}
+@media(max-width:520px){.duo38{gap:8px;font-size:14px}}
