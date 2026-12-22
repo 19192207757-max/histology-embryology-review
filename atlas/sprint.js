@@ -1,6 +1,9 @@
 'use strict';
 const sprint=(()=>{
  const aliases=[
+ 'Schwann cell|Neurolemmocyte','Filter slit|Filtration slit|Slit pore','Presynaptic membrane|Pre-synaptic membrane','Postsynaptic membrane|Post-synaptic membrane',
+ 'Neuromuscular junction|Motor end plate','Fenestra|Endothelial pore','Osteon|Haversian system','Germinal center|Germinal centre','Foot process|Pedicel|Secondary process|Podocyte foot process','Terminal cisterna|Terminal cisternae','Mitochondria with tubular cristae|Mitochondrion with tubular cristae','Hassall corpuscle|Thymic corpuscle','Lipid droplets|Lipid droplet','Leydig cell|Interstitial cell of testis','Myelinated nerve fiber|Myelinated nerve fibers',
+ 'Stave cell|Rod-shaped endothelial cell of splenic sinus','Steroid-secreting cell|Steroid hormone-secreting cell','Intracellular secretory canaliculus|Intracellular canaliculus','Plasma membrane infolding|Basal infoldings|Basal plasma membrane infoldings','Hepatic sinusoidal lumen|Hepatic sinusoid','Spermatozoon|Human spermatozoon','Parietal layer of Bowman’s capsule|Parietal layer','Splenic trabecula|Trabecula','Internal elastic lamina|IEL','High endothelial venule|HEV','Middle piece|Midpiece','Unmyelinated nerve fiber|Unmyelinated nerve fibers',
  'Vas deferens|Ductus deferens','Uterine tube|Fallopian tube|Oviduct','Transitional epithelium|Urothelium',
  'Leydig cell|Interstitial cell of testis|Interstitial cell of the testis|Testicular interstitial cell',
  'Club cell|Clara cell','Lamellar corpuscle|Pacinian corpuscle|Lamellated corpuscle','Tactile corpuscle|Meissner corpuscle',
@@ -14,9 +17,9 @@ const sprint=(()=>{
  'Slit diaphragm|Filtration slit diaphragm','Glomerular filtration barrier|Blood urine barrier|Glomerular filtration membrane',
  'Foot process|Pedicel|Podocyte foot process','Proximal convoluted tubule|PCT','Distal convoluted tubule|DCT','Juxtaglomerular apparatus|JGA|Juxtaglomerular complex',
  'Thin limb|Thin segment|Thin limb of the loop of Henle','Distal straight tubule|Thick ascending limb','Proximal straight tubule|Thick descending limb',
- 'Sertoli cell|Sustentacular cell|Supporting cell of testis','Spermatozoon|Sperm','Epididymal duct|Duct of epididymis|Ductus epididymidis',
+ 'Sertoli cell|Sustentacular cell|Supporting cell of testis','Spermatozoon|Sperm|Human spermatozoon','Epididymal duct|Duct of epididymis|Ductus epididymidis',
  'Graafian follicle|Mature follicle','Secondary follicle|Antral follicle','Granulosa lutein cell|Granulosa luteal cell','Theca lutein cell|Theca luteal cell',
- 'Motor end plate|Motor endplate','Node of Ranvier|Ranvier node','Myelin sheath|Myelin','Dyad|Diad',
+ 'Motor end plate|Motor endplate|Neuromuscular junction|NMJ','Node of Ranvier|Ranvier node','Myelin sheath|Myelin','Dyad|Diad',
  'Schwann cell|Neurolemmocyte','Microglia|Microglial cell','Stratum basale|Stratum germinativum',
  'Muscular artery|Medium-sized artery','Elastic artery|Large artery','Internal elastic membrane|Internal elastic lamina','External elastic membrane|External elastic lamina',
  'Striated duct|Intralobular striated duct','Goblet cell|Goblet epithelial cell','Chief cell|Gastric chief cell|Zymogenic cell',
@@ -28,7 +31,7 @@ const sprint=(()=>{
  ];
  const norm=s=>String(s||'').normalize('NFKC').toLowerCase().trim().replace(/[’']s\b/g,'').replace(/type\s*(ii|i|1|2)\b/g,(_,n)=>'type '+({1:'i',2:'ii'}[n]||n)).replace(/fibre/g,'fiber').replace(/keratinis/g,'keratiniz').replace(/disc\b/g,'disk').replace(/[\s.'’‐‑–—-]/g,'');
  const irregular='nucleus nuclei,nucleolus nucleoli,glomerulus glomeruli,epithelium epithelia,mitochondrion mitochondria,cilium cilia,microvillus microvilli,stereocilium stereocilia,villus villi,canaliculus canaliculi,acinus acini,bronchus bronchi,spermatozoon spermatozoa,spermatogonium spermatogonia,cisterna cisternae,lamina laminae,lamella lamellae,alveolus alveoli,plexus plexuses,phalanx phalanges,body bodies,artery arteries,ovary ovaries,capillary capillaries,foot feet,process processes,sinus sinuses,synapse synapses,axis axes,calyx calyces'.split(',').map(x=>x.split(' '));
- const regular='cell fiber fibre organelle granule particle follicle structure band line disk disc duct ductule tubule corpuscle nephron sheath cord nodule bundle fascicle vessel vein layer neuron astrocyte oligodendrocyte pneumocyte podocyte osteocyte osteon platelet erythrocyte leukocyte neutrophil lymphocyte eosinophil basophil reticulocyte osteoclast fibroblast fibrocyte macrophage spermatid spermatocyte junction barrier complex gland node islet endplate plate space vesicle canal membrane gap receptor pedicel projection sinusoid papilla zone muscle tendon dyad triad lobule channel wall bronchiole crypt'.split(' ').filter(x=>!['complex','papilla'].includes(x));
+ const regular='osteoblast fibril cell fiber fibre organelle granule particle follicle structure band line disk disc duct ductule tubule corpuscle nephron sheath cord nodule bundle fascicle vessel vein layer neuron astrocyte oligodendrocyte pneumocyte podocyte osteocyte osteon platelet erythrocyte leukocyte neutrophil lymphocyte eosinophil basophil reticulocyte osteoclast fibroblast fibrocyte macrophage spermatid spermatocyte junction barrier complex gland node islet endplate plate space vesicle canal membrane gap receptor pedicel projection sinusoid papilla zone muscle tendon dyad triad lobule channel wall bronchiole crypt'.split(' ').filter(x=>!['complex','papilla'].includes(x));
  const pairs=[...irregular,...regular.map(x=>[x,x+'s']),['complex','complexes'],['papilla','papillae']];
  const synonym=new Map();
  for(const row of aliases){const a=row.split('|');for(const w of a)synonym.set(norm(w),a)}
@@ -64,7 +67,7 @@ const sprint=(()=>{
   recall.push({question_id:'H'+i+'_'+j,chapter,unit,question_type:'Term',image_type:'Recall',field:'term'+norm(en),target_name_cn:z,target_name_en:en,acceptable_answers:[en],question_text,explanation_cn,kind:'鉴别练习',frequency:1})
  }));
  const old=examDB.items.filter(q=>q.verification_status==='Verified');
- const all=[...old,...sprintData,...recall];
+ const all=[...old,...sprintData,...recall,...atlasExtra];
  const wordPool=new Map();
  for(const a of [...recall,...all]){
   for(const w of accepted(a))known.add(w);
@@ -78,7 +81,7 @@ const sprint=(()=>{
   forms.forEach(x=>usedWords.add(x));return true
  });
  const reasons=['完全不认识','器官判断错误','结构或细胞混淆','英文单词不会','英文拼写错误'];
- const hold=new Set('V114 V115 V104 V106 QB24 QD24 RD24 QA11'.split(' '));
+ const hold=new Set('V107 V108 V114 V115 V104 V106 QB24 QD24 RD24 QA11'.split(' '));
  const outside={QC3:'QA3',QC20:'QB7',QD12:'QB12',QD13:'QB13',QD14:'QB14',QD15:'QB15',QC12:'QC12',QC32:'A30',RC32:'A30',QA26:'A25',QC35:'A12',QA23:'A47',QC30:'A47',QA29:'A33',QC39:'A33',QC8:'s22',RC8:'s22',QC14:'L36',QA15:'L17',QA25:'B21',QB25:'B21',QD25:'B21',QB19:'A36',RB19:'A36',QC29:'em05',QA10:'L42',QC9:'L42',QC13:'QB13',QC2:'QB12',QD4:'QC7',QB21:'QD21',QD6:'QC11',QA14:'s04',QC5:'s04',QB8:'L44',QC21:'QC21',QC10:'s32t',QC17:'s07',QC6:'QA2',QB23:'A26',QD23:'A26',QB2:'QA1',QA7:'L3',QD7:'s24'};
  for(const a of old){
   a.field=outside[a.image_id]||a.field;
@@ -118,7 +121,7 @@ const sprint=(()=>{
  const text=a=>['Recall','Spelling'].includes(a.image_type);
  function prompt(a){
   const t=a.question_type,p=a.question_text.replace(/^\d+\.\s*/,'');
-  if(text(a)||a.kind==='真题变式')return p;
+  if(/^[YZ]/.test(a.question_id)||text(a)||a.kind==='真题变式')return p;
   if(a.image_id==='QA18')return 'Identify the organ on the left.'
   if(t==='Organ')return shuffle(['Identify the organ.','Which organ is shown in this section?',p])[0];
   if(/epithelium/i.test(a.target_name_en)&&t==='Tissue')return shuffle(['What type of epithelium is shown?','Classify the epithelium in this image.',p])[0];
@@ -130,5 +133,5 @@ const sprint=(()=>{
   if(t==='Tissue'&&a.annotation_type==='none')return shuffle([p,'Identify the tissue.'])[0];
   return p.replace(/ in the left picture/i,' in this image').replace(/in the picture on the left/i,'in this image').replace(/(shown|organ) below/i,'$1 here')
  }
- return {all,spelling,recall,eligible,text,exact,variants,typo,norm,reasons,prompt}
+ return {accepted,all,spelling,recall,eligible,text,exact,variants,typo,norm,reasons,prompt}
 })();
